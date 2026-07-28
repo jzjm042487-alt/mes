@@ -1,0 +1,27 @@
+
+import { Injectable } from '@angular/core';
+import { CommandHandler, NgCommandHandler, CommandContext } from '@farris/devkit';
+
+import { DGMOMGLHQYBZXZGLListFrmControllerService as DGMOMGLHQYBZXZGLListFrmControllerService1 } from '../../services/dgmomglhqybzxzgllist_frm_controller';
+
+@Injectable()
+@NgCommandHandler({
+    commandName: 'dataGridRowClick'
+})
+export class dataGridRowClickHandler extends CommandHandler {
+    constructor(
+        public _DGMOMGLHQYBZXZGLListFrmControllerService1: DGMOMGLHQYBZXZGLListFrmControllerService1
+    ) {
+        super();
+    }
+
+    schedule() {
+        this.addTask('dataGridRowClick', (context: CommandContext) => {
+            const args = [
+                '{COMMAND~/params/mainId}'
+                    ];
+            return this.invoke(this._DGMOMGLHQYBZXZGLListFrmControllerService1, 'dataGridRowClick', args, context);
+        });
+
+    }
+}

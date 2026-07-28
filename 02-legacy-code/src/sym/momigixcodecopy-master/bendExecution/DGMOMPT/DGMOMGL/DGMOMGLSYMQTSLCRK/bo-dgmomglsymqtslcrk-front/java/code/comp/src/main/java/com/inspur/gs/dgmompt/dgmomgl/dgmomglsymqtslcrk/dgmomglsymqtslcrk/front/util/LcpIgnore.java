@@ -1,0 +1,14 @@
+package com.inspur.gs.dgmompt.dgmomgl.dgmomglsymqtslcrk.dgmomglsymqtslcrk.front.util;
+
+import java.lang.annotation.*;
+
+/**
+ * @author guozy
+ * @date 2023年06月19日 15:03
+ */
+@Target({ElementType.FIELD})
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+public @interface LcpIgnore {
+    boolean lcpInsertColumn() default true;
+}

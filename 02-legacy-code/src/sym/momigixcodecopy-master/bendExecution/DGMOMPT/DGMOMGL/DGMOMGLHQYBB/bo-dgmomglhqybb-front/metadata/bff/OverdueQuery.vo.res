@@ -1,0 +1,383 @@
+{
+  "Header" : {
+    "Code" : "OverdueQuery.vo",
+    "Type" : "ResourceMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front",
+    "CertId" : null,
+    "Name" : "OverdueQuery.vo",
+    "FileName" : "OverdueQuery.vo.res",
+    "BizobjectID" : "85e5e692-2f81-612c-a10f-c23e0612172b",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "e47911cb-47c5-467e-817e-bc481c5727e1",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "Code" : "OverdueQuery.vo",
+    "Name" : "OverdueQuery.vo",
+    "BizObject" : "85e5e692-2f81-612c-a10f-c23e0612172b",
+    "Location" : "Backend",
+    "ResourceType" : "Metadata",
+    "StringResources" : [ {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.Name",
+      "value" : "超期查询",
+      "comment" : "视图对象'超期查询'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.Name",
+      "value" : "库存明细",
+      "comment" : "视图对象'超期查询'中'库存明细'实体的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.ID.Name",
+      "value" : "主键",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'主键'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.Version.Name",
+      "value" : "版本",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'版本'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.Name",
+      "value" : "出入库明细id",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomMaterialCode.Name",
+      "value" : "物料编码",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'物料编码'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomMaterialName.Name",
+      "value" : "物料名称",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'物料名称'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomMark.Name",
+      "value" : "牌号",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'牌号'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomSpecifications.Name",
+      "value" : "规格",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'规格'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomIsSpecialUse.Name",
+      "value" : "是否专用",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'是否专用'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomIsSpecialUse.0.DisplayValue",
+      "value" : "否",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'是否专用'的枚举信息'否'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomIsSpecialUse.1.DisplayValue",
+      "value" : "是",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'是否专用'的枚举信息'是'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlnOrOutBoundId.MomlnOrOutBoundld_MomMaterialId_MomUnit.Name",
+      "value" : "单位",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'出入库明细id'属性的关联带出属性'单位'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomCreateEdit.Name",
+      "value" : "数据新增和更新的人和时间",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'数据新增和更新的人和时间'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomlsAbandon.Name",
+      "value" : "是否弃用(0:否，1: 是)",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'是否弃用(0:否，1: 是)'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomDataState.Name",
+      "value" : "数据状态(0:有效，1:无效)",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'数据状态(0:有效，1:无效)'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.Workshopld.Name",
+      "value" : "数据所属车间",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'数据所属车间'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomWarehouseId.Name",
+      "value" : "仓库id",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'仓库id'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomWarehouseId.MomWarehouse_MomWarehouseName.Name",
+      "value" : "仓库名称",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'仓库id'属性的关联带出属性'仓库名称'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomWarehouseId.MomWarehouse_MomWarehouseCode.Name",
+      "value" : "仓库编码",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'仓库id'属性的关联带出属性'仓库编码'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomWarehouseId.MomWarehouse_MomWarehouseHead.Name",
+      "value" : "仓库负责人",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'仓库id'属性的关联带出属性'仓库负责人'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomWarehouseId.MomWarehouse_MomAffiliatedFactory.Name",
+      "value" : "所属工厂",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'仓库id'属性的关联带出属性'所属工厂'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.Name",
+      "value" : "库区id",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaCode.Name",
+      "value" : "库区编码",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区编码'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaName.Name",
+      "value" : "库区名称",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区名称'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaType.Name",
+      "value" : "库区类型",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区类型'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaType.0.DisplayValue",
+      "value" : "普通存储",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区类型'的枚举信息'普通存储'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaType.1.DisplayValue",
+      "value" : "烘焙存储",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区类型'的枚举信息'烘焙存储'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaType.2.DisplayValue",
+      "value" : "在制品存储",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区类型'的枚举信息'在制品存储'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomReservoirAreaId.MomReservoirArea_MomReservoirAreaType.3.DisplayValue",
+      "value" : "超期检修存储",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'库区id'属性的关联带出属性'库区类型'的枚举信息'超期检修存储'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.Name",
+      "value" : "物料信息id",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomMaterialCode.Name",
+      "value" : "物料编码",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'物料编码'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomMaterialName.Name",
+      "value" : "物料名称",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'物料名称'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomSpecifications.Name",
+      "value" : "规格",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'规格'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomMark.Name",
+      "value" : "牌号",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'牌号'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomPeriodValidity.Name",
+      "value" : "有效期",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'有效期'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomUnit.Name",
+      "value" : "单位",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'单位'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomQuantity.Name",
+      "value" : "数量",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'数量'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomOverdueTime.Name",
+      "value" : "超期时间",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'超期时间'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomJobNumber.Name",
+      "value" : "工号",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'工号'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomInspectionCode.Name",
+      "value" : "检验编码",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'检验编码'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomDistributionTime.Name",
+      "value" : "发放时间",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'发放时间'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomInventoryUpperLimit.Name",
+      "value" : "库存上限",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'库存上限'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomInventoryLowerLimit.Name",
+      "value" : "库存下限",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'库存下限'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomStandardBakingTime.Name",
+      "value" : "标准烘焙时间",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'标准烘焙时间'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomBakingTimeUpperLimit.Name",
+      "value" : "烘焙时间上限",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'烘焙时间上限'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomBakingTimeLowerLimit.Name",
+      "value" : "烘焙时间下限",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'烘焙时间下限'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomStandardBakingTemp.Name",
+      "value" : "标准烘焙温度",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'标准烘焙温度'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomUpperLimitOfBakingTemp.Name",
+      "value" : "烘焙温度上限",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'烘焙温度上限'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomLowerLimitOfBakingTemp.Name",
+      "value" : "烘焙温度下限",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'烘焙温度下限'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomRegularMaximumBakingTimes.Name",
+      "value" : "常规最大烘焙次数",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'常规最大烘焙次数'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomIsNuclearPower.Name",
+      "value" : "是否核电",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'是否核电'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomIsNuclearPower.0.DisplayValue",
+      "value" : "否",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'是否核电'的枚举信息'否'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomIsNuclearPower.1.DisplayValue",
+      "value" : "是",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'是否核电'的枚举信息'是'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomNuclearPowerMaxBakingTimes.Name",
+      "value" : "核电最大烘焙次数",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'核电最大烘焙次数'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomOutboundTimeLimit.Name",
+      "value" : "出库时长限制",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'出库时长限制'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomIsSpecialUse.Name",
+      "value" : "是否专用",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'是否专用'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomIsSpecialUse.0.DisplayValue",
+      "value" : "否",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'是否专用'的枚举信息'否'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomIsSpecialUse.1.DisplayValue",
+      "value" : "是",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'是否专用'的枚举信息'是'的枚举显示值",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomMaterialId.MomMaterialId_MomNotes.Name",
+      "value" : "备注",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'物料信息id'属性的关联带出属性'备注'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomGoodsAllocationId.Name",
+      "value" : "货位id",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'货位id'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomGoodsAllocationId.MomGoodsAllocation_MomGoodsAllocation.Name",
+      "value" : "货位",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'货位id'属性的关联带出属性'货位'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomGoodsAllocationId.MomGoodsAllocation_MomNotes.Name",
+      "value" : "备注",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'货位id'属性的关联带出属性'备注'的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomOverdueDays.Name",
+      "value" : "超期天数",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'超期天数'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomOutBoundQuantity.Name",
+      "value" : "待出库数量",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'待出库数量'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomPhysicallnventory.Name",
+      "value" : "实物库存",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'实物库存'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomCollectibleQuantity.Name",
+      "value" : "可领用库存",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'可领用库存'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomAvailableStock.Name",
+      "value" : "可用库存",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'可用库存'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomInspectionCode.Name",
+      "value" : "检验编码",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'检验编码'属性的名称",
+      "resourceType" : "Message"
+    }, {
+      "id" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBB.DGMOMGLHQYBB.Front.Vo.OverdueQuery.DGMOMGLLJJCKGLKCMX.MomPeriodValidity.Name",
+      "value" : "有效期",
+      "comment" : "视图对象'超期查询'中'库存明细'实体中'有效期'属性的名称",
+      "resourceType" : "Message"
+    } ],
+    "ImageResources" : [ ],
+    "OriginalLanguage" : "zh-CHS"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYBB/bo-dgmomglhqybb-front/metadata/bff/OverdueQuery.vo.res",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

@@ -1,0 +1,123 @@
+{
+  "Header" : {
+    "Code" : "AboutUsersList_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+    "CertId" : null,
+    "Name" : "关联用户列表_frm_Controller",
+    "FileName" : "AboutUsersList_frm_Controller.webcmp",
+    "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39",
+    "Language" : null,
+    "Extendable" : false,
+    "NameLanguage" : null,
+    "ID" : "85cf72d7-1850-4d4a-9563-0ba0037868b3",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "8aafac9a-6745-4984-8e7b-510da36ce8d3",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+      "Code" : "AboutUsersList_frm_Controller.webcmp",
+      "Name" : "AboutUsersList_frm_Controller.webcmp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39"
+    }
+  } ],
+  "Content" : {
+    "name" : "关联用户列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components/AboutUsersList_frm_Controller.ts",
+      "className" : "AboutUsersListFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "AboutUsersList_frm_Controller",
+    "Id" : "85cf72d7-1850-4d4a-9563-0ba0037868b3",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick",
+      "Name" : "设置班组长点击事件",
+      "Description" : "",
+      "Id" : "00d879b5-a685-4e55-86b9-8dfca04310d1",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "f25229bd-0464-43e5-976f-594db376b6bc",
+        "IsRetVal" : true
+      } ]
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick2",
+      "Name" : "设置作业长点击事件2",
+      "Description" : "",
+      "Id" : "d868811e-b0db-40cf-8827-f0264279cf42",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "b78c9841-7e1e-4b32-b81e-cb46d5d1654d",
+        "IsRetVal" : true
+      } ]
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick3",
+      "Name" : "取消关联点击事件3",
+      "Description" : "",
+      "Id" : "07f01a42-395a-4716-9070-8d7620c18273",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "AboutUsersListFrmControllerService",
+    "FormCode" : "AboutUsersList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components/AboutUsersList_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"AboutUsersList\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\n@Injectable()\\r\\nexport class AboutUsersListFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext,\\r\\n    private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private formLoadingService: FormLoadingService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n\\r\\n\\r\\n\\r\\n  /**\\r\\n   * 设置班组长点击事件\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  toolBarItemClick(): any {\\r\\n    //只能选择一条数据\\r\\n    console.log(\\\"变成全选\\\", document.querySelector(\\\"multiSelect\\\"))\\r\\n    let sonids = this.frameContext.appContext.componentManager.get(['AboutUsersList-0juc-component_aboutuserslist_data-grid-component', 'dataGrid']).checkValues\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const requestInfo = repository.restService.buildRequestInfo();\\r\\n    //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n    const actionUri = 'setteamleader';//设置班组长\\r\\n    const body = {\\r\\n      ids: sonids,\\r\\n      requestInfo: requestInfo\\r\\n    }\\r\\n    const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n    action$.subscribe(() => {\\r\\n      this.frameContext.repository.updateById('').subscribe(() => {\\r\\n        this.messageService.info(\\\"更改班组长成功!\\\");\\r\\n        this.commandService.execute(\\\"Load1\\\")\\r\\n      })\\r\\n    })\\r\\n  }\\r\\n\\r\\n  /**\\r\\n   * 设置作业长点击事件2\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  toolBarItemClick2(): any {\\r\\n    // setforman\\r\\n    //只能选择一条数据\\r\\n    console.log(\\\"变成全选\\\", document.querySelector(\\\"multiSelect\\\"))\\r\\n    let sonids = this.frameContext.appContext.componentManager.get(['AboutUsersList-0juc-component_aboutuserslist_data-grid-component', 'dataGrid']).checkValues\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const requestInfo = repository.restService.buildRequestInfo();\\r\\n    //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n    const actionUri = 'setforman';//设置作业长\\r\\n    const body = {\\r\\n      ids: sonids,\\r\\n      requestInfo: requestInfo\\r\\n    }\\r\\n    const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n    action$.subscribe(() => {\\r\\n      this.frameContext.repository.updateById('').subscribe(() => {\\r\\n        this.messageService.info(\\\"更改作业长成功!\\\");\\r\\n        this.commandService.execute(\\\"Load1\\\")\\r\\n      })\\r\\n    })\\r\\n  }\\r\\n\\r\\n  /**\\r\\n   * 取消关联点击事件3\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  toolBarItemClick3() {\\r\\n    //调用删除多行\\r\\n    this.commandService.execute(\\\"rootviewmodelRemoveRows1\\\").subscribe((res) => {\\r\\n      // console.log(\\\"res\\\", res)\\r\\n  // console.log(\\\"this\\\", this)/\\r\\n    // this.formLoadingService.hide();//隐藏显示加载数据图标\\r\\n    // this.commandService.execute(\\\"rootviewmodelRemoveRows1\\\", \\\"AboutUsersList-0juc-component_aboutuserslist_root-component\\\")\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const requestInfo = repository.restService.buildRequestInfo();\\r\\n    const actionUri = 'synteampersondatatojk';\\r\\n    const body = {\\r\\n      requestInfo: requestInfo\\r\\n    }\\r\\n    // this.formLoadingService.hide();//隐藏显示加载数据图标\\r\\n    const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n    action$.subscribe(() => {\\r\\n      // console.log(666)\\r\\n    })\\r\\n    })\\r\\n  \\r\\n  }\\r\\n\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

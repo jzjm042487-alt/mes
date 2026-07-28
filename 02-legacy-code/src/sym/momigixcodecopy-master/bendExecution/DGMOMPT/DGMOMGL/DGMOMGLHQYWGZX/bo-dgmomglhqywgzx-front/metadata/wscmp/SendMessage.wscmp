@@ -1,0 +1,128 @@
+{
+  "Header" : {
+    "Code" : "SendMessage",
+    "Type" : "WebServiceComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "审批后发送智云消息",
+    "FileName" : "SendMessage.wscmp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "5baa6a94-270c-4f1b-bc0e-554d468e85ca",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "id" : "5baa6a94-270c-4f1b-bc0e-554d468e85ca",
+    "code" : "SendMessage",
+    "name" : "审批后发送智云消息",
+    "application" : "DGMOMPT",
+    "serviceUnit" : "DGMOMGL",
+    "version" : "1.0",
+    "operations" : [ {
+      "kind" : "DefaultOperation",
+      "code" : "getProcessContext",
+      "name" : "getProcessContext",
+      "uri" : "sendMessage.SendMessageService.getProcessContext^^getProcessContext",
+      "returnType" : {
+        "kind" : "Object"
+      },
+      "parameters" : [ {
+        "kind" : "webserviceParameter",
+        "code" : "wfContext",
+        "name" : "wfContext",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      } ],
+      "extension" : {
+        "serviceId" : "sendMessage.SendMessageService.getProcessContext"
+      }
+    }, {
+      "kind" : "DefaultOperation",
+      "code" : "getSPProcessContext",
+      "name" : "getSPProcessContext",
+      "uri" : "sendMessage.SendMessageService.getSPProcessContext^^getSPProcessContext",
+      "returnType" : {
+        "kind" : "Object"
+      },
+      "parameters" : [ {
+        "kind" : "webserviceParameter",
+        "code" : "wfContext",
+        "name" : "wfContext",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      } ],
+      "extension" : {
+        "serviceId" : "sendMessage.SendMessageService.getSPProcessContext"
+      }
+    }, {
+      "kind" : "DefaultOperation",
+      "code" : "sendMessage",
+      "name" : "sendMessage",
+      "uri" : "sendMessage.SendMessageService.sendMessage^^sendMessage",
+      "returnType" : {
+        "kind" : "Object"
+      },
+      "parameters" : [ {
+        "kind" : "webserviceParameter",
+        "code" : "dataId",
+        "name" : "dataId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      }, {
+        "kind" : "webserviceParameter",
+        "code" : "procInstId",
+        "name" : "procInstId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      }, {
+        "kind" : "webserviceParameter",
+        "code" : "beId",
+        "name" : "beId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      } ],
+      "extension" : {
+        "serviceId" : "sendMessage.SendMessageService.sendMessage"
+      }
+    } ],
+    "resource" : {
+      "kind" : "RPC",
+      "serviceUnit" : "DGMOMGL",
+      "commonApi" : false,
+      "apiVersion" : "1.0.0",
+      "className" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.sendMessage.ISendMessageService"
+    },
+    "sourceInfo" : {
+      "type" : "cafIApi",
+      "serviceUnit" : "DGMOMGL",
+      "apiVersion" : "1.0.0",
+      "implementAssembly" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.sendMessage.ISendMessageService",
+      "interfaceAssembly" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.sendMessage.ISendMessageService",
+      "isCommonApi" : false
+    }
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/wscmp",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

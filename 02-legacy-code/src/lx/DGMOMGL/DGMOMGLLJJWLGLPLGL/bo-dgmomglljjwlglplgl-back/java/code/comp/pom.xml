@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <artifactId>dgmompt-dgmomgl-dgmomglljjwlglplgl-dgmomglljjwlglplgl-back</artifactId>
+        <groupId>com.inspur.gs</groupId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>dgmompt-dgmomgl-dgmomglljjwlglplgl-dgmomglljjwlglplgl-back-comp</artifactId>
+
+    <build>
+        <finalName>dgmompt-dgmomgl-dgmomglljjwlglplgl-dgmomglljjwlglplgl-back-comp</finalName>
+    </build>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.inspur.edp</groupId>
+                <artifactId>svc-expression-api</artifactId>
+                <version>0.1.61</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-multipart</artifactId>
+            <version>3.1.2</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+            <version>5.8.5</version>
+        </dependency>
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+            <version>19.3.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.iec.edp</groupId>
+            <artifactId>caf-message-api</artifactId>
+            <version>0.1.7</version>
+        </dependency>
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>svc-message-platform-api</artifactId>
+            <version>0.1.5</version>
+        </dependency>
+
+        <!-- Fastjson for JSON processing -->
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.83</version>
+        </dependency>
+
+        <!-- Apache Commons Lang3 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.12.0</version>
+        </dependency>
+
+        <!-- JetBrains Annotations -->
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>23.0.0</version>
+        </dependency>
+
+        <!-- Spring Boot Web Starter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Servlet API -->
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>javax.servlet-api</artifactId>
+        </dependency>
+
+        <!-- Apache CXF for JAX-RS frontend -->
+        <dependency>
+            <groupId>org.apache.cxf</groupId>
+            <artifactId>cxf-rt-frontend-jaxrs</artifactId>
+            <version>3.3.4</version>
+        </dependency>
+
+        <!-- Inspur EDP BEF Engine Core -->
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>bef-engine-core</artifactId>
+            <version>0.1.3</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>bql-dom</artifactId>
+            <version>0.1.12</version>
+        </dependency>
+
+        <!-- Inspur EDP CEF Entity -->
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>cef-entity</artifactId>
+        </dependency>
+
+        <!-- Inspur EDP Common DB Access -->
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>common-dbaccess</artifactId>
+        </dependency>
+
+        <!-- Common UDT API 提供 IAdministrativeInfo 等 -->
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>gsp-pfcommon-commonudt-api</artifactId>
+            <version>0.2.9</version>
+        </dependency>
+
+        <!-- CAF RPC API -->
+        <dependency>
+            <groupId>io.iec.edp</groupId>
+            <artifactId>caf-rpc-api</artifactId>
+        </dependency>
+
+        <!-- svc-expression-api 直接取本地 release 版本，避免从私有 snapshot 仓库拉取 -->
+        <dependency>
+            <groupId>com.inspur.edp</groupId>
+            <artifactId>svc-expression-api</artifactId>
+            <version>0.1.61</version>
+        </dependency>
+
+        <!-- Apache POI for Excel -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+        </dependency>
+
+        <!-- Apache Commons IO -->
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+
+        <!-- CGLib -->
+        <dependency>
+            <groupId>cglib</groupId>
+            <artifactId>cglib</artifactId>
+            <version>3.3.0</version>
+        </dependency>
+
+    </dependencies>
+
+</project>

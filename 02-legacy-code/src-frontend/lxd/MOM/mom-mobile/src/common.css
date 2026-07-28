@@ -1,0 +1,489 @@
+/* 由于框架生成的HTML不受局部（scoped）样式控制，所以写在单独的CSS文件中 */
+/* app端 =================================================================================*/
+/* 图标按钮 */
+.btn-icon {
+  border: 1px solid #EFEFEF;
+  border-radius: 3px;
+  width: calc(1.5rem + .125rem);
+  height: calc(1.5rem + .125rem);
+  text-align: center;
+  line-height: 20px;
+  box-shadow: 0 2px 6px 0 rgba(31, 35, 41, .06);
+}
+
+.fx-group .btn {
+  margin-left: 8px;
+}
+
+/* 搜索栏 */
+.header-search {
+  margin: 0;
+  border-radius: 2px;
+  background: #fff;
+  padding: 1.025rem .875rem .125rem;
+  padding-bottom: 10px;
+  border: 1px solid rgba(57, 66, 100, .08);
+}
+
+/* 表头图标 */
+.f-title-icon {
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-right: 8px;
+}
+
+
+.table-body {
+  padding: 12px 14px 6px 14px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.table-row {
+  line-height: 1.25;
+}
+
+/* 行内边距 */
+.el-table .el-table__row .el-table__cell {
+  padding: 6px 0;
+  color: rgba(0,0,0,.75);
+}
+
+.cell {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 表头 */
+th .cell::after {
+  content: '';
+  height: 77%;
+  position: absolute;
+  top: 13%;
+  right: 0;
+  border-right: 1px solid #cecece;
+}
+
+.el-table__header-wrapper {
+  background-color: var(--el-color-info-light-9);
+}
+
+/* 分页器 */
+.el-pagination {
+  justify-content: flex-end;
+  padding-top: 5px;
+}
+
+.el-pagination.is-background .el-pager li.is-active.number{
+  background-color:var(--igix-btn);
+  color: #FFF;
+}
+/* 空状态 */
+.el-table__empty-text {
+  /* padding-top: 100px;
+  min-height: 120px;
+  background-image: url(@/assets/imgs/table-norecords.png); */
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: center;
+}
+.el-loading-mask.is-fullscreen{
+  background-color: rgba(255,255,255,0.2)
+}
+.el-loading-mask.is-fullscreen .el-loading-spinner{
+  padding: 20px 0;
+  margin-left: 25%;
+  background-color: rgba(0, 0, 0, .65);
+  width: 50%;
+  border-radius: 10px;
+}
+
+#page-main {
+  border-radius: 10px;
+}
+
+/* body容器高度 */
+.body-bg{
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  background-color: #fff;
+}
+.web-body-bg{
+  width: 100%;
+  height: 100vh;
+  background-color: #fff;
+}
+/* 表单项 */
+.v-form .el-form-item>.el-form-item__label{
+  color: #000000D9;
+  font-size: 14px;
+}
+.just-label>.el-form-item__label{
+  text-align: justify;
+  width: 75px;
+  overflow: hidden;
+  display: inline-block;
+}
+.just-label>.el-form-item__label::after{
+  content: '';
+  display: inline-block;
+  width: 100%;
+}
+.just-label>.el-form-item__content::before{
+  content: '：';
+  position: absolute;
+  left: -10px;
+}
+.el-dialog__header{
+  border-bottom: 1px solid var(--el-color-info-light-8);
+  margin-left: 16px;
+}
+.el-dialog .el-dialog__body{
+  padding-top: 5px;
+}
+
+.drawer-header>.el-drawer__header{  
+  display: none;
+}
+/* 扫码 */
+.qr-list .txt{
+  font-size: 0.16rem;
+}
+.file-select{
+  height: 16px;
+  position: relative;
+}
+.file-select .txt{
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+.file-select .files{
+  opacity: 0;
+  width: 400px;
+  height: 50px;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
+/* picker选中 */
+.van-picker-column__item--selected{
+  font-size: 18px;
+  font-weight: bold;
+}
+/* 列表只滚动列表栏 */
+input:focus{
+  font-size: 0.14rem;
+}
+.fill-tabs{
+  height: 100%;
+}
+.fill-tabs .el-tabs__content,.fill-tabs .van-tabs__content{
+  height: 100%;
+}
+.fill-tabs .el-tab-pane,.fill-tabs .van-tab__panel{
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.fill-tabs .el-tabs__header{
+  margin: 0;
+}
+
+.el-tabs .el-tabs__header .el-tabs__item.is-left{
+  padding-left: 0;
+}
+/* 搜索栏 */
+.aside-search {
+  height: fit-content;
+  width: 100%;
+  padding-left: 5px;
+  padding-right: 5px;
+  top: 0;
+  background-color: #fff;
+  padding-top: 6px;
+  padding-bottom: 10px;
+  box-shadow: 2px 2px 4px 0 rgba(57, 66, 100, .08);
+}
+/* 下拉框遮罩 */
+.select-mask{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+/* 搜索项 */
+.filter-item{
+position: relative;
+height: 40px;
+width: 100%;
+}
+.fill-tabs .el-tab-pane.no-search{
+  padding: 0;/*无搜索框*/
+}
+.fill-tabs .el-tab-pane.dbl-search .aside-search{
+  height: fit-content;
+}
+/* 卡片样式设置 */
+.el-descriptions__cell .el-descriptions__label:not(.is-bordered-label){
+  margin-right: 6px;
+  font-weight: bold;
+}
+.el-descriptions--default .el-descriptions__body .el-descriptions__table:not(.is-bordered) .el-descriptions__cell{
+  padding-bottom:6px;
+}
+.card-box .el-descriptions .el-descriptions__body {
+  background-color: transparent;
+  padding: 0px 10px 8px 15px;
+}
+.card-box .el-descriptions .el-descriptions__label{
+  white-space: nowrap;
+}
+.card-box .el-descriptions .el-descriptions__content{
+  word-break: break-all;
+  color: #333;
+  font-weight: 500;
+}
+.slotBtm .el-descriptions .el-descriptions__body {
+  padding-bottom: 0px;
+}
+
+/* 打印卡 */
+.card-box .print-card .el-descriptions__cell .el-descriptions__label:not(.is-bordered-label){
+  font-size: 0.16rem;
+}
+.card-box .print-card .el-descriptions .el-descriptions__content {
+  font-weight: bold;
+  font-size: 0.16rem;
+}
+/* green 选中状态默认用此颜色 */
+.card-box .el-card.green .el-card__body{
+  /* background-color: #6cacfa7f; */
+  background-color: var(--igix-checked);
+}
+/* warning */
+.card-box .el-card.warning .el-card__body{
+  background-color: #fff8d9;
+}
+/* 字体 */
+.largefont .el-descriptions__body .el-descriptions__table .el-descriptions__cell{
+  font-size: 17px;
+}
+.boldfont .el-descriptions__body .el-descriptions__table .el-descriptions__cell{
+  font-weight: 700;
+}
+/* 打印大字体 */
+.superfont .el-descriptions__body .el-descriptions__table .el-descriptions__cell{
+  font-size: 20px;
+}
+/* 闪烁 */
+.bar-title.flash{
+  animation: flash 1s ease-in-out infinite;
+}
+@keyframes flash {
+  0%{
+    background-color: #fff;
+  }
+  50%{
+    background-color: #f26d6d;
+  }
+  100%{
+    background-color: #fff;
+  }
+}
+.card-box .el-card.nowrap .el-card__body tr td:nth-child(2n+1){
+  white-space:nowrap;
+}
+
+/* 抽屉弹窗 */
+.select-drawer .el-drawer__header{
+  display: none;
+}
+.opacity-hide{
+  opacity: 0;
+}
+/* 头部 */
+.small-modal .el-drawer__header{
+  margin-bottom: 0;
+  border: 1px solid rgba(57, 66, 100, .1);
+  padding:10px 0 10px 68px;
+  color: #333;
+  box-shadow: var(--el-box-shadow-light);
+}
+.small-modal .el-drawer__header .el-drawer__title{
+  font-size: 18px;
+}
+/* 底部 */
+.small-modal .el-drawer__footer{
+  box-shadow: var(--el-box-shadow-light);
+  border-top: 1px solid rgba(57, 66, 100, .1);
+  padding-top: 0;
+}
+/* dialog */
+.small-modal .el-dialog__header{
+  font-size: 18px;
+  padding: 10px 0 5px 0;
+}
+.fx-col .el-radio:last-child{
+  margin-right: auto;
+}
+.el-message{
+  font-size: 16px;
+}
+.basefont{
+ font-size: 17px; 
+}
+.boldfont{
+ font-size: 17px; 
+  font-weight: 700;
+}
+
+.btn-evenly>span{
+  width: 100%;
+  justify-content: space-evenly;
+}
+
+.noticon .el-input__suffix{
+  display: none;
+}
+
+/* 卡片列表内的输入框 */
+.card-input>.van-cell__value{
+  border-bottom: 1px solid;
+  padding-left: 5px;
+}
+/* 右上角叉 */
+.close-icon{
+  color: rgba(250, 35, 32, 0.959) !important;
+}
+.card-col .card-input{
+  /* padding-right: 4px; */
+  background-color: transparent;
+}
+.card-col .van-field__label{
+  font-weight: bold;
+  margin-right: 6px;
+}
+.card-item.not-mg{
+  margin: 0 10px 10px 0 !important;
+}
+
+/* 弹窗tab内的卡片 */
+.tabs-modal .el-drawer__body{
+  padding-right: 0;
+}
+.nopd-modal .el-drawer__body{
+  padding: 0;
+}
+
+/* 首页菜单bar */
+.van-tabbar-item__icon{
+  display: none;
+}
+.van-tabbar-item__text{
+  height: 100%;
+}
+
+/* x删除动画 */
+@keyframes rotateAndHide {
+  0%{
+    transform: rotateX(0);
+    display: block;
+    opacity: 1;
+  }
+  100%{
+    transform: rotateX(90deg);
+    display: none;
+    opacity: 0;
+  }
+}
+.close-anima{
+  display: none;
+  overflow: hidden;
+  animation: 0.5s rotateAndHide ;
+}
+
+/* 字头突出 */
+.eg {
+  color: #FF6666;
+  font-weight: bold;
+  font-size: 16px;
+  padding-left: 2px;
+}
+/* 打印专用 */
+.black .el-descriptions__content{
+  color: #000 !important;
+}
+.black .card-box{
+  background-color: #fff !important;
+}
+/* 按钮 */
+.el-button.el-button--primary{
+  --el-button-bg-color: var(--igix-btn);
+  --el-button-border-color:var(--igix-btn);
+  --el-button-active-bg-color: var(--igix-hover);
+  --el-button-hover-bg-color: var(--igix-hover);
+}
+.van-button.van-button--primary{
+  background-color:  var(--igix-btn);
+  border-color:var(--igix-btn);
+}
+.index99{
+  z-index: 99 !important;
+}
+
+.el-collapse-item .el-collapse-item__header{
+  padding-right: 20px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* 悬浮球 */
+.van-floating-bubble{
+  width: 40px;
+  height: 40px;
+  background-color: rgba(214, 217, 221,0.8);
+  opacity: 0.8;
+  overflow: visible;
+}
+.van-floating-bubble-act{
+  background-color: rgba(64, 158, 255,1);
+  opacity: 0.8;
+}
+
+/* dot */
+.van-badge--top-right{
+  right: 14px;
+}
+
+/* 纵向的 tabs 滚动 */
+.fill-tabs .el-tabs__nav-scroll {
+  overflow-y: auto;
+}
+.v-fill-tabs .el-tabs__header .el-tabs__nav-scroll .el-tabs__item {
+  /* 文本超出6个字符串就换行 */
+  height: auto;
+  width: 1rem;
+  white-space: normal; 
+  padding: 0.03rem 0.1rem 0.03rem 0;
+  margin-top: 5px;
+  display: block;
+  border: 1px solid;
+  border-right: none;
+  margin-top: 5px;
+}
+.v-fill-tabs .el-tabs__header .el-tabs__nav-wrap.is-left.is-scrollable {
+  padding: 0.1rem 0 0.1rem 0;
+}
+
+/* vant日期选择器兼容问题 */
+.date-range-drawer .el-drawer__body>.van-picker-group+.van-picker{
+  display: none;
+}

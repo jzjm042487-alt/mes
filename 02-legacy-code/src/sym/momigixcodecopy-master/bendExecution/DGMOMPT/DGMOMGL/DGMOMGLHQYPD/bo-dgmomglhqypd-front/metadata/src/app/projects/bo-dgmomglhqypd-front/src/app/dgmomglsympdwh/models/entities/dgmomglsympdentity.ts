@@ -1,0 +1,149 @@
+
+import { Entity, NgField, NgObject, EntityList, NgList, NgDynamic, DynamicEntity, NgEntity } from '@farris/devkit';
+import { DGMOMGLSYMPDMXEntity } from './dgmomglsympdmxentity';
+import { DGMOMGLLJJCKGLCKXXFd34Entity } from './dgmomglljjckglckxxfd34entity';
+import { DGMOMGLLJJCKGLKQXXAf84Entity } from './dgmomglljjckglkqxxaf84entity';
+import { DGMOMGLLJJCKGLKCMX119aEntity } from './dgmomglljjckglkcmx119aentity';
+import { AdministrativeInfo3facEntity } from './administrativeinfo3facentity';
+
+@NgEntity({
+    originalCode: "DGMOMGLSYMPD",
+    nodeCode: "dgmomglsympds"
+})
+export class DGMOMGLSYMPDEntity extends Entity {
+
+    @NgField({
+        originalDataField: 'ID',
+        dataField: 'id',
+        primary: true,
+        originalDataFieldType: 'String',
+        initValue: '',
+        path: 'ID',
+
+        validRules: [
+            {
+                type: 'required',
+                constraints: [true],
+            },
+            {
+                type: 'maxLength',
+                constraints: [36],
+                message: '最大长度为36',
+            }
+        ]
+    })
+    id: string;
+
+    @NgField({
+        originalDataField: 'Version',
+        dataField: 'version',
+        originalDataFieldType: 'DateTime',
+        initValue: '0001-01-01T00:00:00',
+        path: 'Version',
+        enableTimeZone: true,
+    })
+    version: string;
+
+    @NgField({
+        originalDataField: 'MomTaskCode',
+        dataField: 'momTaskCode',
+        originalDataFieldType: 'String',
+        initValue: '',
+        path: 'MomTaskCode',
+
+        validRules: [
+            {
+                type: 'maxLength',
+                constraints: [36],
+                message: '最大长度为36',
+            }
+        ]
+    })
+    momTaskCode: string;
+
+    @NgField({
+        originalDataField: 'MomDesignatedPeopleId',
+        dataField: 'momDesignatedPeopleId',
+        originalDataFieldType: 'String',
+        initValue: '',
+        path: 'MomDesignatedPeopleId',
+
+        validRules: [
+            {
+                type: 'maxLength',
+                constraints: [4000],
+                message: '最大长度为4000',
+            }
+        ]
+    })
+    momDesignatedPeopleId: string;
+
+    @NgField({
+        originalDataField: 'MomInventoryState',
+        dataField: 'momInventoryState',
+        originalDataFieldType: 'Enum',
+        defaultValue: '',
+        initValue: '0',
+        path: 'MomInventoryState',
+    })
+    momInventoryState: any;
+
+    @NgField({
+        originalDataField: 'MomDataState',
+        dataField: 'momDataState',
+        originalDataFieldType: 'Boolean',
+        initValue: false,
+        path: 'MomDataState',
+    })
+    momDataState: any;
+
+    @NgField({
+        originalDataField: 'MomDesignatedPeopleName',
+        dataField: 'momDesignatedPeopleName',
+        originalDataFieldType: 'String',
+        initValue: '',
+        path: 'MomDesignatedPeopleName',
+
+        validRules: [
+            {
+                type: 'maxLength',
+                constraints: [4000],
+                message: '最大长度为4000',
+            }
+        ]
+    })
+    momDesignatedPeopleName: string;
+
+    @NgList({
+        dataField: 'dgmomglsympdmxs',
+        originalDataField: '',
+        type: DGMOMGLSYMPDMXEntity
+
+    })
+
+    dgmomglsympdmxs: EntityList<DGMOMGLSYMPDMXEntity>;
+    @NgObject({
+        dataField: 'momWareHouseId',
+        originalDataField: 'MomWareHouseId',
+        type: DGMOMGLLJJCKGLCKXXFd34Entity
+    })
+    momWareHouseId: DGMOMGLLJJCKGLCKXXFd34Entity;
+    @NgObject({
+        dataField: 'momReservoirArea',
+        originalDataField: 'MomReservoirArea',
+        type: DGMOMGLLJJCKGLKQXXAf84Entity
+    })
+    momReservoirArea: DGMOMGLLJJCKGLKQXXAf84Entity;
+    @NgObject({
+        dataField: 'momInventoryDetailsId',
+        originalDataField: 'MomInventoryDetailsId',
+        type: DGMOMGLLJJCKGLKCMX119aEntity
+    })
+    momInventoryDetailsId: DGMOMGLLJJCKGLKCMX119aEntity;
+    @NgObject({
+        dataField: 'momCreateEdit',
+        originalDataField: 'MomCreateEdit',
+        type: AdministrativeInfo3facEntity
+    })
+    momCreateEdit: AdministrativeInfo3facEntity;
+}

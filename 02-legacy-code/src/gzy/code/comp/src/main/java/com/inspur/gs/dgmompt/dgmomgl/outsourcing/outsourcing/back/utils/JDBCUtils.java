@@ -1,0 +1,294 @@
+package com.inspur.gs.dgmompt.dgmomgl.outsourcing.outsourcing.back.utils;
+
+import com.zaxxer.hikari.HikariDataSource;
+import io.iec.edp.caf.commons.utils.SpringBeanUtils;
+
+import java.lang.reflect.Field;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 数据库连接工具
+ * fgm
+ */
+public class JDBCUtils {
+
+
+    /**
+     * @return
+     * @throws Exception
+     * @Description 获取数据库的连接
+     * @author fgm
+     * @date 上午9:11:23
+     */
+    public static Connection getConnection(String ip) throws Exception {
+        HikariDataSource hikariDataSource = SpringBeanUtils.getBean(HikariDataSource.class);
+        // 3.获取连接
+        Connection conn = hikariDataSource.getConnection();
+        return conn;
+    }
+
+
+    // 通用的增删改操作---version 2.0 （考虑上事务）
+    public static int update(Connection conn, String sql) {
+        Statement stmt = null;
+        int result = 0;
+        try {
+            stmt = conn.createStatement();
+            result += stmt.executeUpdate(sql);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            JDBCUtils.closeResource(null, stmt);
+        }
+        return result;
+    }
+
+    // 通用的增删改操作---version 2.0 （考虑上事务）
+    public static int update(Connection conn, String sql, Object... args) { // sql中占位符的个数与可变形参的长度相同！
+        PreparedStatement ps = null;
+        try {
+            // 1.预编译sql语句，返回PreparedStatement的实例
+            ps = conn.prepareStatement(sql);
+            // 2.填充占位符
+            for (int i = 0; i < args.length; i++) {
+                ps.setObject(i + 1, args[i]);// 小心参数声明错误！！
+            }
+            // 3.执行
+            return ps.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            // 4.资源的关闭
+            JDBCUtils.closeResource(null, ps);
+        }
+        return 0;
+    }
+
+    // 通用的查询操作，用于返回数据表中的一条记录（version 2.0：考虑上事务）
+    public static <T> T getInstance(Connection conn, Class<T> clazz, String sql, Object... args) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+
+            ps = conn.prepareStatement(sql);
+            for (int i = 0; i < args.length; i++) {
+                ps.setObject(i + 1, args[i]);
+            }
+
+            rs = ps.executeQuery();
+            // 获取结果集的元数据 :ResultSetMetaData
+            ResultSetMetaData rsmd = rs.getMetaData();
+            // 通过ResultSetMetaData获取结果集中的列数
+            int columnCount = rsmd.getColumnCount();
+
+            if (rs.next()) {
+                T t = clazz.newInstance();
+                // 处理结果集一行数据中的每一个列
+                for (int i = 0; i < columnCount; i++) {
+                    // 获取列值
+                    Object columValue = rs.getObject(i + 1);
+
+                    // 获取每个列的列名
+                    // String columnName = rsmd.getColumnName(i + 1);
+                    String columnLabel = rsmd.getColumnLabel(i + 1);
+                    Field[] declaredFields = clazz.getDeclaredFields();
+                    for (Field f : declaredFields) {
+                        f.setAccessible(true);
+                        if (columnLabel.toUpperCase().equals(f.getName().toUpperCase())) {
+                            f.set(t, columValue);
+                            break;
+                        }
+                    }
+                    // 给t对象指定的columnName属性，赋值为columValue：通过反射
+//                    Field field = clazz.getDeclaredField(columnLabel.toUpperCase());
+//                    field.setAccessible(true);
+//                    field.set(t, columValue);
+                }
+                return t;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            JDBCUtils.closeResource(null, ps, rs);
+        }
+
+        return null;
+    }
+
+    // 通用的查询操作，用于返回数据表中的多条记录构成的集合（version 2.0：考虑上事务）
+    public static <T> List<T> getForList(Connection conn, Class<T> clazz, String sql, Object... args) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement(sql);
+            for (int i = 0; i < args.length; i++) {
+                ps.setObject(i + 1, args[i]);
+            }
+            rs = ps.executeQuery();
+            // 获取结果集的元数据 :ResultSetMetaData
+            ResultSetMetaData rsmd = rs.getMetaData();
+            // 通过ResultSetMetaData获取结果集中的列数
+            int columnCount = rsmd.getColumnCount();
+            // 创建集合对象
+            ArrayList<T> list = new ArrayList<T>();
+            while (rs.next()) {
+                T t = clazz.newInstance();
+                // 处理结果集一行数据中的每一个列:给t对象指定的属性赋值
+                for (int i = 0; i < columnCount; i++) {
+                    // 获取列值
+                    Object columValue = rs.getObject(i + 1);
+//                    if ((columValue instanceof oracle.sql.CLOB)) {
+//                        columValue = clobToString((CLOB) columValue);
+//                    }
+                    // 获取每个列的列名
+                    //String columnName = rsmd.getColumnName(i + 1);
+                    String columnLabel = rsmd.getColumnLabel(i + 1);
+                    // 给t对象指定的columnName属性，赋值为columValue：通过反射
+                    Field[] declaredFields = clazz.getDeclaredFields();
+                    for (Field f : declaredFields) {
+                        f.setAccessible(true);
+                        if (columnLabel.toUpperCase().equals(f.getName().toUpperCase())) {
+                            f.set(t, columValue);
+                            break;
+                        }
+                    }
+//                    Field field = clazz.getDeclaredField(columnLabel.toUpperCase());
+//                    field.setAccessible(true);
+//                    field.set(t, columValue);
+                }
+                list.add(t);
+            }
+
+            return list;
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            JDBCUtils.closeResource(null, ps, rs);
+        }
+
+        return null;
+    }
+
+//    public static String clobToString(CLOB clob) {
+//        String reString = "";
+//        Reader is = null;
+//        try {
+//            is = clob.getCharacterStream();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//        // 得到流
+//        BufferedReader br = new BufferedReader(is);
+//        String s = null;
+//        try {
+//            s = br.readLine();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//        StringBuffer sb = new StringBuffer();
+//        while (s != null) {
+//            // 执行循环将字符串全部取出付值给StringBuffer由StringBuffer转成STRING
+//            sb.append(s);
+//            try {
+//                s = br.readLine();
+//            } catch (Exception e) {
+//                // TODO Auto-generated catch block
+//                e.printStackTrace();
+//            }
+//        }
+//        reString = sb.toString();
+//        return reString;
+//    }
+
+    //用于查询特殊值的通用的方法
+    public static <E> E getValue(Connection conn, String sql, Object... args) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            ps = conn.prepareStatement(sql);
+            for (int i = 0; i < args.length; i++) {
+                ps.setObject(i + 1, args[i]);
+
+            }
+
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return (E) rs.getObject(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            JDBCUtils.closeResource(null, ps, rs);
+        }
+        return null;
+
+    }
+
+
+    /**
+     * @param conn
+     * @param ps
+     * @Description 关闭连接和Statement的操作
+     * @author fgm
+     * @date 上午9:12:40
+     */
+    public static void closeResource(Connection conn, Statement ps) {
+        try {
+            if (ps != null)
+                ps.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (conn != null)
+                conn.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * @param conn
+     * @param ps
+     * @param rs
+     * @Description 关闭资源操作
+     * @author fgm
+     * @date 上午10:21:15
+     */
+    public static void closeResource(Connection conn, Statement ps, ResultSet rs) {
+        try {
+            if (ps != null)
+                ps.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (conn != null)
+                conn.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        try {
+            if (rs != null)
+                rs.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public static void dataRollback(Connection conn) {
+        try {
+            if (conn != null) {
+                conn.rollback();
+            }
+        } catch (Exception e1) {
+            e1.printStackTrace();
+            throw new RuntimeException("操作失败！未知原因");
+        }
+    }
+
+
+}

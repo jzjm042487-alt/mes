@@ -1,0 +1,151 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglyjyzzjgzyz-front": {
+      "root": "projects/bo-dgmomglyjyzzjgzyz-front/",
+      "sourceRoot": "projects/bo-dgmomglyjyzzjgzyz-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglyjyzzjgzyz-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglyjyzzjgzyz-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglyjyzzjgzyz-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1779261370320",
+            "tsConfig": "projects/bo-dgmomglyjyzzjgzyz-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "dgmomglyjyzyzfromz": {
+                "entry": "src/app/dgmomglyjyzyzfromz/dgmomglyjyzyzfromz.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglyjyzyzfromz"
+              },
+              "dgmomglyjyzyzfromt": {
+                "entry": "src/app/dgmomglyjyzyzfromt/dgmomglyjyzyzfromt.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglyjyzyzfromt"
+              },
+              "yjygsdgxzb": {
+                "entry": "src/app/yjygsdgxzb/yjygsdgxzb.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "yjygsdgxzb"
+              },
+              "yjygsdgxcard": {
+                "entry": "src/app/yjygsdgxcard/yjygsdgxcard.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "yjygsdgxcard"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "D:/mywork/岳均/浪潮/workplace/yangjingyuPro/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "D:/mywork/岳均/浪潮/workplace/yangjingyuPro/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromz/i18n": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromz/i18n",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromz/expressions": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromz/expressions",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromz/viewrules": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromz/viewrules",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromz/metadata": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromz",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromz/services/dist-rollup": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromz/services",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromt/i18n": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromt/i18n",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromt/expressions": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromt/expressions",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromt/viewrules": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromt/viewrules",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromt/metadata": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromt",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/dgmomglyjyzyzfromt/services/dist-rollup": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/dgmomglyjyzyzfromt/services",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxzb/i18n": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxzb/i18n",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxzb/expressions": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxzb/expressions",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxzb/viewrules": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxzb/viewrules",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxzb/metadata": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxzb",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxzb/services/dist-rollup": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxzb/services",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxcard/i18n": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxcard/i18n",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxcard/expressions": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxcard/expressions",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxcard/viewrules": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxcard/viewrules",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxcard/metadata": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxcard",
+              "projects/bo-dgmomglyjyzzjgzyz-front/src/app/yjygsdgxcard/services/dist-rollup": "dist-rollup/bo-dgmomglyjyzzjgzyz-front/yjygsdgxcard/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1779261370320",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglyjyzzjgzyz-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglyjyzzjgzyz-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglyjyzzjgzyz-front"
+}

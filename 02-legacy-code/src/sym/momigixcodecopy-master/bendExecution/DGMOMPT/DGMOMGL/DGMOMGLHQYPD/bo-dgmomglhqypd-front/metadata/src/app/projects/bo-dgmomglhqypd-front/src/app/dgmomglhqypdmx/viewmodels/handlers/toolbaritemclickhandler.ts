@@ -1,0 +1,25 @@
+
+import { Injectable } from '@angular/core';
+import { CommandHandler, NgCommandHandler, CommandContext } from '@farris/devkit';
+
+import { DGMOMGLHQYPDMXFrmControllerService as DGMOMGLHQYPDMXFrmControllerService1 } from '../../services/dgmomglhqypdmx_frm_controller';
+
+@Injectable()
+@NgCommandHandler({
+    commandName: 'toolBarItemClick'
+})
+export class toolBarItemClickHandler extends CommandHandler {
+    constructor(
+        public _DGMOMGLHQYPDMXFrmControllerService1: DGMOMGLHQYPDMXFrmControllerService1
+    ) {
+        super();
+    }
+
+    schedule() {
+        this.addTask('toolBarItemClick', (context: CommandContext) => {
+            const args = [];
+            return this.invoke(this._DGMOMGLHQYPDMXFrmControllerService1, 'toolBarItemClick', args, context);
+        });
+
+    }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "vue3-ts-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --strictPort true --host 0.0.0.0",
+    "build": "vue-tsc && vite build ",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.1.0",
+    "@vant/compat": "^1.0.1",
+    "@vitejs/plugin-basic-ssl": "^1.0.1",
+    "axios": "^1.4.0",
+    "element-plus": "^2.3.8",
+    "file-saver": "^2.0.5",
+    "html5-qrcode": "^2.3.8",
+    "js-cookie": "^3.0.1",
+    "mockjs": "^1.1.0",
+    "require": "^2.4.20",
+    "terser": "^5.31.0",
+    "uuid": "^9.0.1",
+    "vant": "^4.9.8",
+    "vite-plugin-compression": "^0.5.1",
+    "vue": "^3.3.4",
+    "vue-router": "^4.2.4"
+  },
+  "devDependencies": {
+    "@types/file-saver": "^2.0.5",
+    "@types/js-cookie": "^3.0.3",
+    "@types/mockjs": "^1.0.7",
+    "@types/node": "^20.4.2",
+    "@types/uuid": "^9.0.4",
+    "@vitejs/plugin-legacy": "^4.1.1",
+    "@vitejs/plugin-vue": "^4.2.3",
+    "sass": "^1.63.6",
+    "typescript": "^5.0.2",
+    "unplugin-auto-import": "^0.16.6",
+    "unplugin-vue-components": "^0.25.1",
+    "vite": "^4.4.0",
+    "vue-tsc": "^1.8.3"
+  },
+  "description": "- 默认使用**VS Code**编辑器，开始前请停用 **octref.vetur**插件，该插件不适用于Vue3语法检验，下载 **Vue.volar**插件进行语法校验\r - vite.config.ts 中默认对`/api`路径做了代理，请按需修改；\r - 如果是访问igix内部接口， request.ts 中需要手动添加Cookie，此Cookie从登录后的igix页面请求或存储中获取\r - router中路由守卫进行了Web端的登录信息校验；index.ts有两个路由数组，分别是Web端和Mobile端的基本模板，请按需选择 **选择移动开发时，需要放开App.vue中的App高度注释**\r - `npm i `下载依赖；`npm run dev `运行项目;`npm run build`前请按需修改vite.config.ts中的资源访问路径**base**\r - 此项目仅提供模板，无法提交默认git，请新建仓库并设置git远端路径",
+  "main": "index.js",
+  "author": "",
+  "license": "ISC"
+}

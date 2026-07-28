@@ -1,0 +1,171 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-gjgz-front": {
+      "root": "projects/bo-gjgz-front/",
+      "sourceRoot": "projects/bo-gjgz-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-gjgz-front",
+            "ngcOut": "out-tsc/app/projects/bo-gjgz-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-gjgz-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1782204425558",
+            "tsConfig": "projects/bo-gjgz-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "gjgzjyhhjllist": {
+                "entry": "src/app/gjgzjyhhjllist/gjgzjyhhjllist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gjgzjyhhjllist"
+              },
+              "gjgzjcxxlist": {
+                "entry": "src/app/gjgzjcxxlist/gjgzjcxxlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gjgzjcxxlist"
+              },
+              "gjgzcrklist": {
+                "entry": "src/app/gjgzcrklist/gjgzcrklist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gjgzcrklist"
+              },
+              "gjgzdcldj": {
+                "entry": "src/app/gjgzdcldj/gjgzdcldj.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gjgzdcldj"
+              },
+              "gjgzsp": {
+                "entry": "src/app/gjgzsp/gjgzsp.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gjgzsp"
+              },
+              "toolwaitdataview": {
+                "entry": "src/app/toolwaitdataview/toolwaitdataview.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "toolwaitdataview"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/bendExecution/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/bendExecution/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-gjgz-front/src/app/gjgzjyhhjllist/i18n": "dist-rollup/bo-gjgz-front/gjgzjyhhjllist/i18n",
+              "projects/bo-gjgz-front/src/app/gjgzjyhhjllist/expressions": "dist-rollup/bo-gjgz-front/gjgzjyhhjllist/expressions",
+              "projects/bo-gjgz-front/src/app/gjgzjyhhjllist/viewrules": "dist-rollup/bo-gjgz-front/gjgzjyhhjllist/viewrules",
+              "projects/bo-gjgz-front/src/app/gjgzjyhhjllist/metadata": "dist-rollup/bo-gjgz-front/gjgzjyhhjllist",
+              "projects/bo-gjgz-front/src/app/gjgzjyhhjllist/services/dist-rollup": "dist-rollup/bo-gjgz-front/gjgzjyhhjllist/services",
+              "projects/bo-gjgz-front/src/app/gjgzjcxxlist/i18n": "dist-rollup/bo-gjgz-front/gjgzjcxxlist/i18n",
+              "projects/bo-gjgz-front/src/app/gjgzjcxxlist/expressions": "dist-rollup/bo-gjgz-front/gjgzjcxxlist/expressions",
+              "projects/bo-gjgz-front/src/app/gjgzjcxxlist/viewrules": "dist-rollup/bo-gjgz-front/gjgzjcxxlist/viewrules",
+              "projects/bo-gjgz-front/src/app/gjgzjcxxlist/metadata": "dist-rollup/bo-gjgz-front/gjgzjcxxlist",
+              "projects/bo-gjgz-front/src/app/gjgzjcxxlist/services/dist-rollup": "dist-rollup/bo-gjgz-front/gjgzjcxxlist/services",
+              "projects/bo-gjgz-front/src/app/gjgzcrklist/i18n": "dist-rollup/bo-gjgz-front/gjgzcrklist/i18n",
+              "projects/bo-gjgz-front/src/app/gjgzcrklist/expressions": "dist-rollup/bo-gjgz-front/gjgzcrklist/expressions",
+              "projects/bo-gjgz-front/src/app/gjgzcrklist/viewrules": "dist-rollup/bo-gjgz-front/gjgzcrklist/viewrules",
+              "projects/bo-gjgz-front/src/app/gjgzcrklist/metadata": "dist-rollup/bo-gjgz-front/gjgzcrklist",
+              "projects/bo-gjgz-front/src/app/gjgzcrklist/services/dist-rollup": "dist-rollup/bo-gjgz-front/gjgzcrklist/services",
+              "projects/bo-gjgz-front/src/app/gjgzdcldj/i18n": "dist-rollup/bo-gjgz-front/gjgzdcldj/i18n",
+              "projects/bo-gjgz-front/src/app/gjgzdcldj/expressions": "dist-rollup/bo-gjgz-front/gjgzdcldj/expressions",
+              "projects/bo-gjgz-front/src/app/gjgzdcldj/viewrules": "dist-rollup/bo-gjgz-front/gjgzdcldj/viewrules",
+              "projects/bo-gjgz-front/src/app/gjgzdcldj/metadata": "dist-rollup/bo-gjgz-front/gjgzdcldj",
+              "projects/bo-gjgz-front/src/app/gjgzdcldj/services/dist-rollup": "dist-rollup/bo-gjgz-front/gjgzdcldj/services",
+              "projects/bo-gjgz-front/src/app/gjgzsp/i18n": "dist-rollup/bo-gjgz-front/gjgzsp/i18n",
+              "projects/bo-gjgz-front/src/app/gjgzsp/expressions": "dist-rollup/bo-gjgz-front/gjgzsp/expressions",
+              "projects/bo-gjgz-front/src/app/gjgzsp/viewrules": "dist-rollup/bo-gjgz-front/gjgzsp/viewrules",
+              "projects/bo-gjgz-front/src/app/gjgzsp/metadata": "dist-rollup/bo-gjgz-front/gjgzsp",
+              "projects/bo-gjgz-front/src/app/gjgzsp/services/dist-rollup": "dist-rollup/bo-gjgz-front/gjgzsp/services",
+              "projects/bo-gjgz-front/src/app/toolwaitdataview/i18n": "dist-rollup/bo-gjgz-front/toolwaitdataview/i18n",
+              "projects/bo-gjgz-front/src/app/toolwaitdataview/expressions": "dist-rollup/bo-gjgz-front/toolwaitdataview/expressions",
+              "projects/bo-gjgz-front/src/app/toolwaitdataview/viewrules": "dist-rollup/bo-gjgz-front/toolwaitdataview/viewrules",
+              "projects/bo-gjgz-front/src/app/toolwaitdataview/metadata": "dist-rollup/bo-gjgz-front/toolwaitdataview",
+              "projects/bo-gjgz-front/src/app/toolwaitdataview/services/dist-rollup": "dist-rollup/bo-gjgz-front/toolwaitdataview/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1782204425558",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-gjgz-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-gjgz-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-gjgz-front"
+}

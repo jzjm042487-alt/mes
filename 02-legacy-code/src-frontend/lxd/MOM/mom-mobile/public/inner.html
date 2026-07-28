@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOM</title>
+</head>
+<body>
+  <script>
+  // 检测设备类型
+  function detectDeviceType() {
+    const ua = navigator.userAgent;
+    
+    // 检测移动设备
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)) {
+      // 进一步区分平板和手机
+      if (/iPad/i.test(ua)) {
+        return 'tablet';
+      } else {
+        return 'mobile';
+      }
+    } 
+    // 检测触摸设备但UA不识别为移动设备（如带触摸屏的PC）
+    else if ('ontouchstart' in window) {
+      return 'desktop-touch';
+    } 
+    // 默认认为是桌面设备
+    else {
+      return 'desktop';
+    }
+  }
+
+  // 根据设备类型执行不同操作
+  const deviceType = detectDeviceType();
+  if (deviceType === 'desktop') {
+    // 桌面设备：创建iframe
+    const iframe = document.createElement('iframe');
+    iframe.src = '/lxd/mobile/inner/index.html';
+    iframe.style.width = '390px';
+    iframe.style.height = '95vh';
+    iframe.style.minHeight = '600px';
+    iframe.style.border = 'none';
+    iframe.style.display = 'block';
+    iframe.style.margin = '0 auto';
+    iframe.style.boxShadow = '0 0 20px rgba(0, 0, 0, 0.1)';
+    
+    // 设置body样式
+    document.body.style.margin = '0';
+    document.body.style.padding = '0';
+    document.body.style.display = 'flex';
+    document.body.style.justifyContent = 'center';
+    document.body.style.alignItems = 'center';
+    document.body.style.minHeight = '100vh';
+    document.body.style.backgroundColor = '#f5f5f5';
+    
+    // 将iframe添加到body
+    document.body.appendChild(iframe);
+  } else {
+    // 移动设备：直接跳转
+    window.location.href = '/lxd/mobile/inner/index.html';
+  }
+  </script>
+</body>
+</html>

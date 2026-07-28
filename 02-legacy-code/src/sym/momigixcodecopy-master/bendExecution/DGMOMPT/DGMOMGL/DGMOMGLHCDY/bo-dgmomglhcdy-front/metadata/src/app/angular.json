@@ -1,0 +1,131 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglhcdy-front": {
+      "root": "projects/bo-dgmomglhcdy-front/",
+      "sourceRoot": "projects/bo-dgmomglhcdy-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglhcdy-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglhcdy-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglhcdy-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1781076479602",
+            "tsConfig": "projects/bo-dgmomglhcdy-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "weldmatesubstitut": {
+                "entry": "src/app/weldmatesubstitut/weldmatesubstitut.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "weldmatesubstitut"
+              },
+              "designatedweldingmaterialsubstitution": {
+                "entry": "src/app/designatedweldingmaterialsubstitution/designatedweldingmaterialsubstitution.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "designatedweldingmaterialsubstitution"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/bendExecution/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/bendExecution/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglhcdy-front/src/app/weldmatesubstitut/i18n": "dist-rollup/bo-dgmomglhcdy-front/weldmatesubstitut/i18n",
+              "projects/bo-dgmomglhcdy-front/src/app/weldmatesubstitut/expressions": "dist-rollup/bo-dgmomglhcdy-front/weldmatesubstitut/expressions",
+              "projects/bo-dgmomglhcdy-front/src/app/weldmatesubstitut/viewrules": "dist-rollup/bo-dgmomglhcdy-front/weldmatesubstitut/viewrules",
+              "projects/bo-dgmomglhcdy-front/src/app/weldmatesubstitut/metadata": "dist-rollup/bo-dgmomglhcdy-front/weldmatesubstitut",
+              "projects/bo-dgmomglhcdy-front/src/app/weldmatesubstitut/services/dist-rollup": "dist-rollup/bo-dgmomglhcdy-front/weldmatesubstitut/services",
+              "projects/bo-dgmomglhcdy-front/src/app/designatedweldingmaterialsubstitution/i18n": "dist-rollup/bo-dgmomglhcdy-front/designatedweldingmaterialsubstitution/i18n",
+              "projects/bo-dgmomglhcdy-front/src/app/designatedweldingmaterialsubstitution/expressions": "dist-rollup/bo-dgmomglhcdy-front/designatedweldingmaterialsubstitution/expressions",
+              "projects/bo-dgmomglhcdy-front/src/app/designatedweldingmaterialsubstitution/viewrules": "dist-rollup/bo-dgmomglhcdy-front/designatedweldingmaterialsubstitution/viewrules",
+              "projects/bo-dgmomglhcdy-front/src/app/designatedweldingmaterialsubstitution/metadata": "dist-rollup/bo-dgmomglhcdy-front/designatedweldingmaterialsubstitution",
+              "projects/bo-dgmomglhcdy-front/src/app/designatedweldingmaterialsubstitution/services/dist-rollup": "dist-rollup/bo-dgmomglhcdy-front/designatedweldingmaterialsubstitution/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1781076479602",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglhcdy-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglhcdy-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglhcdy-front"
+}

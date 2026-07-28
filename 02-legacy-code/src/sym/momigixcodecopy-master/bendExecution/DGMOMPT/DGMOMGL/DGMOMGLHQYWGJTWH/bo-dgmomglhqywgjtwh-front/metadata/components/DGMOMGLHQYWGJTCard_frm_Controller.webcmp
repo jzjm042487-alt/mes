@@ -1,0 +1,54 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYWGJTCard_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGJTWH.DGMOMGLHQYWGJTWH.Front",
+    "CertId" : null,
+    "Name" : "弯管简图维护_frm_Controller",
+    "FileName" : "DGMOMGLHQYWGJTCard_frm_Controller.webcmp",
+    "BizobjectID" : "b5d61e11-9fd5-6b5b-8b99-294cdd84d856",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "f2c77f4d-33b5-400e-8da9-af14540ddc87",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "弯管简图维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGJTWH/bo-dgmomglhqywgjtwh-front/metadata/components/DGMOMGLHQYWGJTCard_frm_Controller.ts",
+      "className" : "DGMOMGLHQYWGJTCardFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLHQYWGJTCard_frm_Controller",
+    "Id" : "f2c77f4d-33b5-400e-8da9-af14540ddc87",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "uploadHeadImage",
+      "Name" : "上传图片",
+      "Description" : "",
+      "Id" : "2d7311be-e237-455d-b344-317804126bdb",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLHQYWGJTCardFrmControllerService",
+    "FormCode" : "DGMOMGLHQYWGJTCard",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGJTWH/bo-dgmomglhqywgjtwh-front/metadata/components/DGMOMGLHQYWGJTCard_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGJTWH/bo-dgmomglhqywgjtwh-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLHQYWGJTCard\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { of } from 'rxjs';\\r\\nimport { tap, switchMap } from 'rxjs/operators';\\r\\nimport { AppContext, BindingList, FrameContext } from '@farris/devkit';\\r\\nimport { CommandService, AttachmentService, FormLoadingService, FormErrorService } from '@farris/command-services';\\r\\n\\r\\n@Injectable()\\r\\nexport class DGMOMGLHQYWGJTCardFrmControllerService {\\r\\n  constructor(  private appContext: AppContext,\\r\\n        private frameContext: FrameContext,\\r\\n        private commandService: CommandService,\\r\\n        private attachmentService: AttachmentService,\\r\\n        private loadingService: FormLoadingService,\\r\\n        private errorService: FormErrorService) { }\\r\\n  /**\\r\\n   * 上传图片\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  uploadHeadImage() {\\r\\n    const attachmentInfoFieldPath = '/momDrawFileUP';\\r\\n    const rootDirId = 'default-root';\\r\\n    const subDirName = this.frameContext.bindingData.getList().currentId;\\r\\n    const fileType = '*.png; *.jpeg; *.jpg*';\\r\\n    console.log(subDirName)\\r\\n    if (subDirName) {\\r\\n      return this.attachmentService.uploadAndUpdateRow(\\r\\n        attachmentInfoFieldPath,\\r\\n        rootDirId,\\r\\n        subDirName,\\r\\n        fileType\\r\\n      ).pipe(\\r\\n        tap(\\r\\n          () => {\\r\\n            this.loadingService.hide();\\r\\n          },\\r\\n          (error) => {\\r\\n            this.loadingService.hide();\\r\\n            this.errorService.exception(\\\"上传头像失败\\\", error);\\r\\n          }\\r\\n        )\\r\\n      );\\r\\n    }\\r\\n  }\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

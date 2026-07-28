@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,//局部变量未读取
+    "noUnusedParameters": false,//函数参数未读取
+    "noFallthroughCasesInSwitch": true,//switch
+
+    /* 自定义 */ 
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+    },
+    "allowUnreachableCode":true,//不报告执行不到的代码错误
+    "noEmitOnError":true,//报错不编译
+    "noImplicitThis": false,/* 不允许this隐式的指向any */
+  },
+// "src/**/*.ts",
+  "include": [ "src/**/*.d.ts", "src/**/*.tsx"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

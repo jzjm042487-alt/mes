@@ -1,0 +1,171 @@
+{
+  "Header" : {
+    "Code" : "gxtqqcz_hlp",
+    "Type" : "GSPViewModel",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front",
+    "CertId" : null,
+    "Name" : "备料工序提前期材质_ViewObject",
+    "FileName" : "gxtqqcz_hlp.vo",
+    "BizobjectID" : "67ea7515-dd9d-6934-9d9f-fa30c4fa4694",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "2e046c14-a7aa-481a-ac51-86504925f247",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Back",
+      "Code" : "DGMOMGLHQYCZGL",
+      "Name" : "材质管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "7537d44a-c3b7-86bb-8dbe-7d812c3a728b"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "6f8e94ea-cf65-4d87-a536-80663a653ff1",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front",
+      "Code" : "gxtqqcz_hlp.vo",
+      "Name" : "gxtqqcz_hlp.vo",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "67ea7515-dd9d-6934-9d9f-fa30c4fa4694"
+    }
+  } ],
+  "Content" : {
+    "ID" : "2e046c14-a7aa-481a-ac51-86504925f247",
+    "Code" : "gxtqqcz_hlp",
+    "Name" : "备料工序提前期材质_ViewObject",
+    "GeneratingAssembly" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front.Vo",
+    "IsUseNamespaceConfig" : true,
+    "IsSimplifyGen" : true,
+    "MainObject" : {
+      "ID" : "b8cc5dd4-1f79-498f-bce5-8b9f1523b994",
+      "Code" : "DGMOMGLHQYCZGL",
+      "Name" : "材质管理",
+      "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front.Vo.gxtqqcz_hlp.DGMOMGLHQYCZGL",
+      "ContainElements" : [ {
+        "ID" : "d03e4c52-513a-4a6b-b1cf-b8d13e7d2dcb",
+        "LabelID" : "ID",
+        "ChildAssociations" : [ ],
+        "Code" : "ID",
+        "Name" : "主键",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsRequire" : true,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+          "TargetObjId" : "b75987d7-2730-45b8-8208-9dd3dff91298",
+          "TargetObjectId" : "b1b003da-a48f-4b75-9508-0f5a8e426b9c",
+          "TargetElementId" : "b75987d7-2730-45b8-8208-9dd3dff91298"
+        }
+      }, {
+        "ID" : "9eb46137-cc39-4f81-ae41-7fae027a1661",
+        "LabelID" : "MomMaterialPage",
+        "ChildAssociations" : [ ],
+        "Code" : "MomMaterialPage",
+        "Name" : "材料分类",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+          "TargetObjId" : "9ca454a9-78fc-4327-a2c5-006186a00031",
+          "TargetObjectId" : "b1b003da-a48f-4b75-9508-0f5a8e426b9c",
+          "TargetElementId" : "9ca454a9-78fc-4327-a2c5-006186a00031"
+        }
+      }, {
+        "ID" : "bb65f878-4538-4cf3-a923-9b51cb027362",
+        "LabelID" : "MomMaterialType",
+        "ChildAssociations" : [ ],
+        "Code" : "MomMaterialType",
+        "Name" : "材料类型",
+        "ObjectType" : "Enum",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "EnumIndexType" : 1,
+        "ContainEnumValues" : [ {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front.Vo.gxtqqcz_hlp.DGMOMGLHQYCZGL.MomMaterialType.0",
+          "Index" : 0,
+          "IsDefaultEnum" : true,
+          "StringIndex" : "0",
+          "Value" : "0",
+          "Name" : "合金钢"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front.Vo.gxtqqcz_hlp.DGMOMGLHQYCZGL.MomMaterialType.1",
+          "Index" : 1,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "1",
+          "Value" : "1",
+          "Name" : "非合金钢"
+        } ],
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+          "TargetObjId" : "674e90fc-7c19-4a56-ae7d-326e65904089",
+          "TargetObjectId" : "b1b003da-a48f-4b75-9508-0f5a8e426b9c",
+          "TargetElementId" : "674e90fc-7c19-4a56-ae7d-326e65904089"
+        }
+      }, {
+        "ID" : "21a6821d-0de5-4fad-95f8-8eca4ba079bc",
+        "LabelID" : "MomMaterialQuality",
+        "ChildAssociations" : [ ],
+        "Code" : "MomMaterialQuality",
+        "Name" : "材质",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+          "TargetObjId" : "f4069653-b16a-4bbf-a1a5-84e11c011be9",
+          "TargetObjectId" : "b1b003da-a48f-4b75-9508-0f5a8e426b9c",
+          "TargetElementId" : "f4069653-b16a-4bbf-a1a5-84e11c011be9"
+        }
+      } ],
+      "RefObjectName" : "0bf8f6c6-d2ff-4281-9faf-5774a4a49234",
+      "ColumnGenerateID" : {
+        "ColumnParameters" : [ ],
+        "ElementID" : "d03e4c52-513a-4a6b-b1cf-b8d13e7d2dcb",
+        "GenerateType" : "Guid"
+      },
+      "ContainConstraints" : [ {
+        "ID" : "80860910-2472-4eba-be0f-779e4fe66536",
+        "Code" : "ciazhi",
+        "Name" : "材质约束",
+        "I18nResourceInfoPrefix" : ""
+      } ],
+      "BelongModelID" : "2e046c14-a7aa-481a-ac51-86504925f247",
+      "Mapping" : {
+        "MapType" : "BEObject",
+        "TargetMetadataId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+        "TargetObjId" : "b1b003da-a48f-4b75-9508-0f5a8e426b9c"
+      }
+    },
+    "Variables" : {
+      "ID" : "0493e330-2c22-456f-b36d-dcf3b64f6472",
+      "Code" : "gxtqqcz_hlpVariable",
+      "Name" : "备料工序提前期材质_ViewObject变量",
+      "I18nResourceInfoPrefix" : ""
+    },
+    "ConvertMsg" : false,
+    "Mapping" : {
+      "MapType" : "BizEntity",
+      "TargetMetadataId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+      "TargetObjId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5"
+    },
+    "ExtendProperties" : { }
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMGXTQQ/bo-dgmomglsymgxtqq-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

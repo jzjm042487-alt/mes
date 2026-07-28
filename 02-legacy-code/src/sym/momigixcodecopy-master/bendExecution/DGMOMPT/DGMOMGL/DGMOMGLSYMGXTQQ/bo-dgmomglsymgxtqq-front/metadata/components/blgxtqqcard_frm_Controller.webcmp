@@ -1,0 +1,65 @@
+{
+  "Header" : {
+    "Code" : "blgxtqqcard_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front",
+    "CertId" : null,
+    "Name" : "备料工序提前期维护_frm_Controller",
+    "FileName" : "blgxtqqcard_frm_Controller.webcmp",
+    "BizobjectID" : "67ea7515-dd9d-6934-9d9f-fa30c4fa4694",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "7d7caf8f-0354-41e1-ad3a-49a5438e38ab",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "备料工序提前期维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLSYMGXTQQ/bo-dgmomglsymgxtqq-front/metadata/components/blgxtqqcard_frm_Controller.ts",
+      "className" : "BlgxtqqcardFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "blgxtqqcard_frm_Controller",
+    "Id" : "7d7caf8f-0354-41e1-ad3a-49a5438e38ab",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "mysave",
+      "Name" : "自定义保存关闭",
+      "Description" : "",
+      "Id" : "b9cb8a8e-8397-492d-841c-1f49d472e894",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "myload",
+      "Name" : "自定义load",
+      "Description" : "",
+      "Id" : "52026b80-2e87-420a-be5f-f9eadc32ca75",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "BlgxtqqcardFrmControllerService",
+    "FormCode" : "blgxtqqcard",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLSYMGXTQQ/bo-dgmomglsymgxtqq-front/metadata/components/blgxtqqcard_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMGXTQQ/bo-dgmomglsymgxtqq-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"blgxtqqcard\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\n@Injectable()\\r\\nexport class BlgxtqqcardFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext, private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n\\r\\n  /**\\r\\n  *自定义保存关闭\\r\\n  * @remarks \\r\\n  * @returns \\r\\n  */\\r\\n  mysave() {\\r\\n    // console.log(6666)\\r\\n    let data = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).data;\\r\\n    let flag = data.some((val, index) => {\\r\\n      if (val.momLowerLimitWallThickness == null && val.momUpperLimitWallThickness == null) {\\r\\n        this.messageService.error(`请输入壁厚上限值或者壁厚下限值!`)\\r\\n        return true\\r\\n      }\\r\\n      else if (val.momUpperLimitWallThickness != null && val.momLowerLimitWallThickness >= val.momUpperLimitWallThickness) {\\r\\n        this.messageService.error(`第${index + 1}行,壁厚下限值不能大于壁厚上限值！`)\\r\\n        return true\\r\\n      }\\r\\n      else if (val.momLowerLimitWallThickness != null && val.momLowerLimitOperator == null) {\\r\\n        this.messageService.error(`第${index + 1}行已经选择了壁厚下限值,请选择的壁厚下限值比较符！`)\\r\\n        return true\\r\\n      } else if (val.momUpperLimitWallThickness != null && val.momUpperLimitOperator == null) {\\r\\n        this.messageService.error(`第${index + 1}行已经选择了壁厚上限值,请选择的壁厚上限值比较符！`)\\r\\n        return true\\r\\n      } else {\\r\\n        return false\\r\\n      }\\r\\n    })\\r\\n    console.log(flag)\\r\\n    //调用推送数据\\r\\n    if (flag == true) {\\r\\n      return\\r\\n    } else {\\r\\n            // this.messageService.info(\\\"保存成功!\\\");\\r\\n            this.commandService.execute(\\\"Save1\\\")\\r\\n    }\\r\\n\\r\\n  }\\r\\n\\r\\n\\r\\n  /**自定义load\\r\\n   * \\r\\n   */\\r\\n  myload() {\\r\\n    let action = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"root-component\\\").viewModel.uiState['action'];\\r\\n    this.commandService.execute(\\\"Load1\\\").subscribe(() => {\\r\\n      if (action == 'Add1') {\\r\\n        this.commandService.execute(\\\"Add1\\\")\\r\\n      } else if (action == 'Edit1') {\\r\\n        this.commandService.execute(\\\"Edit1\\\")\\r\\n      }\\r\\n    })\\r\\n\\r\\n  }\\r\\n}\\r\\n\\r\\n\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

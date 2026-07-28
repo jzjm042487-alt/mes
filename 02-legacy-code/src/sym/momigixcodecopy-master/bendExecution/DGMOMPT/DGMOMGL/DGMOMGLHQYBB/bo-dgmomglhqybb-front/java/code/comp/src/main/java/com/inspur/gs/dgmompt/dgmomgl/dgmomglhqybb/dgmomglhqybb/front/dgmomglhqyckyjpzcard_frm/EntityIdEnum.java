@@ -1,0 +1,50 @@
+package com.inspur.gs.dgmompt.dgmomgl.dgmomglhqybb.dgmomglhqybb.front.dgmomglhqyckyjpzcard_frm;
+
+/**
+ * @Author sym
+ * @Date 2024:01:16 17:46:33
+ **/
+public enum EntityIdEnum {
+
+    BBMETAID("7f251ff8-84a7-406c-ac43-7276aad701ae"),
+    LJCRKMETAID("e390cc79-b7f3-4c7e-b2d7-55f66cdafef8"),
+    BZGLMETAID("d288c313-04e3-4c14-ad49-13784c1d011e"),
+    SCGLMETAID("fbadc318-e3e5-4143-b4dd-5bc92bbc6f1b"),
+    GSPUSERMETAID("c31ae4d9-8ee1-43ec-a526-09720fb3f4c9"),
+    LJQDMETAID("e2c87bb3-4f92-4004-89e6-0b2a779d86aa"),
+    LLDMETAID("797fe1e0-1500-4ae5-8b3e-a1ec70177f52"),
+    WGJTWHMETAID("58b6edfa-f29e-44da-9c9b-6215f2908477"),
+    DISPATCHERORDERMETAID("40f84b2e-8f64-4df3-a132-7bfffbd8bc83"),
+    DISPATCHERDETIALMETAID("018220d8-3684-4e02-bc85-8b0043938394"),
+    BATCHCOMPONENTORDERMETAID("e8fc0ae7-8956-48ef-9266-6d180350cdd5"),
+    COMPONENTORDERMETAID("92a86773-bfc3-403b-91c3-e15b83cb448f"),
+    REPORTWORKMETAID("35509577-8acd-4b36-a08d-6bbe939b66a9"),
+    LINEMETAID("a19a80e6-f67c-4c6d-88fb-38a1fb5fc6ab"),
+    WGJHMETAID("9d6ebf73-8d56-42e2-b455-e20aa66a1d38"),
+    BHBZMETAID("92b33341-8dda-4725-8227-d16eebd1fb0a"),
+    GZZXGLMETAID("44ba1714-b5c2-4218-8f5c-c875f4ac0768"),
+    GXGLMETAID("42c78d65-dace-49be-915f-fc5271a0ec7a"),
+    GXGNMETAID("49aff597-02f6-42ea-9a3e-018c7146443e"),
+    BZGXWHMETAID("c2744734-4955-46ce-b6fe-f3906d72bbb5"),
+    CQGLMETAID("3858dfbb-cb50-41df-bc14-c3d84d82f4ea"),
+    KCYJPZMETAID("68ff0dcb-991b-4ab1-9a9c-89d0ded24666"),
+    CKXXMETAID("e4f0b07e-1ded-4d38-8c3c-aec5464fec52"),
+    WLXXMETAID("746dabd6-d7bc-4068-ae03-85124b5d74ba"),
+    KCMXMETAID("90cd86d6-dcc5-4907-b058-4cd940443de7");
+
+    private String metaId;
+
+    public String getMetaId() {
+        return metaId;
+    }
+
+    public void setMetaId(String metaId) {
+        this.metaId = metaId;
+    }
+
+    EntityIdEnum(String metaId){
+        this.metaId = metaId;
+    }
+
+
+}

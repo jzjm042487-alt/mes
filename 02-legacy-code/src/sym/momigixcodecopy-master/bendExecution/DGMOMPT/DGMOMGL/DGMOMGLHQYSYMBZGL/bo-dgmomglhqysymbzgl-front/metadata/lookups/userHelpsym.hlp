@@ -1,0 +1,304 @@
+{
+  "Header" : {
+    "Code" : "userHelpsym",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+    "CertId" : null,
+    "Name" : "系统用户帮助",
+    "FileName" : "userHelpsym.hlp",
+    "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "dd07020a-d432-4ecb-9303-ab8f8eef33f4",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "383c52a1-b6a7-4b43-8f81-948af6184bcd",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+      "Code" : "userHelpsym_hlp",
+      "Name" : "系统用户帮助_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "7efd611c-8066-4db6-94d5-90430f8aba61",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+      "Code" : "userHelpsym.hlp",
+      "Name" : "userHelpsym.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39"
+    }
+  } ],
+  "Content" : {
+    "code" : "userHelpsym",
+    "name" : "系统用户帮助",
+    "version" : "0.0.2",
+    "id" : "dd07020a-d432-4ecb-9303-ab8f8eef33f4",
+    "title" : "系统用户帮助",
+    "idField" : "id",
+    "idFieldName" : "ID",
+    "textField" : "name",
+    "textFieldName" : "名称",
+    "valueField" : "id",
+    "valueFieldName" : "ID",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "code",
+        "title" : "编号",
+        "width" : 100,
+        "fieldPath" : "Code",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "name",
+        "title" : "名称",
+        "width" : 100,
+        "fieldPath" : "Name",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "SysPub/Sys/User/bo-user/metadata/be/GspUser.be",
+      "sourceName" : "用户",
+      "sourceId" : "c31ae4d9-8ee1-43ec-a526-09720fb3f4c9",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/lookups/userHelpsym_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front.Vo.userHelpsym_hlp",
+      "voSourceId" : "383c52a1-b6a7-4b43-8f81-948af6184bcd",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "variables" : [ ],
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "entities" : [ {
+          "id" : "f0b1274a-c9e6-46a8-b0a2-0efb17920bc1",
+          "label" : "gspUsers",
+          "code" : "GspUser",
+          "name" : "用户",
+          "type" : {
+            "$type" : "EntityType",
+            "entities" : [ ],
+            "primary" : "id",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "id" : "5f64b6e5-81d3-4eeb-9323-5eca9395580f_ID",
+              "label" : "id",
+              "originalId" : "5f64b6e5-81d3-4eeb-9323-5eca9395580f",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "code" : "ID",
+              "name" : "ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "5041aae8-9f74-49d2-95eb-7f0a5b228b1c_Code",
+              "label" : "code",
+              "originalId" : "5041aae8-9f74-49d2-95eb-7f0a5b228b1c",
+              "bindingField" : "code",
+              "bindingPath" : "code",
+              "code" : "Code",
+              "name" : "编号",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Code",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "06768040-47ce-400f-9984-fba8718014e5_Name",
+              "label" : "name",
+              "originalId" : "06768040-47ce-400f-9984-fba8718014e5",
+              "bindingField" : "name",
+              "bindingPath" : "name",
+              "code" : "Name",
+              "name" : "名称",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Name",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "75edee95-12f7-43ec-8db1-7322117490b8_UserGroup",
+              "label" : "userGroup",
+              "originalId" : "75edee95-12f7-43ec-8db1-7322117490b8",
+              "bindingField" : "userGroup",
+              "bindingPath" : "userGroup",
+              "code" : "UserGroup",
+              "name" : "用户分组",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "UserGroup",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "7abeefe9-84d0-4de1-9047-a331187c4f96_SysOrgId",
+              "label" : "sysOrgId",
+              "originalId" : "7abeefe9-84d0-4de1-9047-a331187c4f96",
+              "bindingField" : "sysOrgId",
+              "bindingPath" : "sysOrgId",
+              "code" : "SysOrgId",
+              "name" : "系统组织",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "SysOrgId",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "671a4e09-c9bb-4f1a-98fd-2d92cad516e1_TenantId",
+              "label" : "tenantId",
+              "originalId" : "671a4e09-c9bb-4f1a-98fd-2d92cad516e1",
+              "bindingField" : "tenantId",
+              "bindingPath" : "tenantId",
+              "code" : "TenantId",
+              "name" : "租户",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "TenantId",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "8b716b78-f49e-4e23-84de-ab2365f1d7db_SecLevel",
+              "label" : "secLevel",
+              "originalId" : "8b716b78-f49e-4e23-84de-ab2365f1d7db",
+              "bindingField" : "secLevel",
+              "bindingPath" : "secLevel",
+              "code" : "SecLevel",
+              "name" : "用户密级",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "SecLevel",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "1ee82bc1-15f3-46e8-b2e7-0820d3e5402c_UserType",
+              "label" : "userType",
+              "originalId" : "1ee82bc1-15f3-46e8-b2e7-0820d3e5402c",
+              "bindingField" : "userType",
+              "bindingPath" : "userType",
+              "code" : "UserType",
+              "name" : "用户类型",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "UserType",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "a7957afe-e96d-4ba1-a1ce-768b967f8d0f_Note",
+              "label" : "note",
+              "originalId" : "a7957afe-e96d-4ba1-a1ce-768b967f8d0f",
+              "bindingField" : "note",
+              "bindingPath" : "note",
+              "code" : "Note",
+              "name" : "描述",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Note",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "406de2d2-340b-452b-bc8d-10fec7a80504_LastLoginTime",
+              "label" : "lastLoginTime",
+              "originalId" : "406de2d2-340b-452b-bc8d-10fec7a80504",
+              "bindingField" : "lastLoginTime",
+              "bindingPath" : "lastLoginTime",
+              "code" : "LastLoginTime",
+              "name" : "最后登录时间",
+              "type" : {
+                "$type" : "DateTimeType"
+              },
+              "path" : "LastLoginTime",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "id" : "43eac120-a1e9-4ebd-865b-fba77137a925_OrgIdPath",
+              "label" : "orgIdPath",
+              "originalId" : "43eac120-a1e9-4ebd-865b-fba77137a925",
+              "bindingField" : "orgIdPath",
+              "bindingPath" : "orgIdPath",
+              "code" : "OrgIdPath",
+              "name" : "隶属单位",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "OrgIdPath",
+              "parentPath" : ""
+            } ],
+            "name" : "GspUser",
+            "displayName" : "用户"
+          }
+        } ],
+        "id" : "383c52a1-b6a7-4b43-8f81-948af6184bcd",
+        "sourceType" : "vo",
+        "code" : "userHelpsym_hlp",
+        "sourceUri" : null,
+        "name" : "系统用户帮助_ViewObject"
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2024-04-16 17:29:15"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

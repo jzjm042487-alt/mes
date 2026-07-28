@@ -1,0 +1,360 @@
+{
+  "Header" : {
+    "Code" : "SketchSelst",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHJJTWH.DGMOMGLHQYHJJTWH.Front",
+    "CertId" : null,
+    "Name" : "简图选择",
+    "FileName" : "SketchSelst.hlp",
+    "BizobjectID" : "fd347d3a-a2c3-70ec-bfee-ee052dfa8132",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "a4fe1808-93ff-436f-b766-907a469e7aa1",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "fb4d6eb9-de29-4106-b4e9-c6a65711a1f2",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHJJTWH.DGMOMGLHQYHJJTWH.Front",
+      "Code" : "SketchSelst_hlp",
+      "Name" : "简图选择_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "fd347d3a-a2c3-70ec-bfee-ee052dfa8132"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "021c25a5-3ef0-4fed-8e9d-c68a8e4f3201",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHJJTWH.DGMOMGLHQYHJJTWH.Front",
+      "Code" : "SketchSelst.hlp",
+      "Name" : "SketchSelst.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "fd347d3a-a2c3-70ec-bfee-ee052dfa8132"
+    }
+  } ],
+  "Content" : {
+    "code" : "SketchSelst",
+    "name" : "简图选择",
+    "version" : "0.0.2",
+    "id" : "a4fe1808-93ff-436f-b766-907a469e7aa1",
+    "title" : "简图选择",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "diagramName",
+    "textFieldName" : "简图名称",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "diagramName",
+        "title" : "简图名称",
+        "width" : 100,
+        "fieldPath" : "DiagramName",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHJJTWH/bo-dgmomglhqyhjjtwh-back/metadata/be/DGMOMGLHQYHJJTTK.be",
+      "sourceName" : "焊接简图图库",
+      "sourceId" : "f1288fc5-e5ad-47f8-8ab2-5a87610d2d95",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHJJTWH/bo-dgmomglhqyhjjtwh-front/metadata/lookups/SketchSelst_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHJJTWH.DGMOMGLHQYHJJTWH.Front.Vo.SketchSelst_hlp",
+      "voSourceId" : "fb4d6eb9-de29-4106-b4e9-c6a65711a1f2",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "id" : "1ae0ef52-3427-4d03-bfb3-4860c6e464b0",
+        "variables" : [ ],
+        "entities" : [ {
+          "id" : "4d63a21f-c134-481c-ac4d-4287869f9d04",
+          "label" : "dgmomglhqyhjjttks",
+          "type" : {
+            "$type" : "EntityType",
+            "primary" : "id",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "id" : "2d63603b-4e03-4cbd-8afa-6b952265ae41",
+              "path" : "ID",
+              "label" : "id",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "code" : "ID",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "originalId" : "2d63603b-4e03-4cbd-8afa-6b952265ae41",
+              "name" : "主键"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "6cadc40c-055e-488b-a21b-747950132c5a",
+              "path" : "Version",
+              "label" : "version",
+              "type" : {
+                "$type" : "DateTimeType"
+              },
+              "code" : "Version",
+              "bindingField" : "version",
+              "bindingPath" : "version",
+              "originalId" : "6cadc40c-055e-488b-a21b-747950132c5a",
+              "name" : "版本"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "0ff4cc7d-998c-4586-a7d8-139c6178875c",
+              "path" : "DiagramName",
+              "label" : "diagramName",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "code" : "DiagramName",
+              "bindingField" : "diagramName",
+              "bindingPath" : "diagramName",
+              "originalId" : "0ff4cc7d-998c-4586-a7d8-139c6178875c",
+              "name" : "简图名称"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "215a78aa-df09-4755-8196-108fce458d01",
+              "path" : "DiagramCode",
+              "label" : "diagramCode",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "code" : "DiagramCode",
+              "bindingField" : "diagramCode",
+              "bindingPath" : "diagramCode",
+              "originalId" : "215a78aa-df09-4755-8196-108fce458d01",
+              "name" : "简图编号"
+            }, {
+              "$type" : "ComplexField",
+              "id" : "7e851388-9bdb-4ce8-8427-4aac34f9192e",
+              "path" : "DiagramFileUP",
+              "label" : "diagramFileUP",
+              "type" : {
+                "$type" : "ObjectType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "readonly" : false,
+                  "defaultValue" : "",
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "TextBox"
+                  },
+                  "require" : false,
+                  "id" : "7e851388-4fd6-49ff-a18a-f466a068f905",
+                  "path" : "DiagramFileUP.AttachmentId",
+                  "label" : "attachmentId",
+                  "type" : {
+                    "$type" : "StringType",
+                    "displayName" : "字符串",
+                    "length" : 36,
+                    "name" : "String"
+                  },
+                  "code" : "AttachmentId",
+                  "bindingField" : "diagramFileUP_AttachmentId",
+                  "bindingPath" : "diagramFileUP.attachmentId",
+                  "originalId" : "ff73a947-4fd6-49ff-a18a-f466a068f905",
+                  "name" : "附件Id"
+                }, {
+                  "$type" : "SimpleField",
+                  "readonly" : false,
+                  "defaultValue" : "",
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "TextBox"
+                  },
+                  "require" : false,
+                  "id" : "7e851388-1497-4526-86f9-290aab400e0b",
+                  "path" : "DiagramFileUP.FileName",
+                  "label" : "fileName",
+                  "type" : {
+                    "$type" : "StringType",
+                    "displayName" : "字符串",
+                    "length" : 128,
+                    "name" : "String"
+                  },
+                  "code" : "FileName",
+                  "bindingField" : "diagramFileUP_FileName",
+                  "bindingPath" : "diagramFileUP.fileName",
+                  "originalId" : "026b07a9-1497-4526-86f9-290aab400e0b",
+                  "name" : "附件名称"
+                }, {
+                  "$type" : "SimpleField",
+                  "readonly" : false,
+                  "defaultValue" : "",
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "NumericBox"
+                  },
+                  "require" : false,
+                  "id" : "7e851388-dd56-4cab-a54b-577a65f9eb6e",
+                  "path" : "DiagramFileUP.FileSize",
+                  "label" : "fileSize",
+                  "type" : {
+                    "$type" : "NumericType",
+                    "displayName" : "数字",
+                    "precision" : 8,
+                    "length" : 128,
+                    "name" : "Number"
+                  },
+                  "code" : "FileSize",
+                  "bindingField" : "diagramFileUP_FileSize",
+                  "bindingPath" : "diagramFileUP.fileSize",
+                  "originalId" : "6369fb66-dd56-4cab-a54b-577a65f9eb6e",
+                  "name" : "附件大小"
+                }, {
+                  "$type" : "SimpleField",
+                  "readonly" : false,
+                  "defaultValue" : "",
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "DateBox",
+                    "format" : "'yyyy-MM-dd'"
+                  },
+                  "require" : false,
+                  "id" : "7e851388-a1f5-4f6c-9c82-ddb10864c652",
+                  "path" : "DiagramFileUP.FileCreateTime",
+                  "label" : "fileCreateTime",
+                  "type" : {
+                    "$type" : "DateTimeType",
+                    "displayName" : "日期时间",
+                    "name" : "DateTime"
+                  },
+                  "code" : "FileCreateTime",
+                  "bindingField" : "diagramFileUP_FileCreateTime",
+                  "bindingPath" : "diagramFileUP.fileCreateTime",
+                  "originalId" : "ff677864-a1f5-4f6c-9c82-ddb10864c652",
+                  "name" : "附件上传时间"
+                } ]
+              },
+              "code" : "DiagramFileUP",
+              "bindingField" : "diagramFileUP",
+              "bindingPath" : "diagramFileUP",
+              "originalId" : "7e851388-9bdb-4ce8-8427-4aac34f9192e",
+              "name" : "简图上传"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "be20d99e-6845-403b-89a2-ba0c54ba0ce1",
+              "path" : "DiagramFileimg",
+              "label" : "diagramFileimg",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "code" : "DiagramFileimg",
+              "bindingField" : "diagramFileimg",
+              "bindingPath" : "diagramFileimg",
+              "originalId" : "be20d99e-6845-403b-89a2-ba0c54ba0ce1",
+              "name" : "简图图片"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "569caa27-1548-4484-b1ac-2893bfcd43ff",
+              "path" : "MomISendVal",
+              "label" : "momISendVal",
+              "type" : {
+                "$type" : "BooleanType"
+              },
+              "code" : "MomISendVal",
+              "bindingField" : "momISendVal",
+              "bindingPath" : "momISendVal",
+              "originalId" : "569caa27-1548-4484-b1ac-2893bfcd43ff",
+              "name" : "是否传值"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "1e14c6d5-8353-4435-9d7b-0d7fb685ac65",
+              "path" : "MomCreateEdit",
+              "label" : "momCreateEdit",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "code" : "MomCreateEdit",
+              "bindingField" : "momCreateEdit",
+              "bindingPath" : "momCreateEdit",
+              "originalId" : "1e14c6d5-8353-4435-9d7b-0d7fb685ac65",
+              "name" : "数据新增和更新的人和时间"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "9770964a-9353-499a-8437-86ef8c44920a",
+              "path" : "MomlsAbandon",
+              "label" : "momlsAbandon",
+              "type" : {
+                "$type" : "BooleanType"
+              },
+              "code" : "MomlsAbandon",
+              "bindingField" : "momlsAbandon",
+              "bindingPath" : "momlsAbandon",
+              "originalId" : "9770964a-9353-499a-8437-86ef8c44920a",
+              "name" : "是否弃用(0:否，1: 是)"
+            }, {
+              "$type" : "SimpleField",
+              "id" : "86ab0540-8e8b-40f9-a780-b2b897581c24",
+              "path" : "MomDataState",
+              "label" : "momDataState",
+              "type" : {
+                "$type" : "BooleanType"
+              },
+              "code" : "MomDataState",
+              "bindingField" : "momDataState",
+              "bindingPath" : "momDataState",
+              "originalId" : "86ab0540-8e8b-40f9-a780-b2b897581c24",
+              "name" : "数据状态(0:有效，1:无效)"
+            } ],
+            "entities" : [ ],
+            "displayName" : "焊接简图图库",
+            "name" : "DGMOMGLHQYHJJTTK"
+          },
+          "code" : "DGMOMGLHQYHJJTTK",
+          "name" : "焊接简图图库"
+        } ],
+        "code" : "SketchSelst_hlp",
+        "sourceUri" : null,
+        "sourceType" : "vo",
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "name" : "简图选择_ViewObject"
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2023-09-07 12:10:47"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHJJTWH/bo-dgmomglhqyhjjtwh-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

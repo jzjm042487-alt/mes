@@ -1,0 +1,138 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglfgmhfhcxxhcxh-front": {
+      "root": "projects/bo-dgmomglfgmhfhcxxhcxh-front/",
+      "sourceRoot": "projects/bo-dgmomglfgmhfhcxxhcxh-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglfgmhfhcxxhcxh-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1688973883650",
+            "tsConfig": "projects/bo-dgmomglfgmhfhcxxhcxh-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "dgmomfgmhfhcxhz": {
+                "entry": "src/app/dgmomfgmhfhcxhz/dgmomfgmhfhcxhz.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomfgmhfhcxhz"
+              },
+              "dgmomfgmweldmainz": {
+                "entry": "src/app/dgmomfgmweldmainz/dgmomfgmweldmainz.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomfgmweldmainz"
+              },
+              "dgmomfgmweldmaintk": {
+                "entry": "src/app/dgmomfgmweldmaintk/dgmomfgmweldmaintk.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomfgmweldmaintk"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "D:/gybxm/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "D:/gybxm/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmhfhcxhz/i18n": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmhfhcxhz/i18n",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmhfhcxhz/expressions": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmhfhcxhz/expressions",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmhfhcxhz/metadata": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmhfhcxhz",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmhfhcxhz/services/dist-rollup": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmhfhcxhz/services",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmainz/i18n": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmainz/i18n",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmainz/expressions": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmainz/expressions",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmainz/metadata": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmainz",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmainz/services/dist-rollup": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmainz/services",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmaintk/i18n": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmaintk/i18n",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmaintk/expressions": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmaintk/expressions",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmaintk/metadata": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmaintk",
+              "projects/bo-dgmomglfgmhfhcxxhcxh-front/src/app/dgmomfgmweldmaintk/services/dist-rollup": "dist-rollup/bo-dgmomglfgmhfhcxxhcxh-front/dgmomfgmweldmaintk/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1688973883650",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglfgmhfhcxxhcxh-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglfgmhfhcxxhcxh-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglfgmhfhcxxhcxh-front"
+}

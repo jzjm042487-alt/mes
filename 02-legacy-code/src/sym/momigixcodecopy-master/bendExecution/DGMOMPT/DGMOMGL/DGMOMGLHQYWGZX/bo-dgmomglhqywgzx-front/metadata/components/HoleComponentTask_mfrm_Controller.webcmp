@@ -1,0 +1,83 @@
+{
+  "Header" : {
+    "Code" : "HoleComponentTask_mfrm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "孔组件任务_mfrm_Controller",
+    "FileName" : "HoleComponentTask_mfrm_Controller.webcmp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "b5f3baec-6c42-442b-8bbf-def5082e6610",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "孔组件任务_mfrm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/HoleComponentTask_mfrm_Controller.ts",
+      "className" : "DGMOMBendReportMfrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "HoleComponentTask_mfrm_Controller",
+    "Id" : "b5f3baec-6c42-442b-8bbf-def5082e6610",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "holesend",
+      "Name" : "管段跳转",
+      "Description" : "",
+      "Id" : "8eaeea93-bb81-4c58-b0bb-7b10345f3fc2",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "momHoleAssemblyNo",
+        "Name" : "momHoleAssemblyNo",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "fb2c6478-415b-43e7-96dc-07ba7cb21cc9",
+        "IsRetVal" : false
+      } ]
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "mysendcode",
+      "Name" : "传递孔组件编号跳转取数加载",
+      "Description" : "",
+      "Id" : "a6177155-4b37-4e21-9908-7c6fa1d487e4",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMBendReportMfrmControllerService",
+    "FormCode" : "HoleComponentTask",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/HoleComponentTask_mfrm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"HoleComponentTask\",\"sourceCode\":\"import { BeActionService, RouterService, LoadDataService, BaseDataService, VoVariableService, NotifyService, CommandService } from '@farris/mobile-command-services';\\r\\nimport { ViewModelContext, HttpClient, HttpMethod, HttpHeaders, HttpParams, HttpRequestConfig } from '@farris/mobile-devkit';\\r\\nimport { switchMap, map } from 'rxjs/operators';\\r\\nimport { format } from 'date-fns';\\r\\nimport { tap } from 'rxjs/operators';\\r\\nimport { BefRepository } from '@farris/mobile-bef';\\r\\nexport class DGMOMBendReportMfrmControllerService extends BaseDataService {\\r\\n  public beActionService: BeActionService;\\r\\n  public notifyService: NotifyService;\\r\\n  private httpClient: HttpClient;\\r\\n  private routerService: RouterService;\\r\\n  private loadDataService: LoadDataService;\\r\\n  private voVariableService: VoVariableService;\\r\\n  private commandService: CommandService;\\r\\n  constructor(viewModelContext: ViewModelContext\\r\\n  ) {\\r\\n    super(viewModelContext);\\r\\n    this.httpClient = new HttpClient();\\r\\n    this.routerService = this.getService<RouterService>(RouterService);\\r\\n    this.loadDataService = this.getService<LoadDataService>(LoadDataService);\\r\\n    this.voVariableService = this.getService<VoVariableService>(VoVariableService);\\r\\n    this.commandService = this.getService<CommandService>(CommandService);\\r\\n    this.beActionService = this.getService<BeActionService>(BeActionService);\\r\\n    this.notifyService = this.getService<NotifyService>(NotifyService);\\r\\n  }\\r\\n  /**\\r\\n     *管段跳转\\r\\n     * @remarks \\r\\n     * @returns \\r\\n     */\\r\\n  holesend(momHoleAssemblyNo) {\\r\\n    console.log(28,momHoleAssemblyNo)\\r\\n    sessionStorage.setItem(\\\"momHoleAssemblyNo\\\", momHoleAssemblyNo);\\r\\n    //跳转路由\\r\\n    this.commandService.execute(\\\"listpageviewmodelNavigate1\\\", \\\"list-page-component\\\")\\r\\n  }\\r\\n  /**\\r\\n     * 传递孔组件编号跳转取数加载\\r\\n     * @remarks \\r\\n     * @returns \\r\\n     */\\r\\n  mysendcode() {\\r\\n    //获取上一个页面传递过来的路由变量\\r\\n    // let momHoleAssemblyNo = this.viewModelContext.uiState.routerState.queryParams.momHoleAssemblyNo;\\r\\n    let pid=sessionStorage.getItem(\\\"momHoleAssemblyNo\\\");\\r\\n    console.log(42,pid)\\r\\n    this.viewModelContext.uiState.setPropertyValue(\\\"temp\\\", {\\r\\n      \\\"momHoleAssemblyNo\\\": pid,\\r\\n    });\\r\\n    const filters = [{\\r\\n      Compare: 0,\\r\\n      Expresstype: 0,\\r\\n      FilterField: \\\"momHoleAssemblyNo\\\",\\r\\n      Lbracket: \\\"\\\",\\r\\n      Rbracket: \\\"\\\",\\r\\n      Relation: 0,\\r\\n      Value: pid\\r\\n    }];\\r\\n    this.viewModelContext.uiState.setPropertyValue('filterState', { filters });\\r\\n    this.viewModelContext.root.uiState.setPropertyValue('filterState', { filters })\\r\\n\\r\\n    //2.取数\\r\\n    const filters1 = this.loadDataService.mergeFilters(filters, true);\\r\\n    return this.loadDataService.loadForList(filters1)\\r\\n\\r\\n  }\\r\\n\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

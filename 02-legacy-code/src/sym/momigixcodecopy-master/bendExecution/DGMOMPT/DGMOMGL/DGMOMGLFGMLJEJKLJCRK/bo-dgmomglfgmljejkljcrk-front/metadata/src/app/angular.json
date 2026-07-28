@@ -1,0 +1,321 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglfgmljejkljcrk-front": {
+      "root": "projects/bo-dgmomglfgmljejkljcrk-front/",
+      "sourceRoot": "projects/bo-dgmomglfgmljejkljcrk-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglfgmljejkljcrk-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglfgmljejkljcrk-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglfgmljejkljcrk-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1782354635607",
+            "tsConfig": "projects/bo-dgmomglfgmljejkljcrk-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "ljrk": {
+                "entry": "src/app/ljrk/ljrk.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljrk"
+              },
+              "ljrktab": {
+                "entry": "src/app/ljrktab/ljrktab.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljrktab"
+              },
+              "ljcktab": {
+                "entry": "src/app/ljcktab/ljcktab.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljcktab"
+              },
+              "ljrkwh": {
+                "entry": "src/app/ljrkwh/ljrkwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljrkwh"
+              },
+              "ljckwh": {
+                "entry": "src/app/ljckwh/ljckwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljckwh"
+              },
+              "partinehistory": {
+                "entry": "src/app/partinehistory/partinehistory.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "partinehistory"
+              },
+              "partouthistory": {
+                "entry": "src/app/partouthistory/partouthistory.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "partouthistory"
+              },
+              "returnstore": {
+                "entry": "src/app/returnstore/returnstore.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "returnstore"
+              },
+              "partreturnhistory": {
+                "entry": "src/app/partreturnhistory/partreturnhistory.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "partreturnhistory"
+              },
+              "ljtkwh": {
+                "entry": "src/app/ljtkwh/ljtkwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljtkwh"
+              },
+              "dgmomglwjljejkljykmx": {
+                "entry": "src/app/dgmomglwjljejkljykmx/dgmomglwjljejkljykmx.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglwjljejkljykmx"
+              },
+              "inventoryinquiry": {
+                "entry": "src/app/inventoryinquiry/inventoryinquiry.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "inventoryinquiry"
+              },
+              "spaceinventory": {
+                "entry": "src/app/spaceinventory/spaceinventory.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "spaceinventory"
+              },
+              "partslistinventory": {
+                "entry": "src/app/partslistinventory/partslistinventory.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "partslistinventory"
+              },
+              "migrationtask": {
+                "entry": "src/app/migrationtask/migrationtask.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "migrationtask"
+              },
+              "movestorewh": {
+                "entry": "src/app/movestorewh/movestorewh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "movestorewh"
+              },
+              "reportforms": {
+                "entry": "src/app/reportforms/reportforms.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "reportforms"
+              },
+              "ljthhelplist": {
+                "entry": "src/app/ljthhelplist/ljthhelplist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljthhelplist"
+              },
+              "ljjyhhlist": {
+                "entry": "src/app/ljjyhhlist/ljjyhhlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljjyhhlist"
+              },
+              "ljlysqlist": {
+                "entry": "src/app/ljlysqlist/ljlysqlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "ljlysqlist"
+              },
+              "csgllist": {
+                "entry": "src/app/csgllist/csgllist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "csgllist"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/bendExecution/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/bendExecution/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrk/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrk/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrk/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrk/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrk/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrk/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrk/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrk",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrk/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrk/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrktab/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrktab/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrktab/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrktab/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrktab/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrktab/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrktab/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrktab",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrktab/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrktab/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljcktab/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljcktab/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljcktab/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljcktab/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljcktab/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljcktab/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljcktab/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljcktab",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljcktab/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljcktab/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrkwh/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrkwh/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrkwh/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrkwh/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrkwh/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrkwh/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrkwh/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrkwh",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljrkwh/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljrkwh/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljckwh/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljckwh/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljckwh/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljckwh/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljckwh/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljckwh/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljckwh/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljckwh",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljckwh/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljckwh/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partinehistory/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partinehistory/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partinehistory/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partinehistory/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partinehistory/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partinehistory/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partinehistory/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partinehistory",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partinehistory/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partinehistory/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partouthistory/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partouthistory/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partouthistory/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partouthistory/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partouthistory/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partouthistory/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partouthistory/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partouthistory",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partouthistory/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partouthistory/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/returnstore/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/returnstore/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/returnstore/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/returnstore/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/returnstore/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/returnstore/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/returnstore/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/returnstore",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/returnstore/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/returnstore/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partreturnhistory/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partreturnhistory/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partreturnhistory/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partreturnhistory/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partreturnhistory/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partreturnhistory/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partreturnhistory/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partreturnhistory",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partreturnhistory/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partreturnhistory/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljtkwh/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljtkwh/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljtkwh/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljtkwh/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljtkwh/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljtkwh/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljtkwh/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljtkwh",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljtkwh/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljtkwh/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/dgmomglwjljejkljykmx/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/dgmomglwjljejkljykmx/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/dgmomglwjljejkljykmx/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/dgmomglwjljejkljykmx/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/dgmomglwjljejkljykmx/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/dgmomglwjljejkljykmx/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/dgmomglwjljejkljykmx/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/dgmomglwjljejkljykmx",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/dgmomglwjljejkljykmx/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/dgmomglwjljejkljykmx/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/inventoryinquiry/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/inventoryinquiry/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/inventoryinquiry/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/inventoryinquiry/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/inventoryinquiry/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/inventoryinquiry/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/inventoryinquiry/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/inventoryinquiry",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/inventoryinquiry/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/inventoryinquiry/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/spaceinventory/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/spaceinventory/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/spaceinventory/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/spaceinventory/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/spaceinventory/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/spaceinventory/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/spaceinventory/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/spaceinventory",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/spaceinventory/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/spaceinventory/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partslistinventory/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partslistinventory/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partslistinventory/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partslistinventory/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partslistinventory/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partslistinventory/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partslistinventory/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partslistinventory",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/partslistinventory/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/partslistinventory/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/migrationtask/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/migrationtask/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/migrationtask/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/migrationtask/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/migrationtask/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/migrationtask/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/migrationtask/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/migrationtask",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/migrationtask/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/migrationtask/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/movestorewh/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/movestorewh/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/movestorewh/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/movestorewh/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/movestorewh/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/movestorewh/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/movestorewh/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/movestorewh",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/movestorewh/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/movestorewh/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/reportforms/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/reportforms/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/reportforms/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/reportforms/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/reportforms/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/reportforms/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/reportforms/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/reportforms",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/reportforms/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/reportforms/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljthhelplist/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljthhelplist/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljthhelplist/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljthhelplist/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljthhelplist/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljthhelplist/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljthhelplist/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljthhelplist",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljthhelplist/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljthhelplist/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljjyhhlist/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljjyhhlist/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljjyhhlist/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljjyhhlist/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljjyhhlist/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljjyhhlist/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljjyhhlist/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljjyhhlist",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljjyhhlist/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljjyhhlist/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljlysqlist/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljlysqlist/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljlysqlist/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljlysqlist/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljlysqlist/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljlysqlist/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljlysqlist/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljlysqlist",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/ljlysqlist/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/ljlysqlist/services",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/csgllist/i18n": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/csgllist/i18n",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/csgllist/expressions": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/csgllist/expressions",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/csgllist/viewrules": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/csgllist/viewrules",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/csgllist/metadata": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/csgllist",
+              "projects/bo-dgmomglfgmljejkljcrk-front/src/app/csgllist/services/dist-rollup": "dist-rollup/bo-dgmomglfgmljejkljcrk-front/csgllist/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1782354635607",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglfgmljejkljcrk-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglfgmljejkljcrk-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglfgmljejkljcrk-front"
+}

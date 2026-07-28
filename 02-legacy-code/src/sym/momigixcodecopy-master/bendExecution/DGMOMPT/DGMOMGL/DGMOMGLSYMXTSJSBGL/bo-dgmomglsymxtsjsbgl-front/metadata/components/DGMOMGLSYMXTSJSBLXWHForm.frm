@@ -1,0 +1,1976 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLSYMXTSJSBLXWHForm",
+    "Type" : "Form",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+    "CertId" : null,
+    "Name" : "设备类型维护表单",
+    "FileName" : "DGMOMGLSYMXTSJSBLXWHForm.frm",
+    "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "88d94ecc-9651-4aa4-9e0e-87f58bfffc09",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "ba82fe71-b6c0-4d91-91db-593ae8f6a3ae",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+      "Code" : "DGMOMGLSYMXTSJSBLXWHForm.frm",
+      "Name" : "DGMOMGLSYMXTSJSBLXWHForm.frm",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb"
+    }
+  } ],
+  "Content" : {
+    "code" : null,
+    "name" : null,
+    "Contents" : {
+      "module" : {
+        "id" : "DGMOMGLSYMXTSJSBLXWHForm",
+        "code" : "DGMOMGLSYMXTSJSBLXWHForm",
+        "name" : "设备类型维护表单",
+        "caption" : "设备类型维护表单",
+        "type" : "Module",
+        "creator" : "sym",
+        "creationDate" : "2023-06-20T08:19:59.949Z",
+        "updateVersion" : "191104",
+        "showTitle" : true,
+        "bootstrap" : "card-fill-in-form-template",
+        "templateId" : "card-fill-in-form-template",
+        "schemas" : [ {
+          "name" : "设备类型维护表单_frm",
+          "id" : "85a24a59-0f3f-4487-b739-9015299019e4",
+          "extendProperties" : {
+            "enableStdTimeFormat" : true
+          },
+          "entities" : [ {
+            "name" : "设备类型",
+            "id" : "62e46608-7d76-405a-8fd5-190fff82a8b2",
+            "type" : {
+              "$type" : "EntityType",
+              "fields" : [ {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : true,
+                "multiLanguage" : false,
+                "name" : "主键",
+                "id" : "068a427c-aa94-4047-9c41-bd171697441a",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "ID",
+                "bindingField" : "id",
+                "bindingPath" : "id",
+                "originalId" : "068a427c-aa94-4047-9c41-bd171697441a",
+                "code" : "ID",
+                "label" : "id"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "DateBox",
+                  "format" : "'yyyy-MM-dd'"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "版本",
+                "id" : "d6ea82d0-8029-45bd-944a-4766020eac22",
+                "type" : {
+                  "$type" : "DateTimeType",
+                  "name" : "DateTime",
+                  "displayName" : "日期时间"
+                },
+                "path" : "Version",
+                "bindingField" : "version",
+                "bindingPath" : "version",
+                "originalId" : "d6ea82d0-8029-45bd-944a-4766020eac22",
+                "code" : "Version",
+                "label" : "version"
+              }, {
+                "$type" : "ComplexField",
+                "name" : "状态",
+                "id" : "af82be1a-950c-43c0-9950-affef7c67edd",
+                "type" : {
+                  "$type" : "ObjectType",
+                  "name" : "BillStateAf82",
+                  "fields" : [ {
+                    "$type" : "SimpleField",
+                    "defaultValue" : "",
+                    "editor" : {
+                      "$type" : "EnumField"
+                    },
+                    "readonly" : false,
+                    "require" : false,
+                    "multiLanguage" : false,
+                    "name" : "状态",
+                    "id" : "af82be1a-0101-468f-ae3f-40c76c0f06b0",
+                    "type" : {
+                      "$type" : "EnumType",
+                      "name" : "Enum",
+                      "displayName" : "枚举",
+                      "valueType" : {
+                        "$type" : "StringType",
+                        "length" : 36,
+                        "name" : "String",
+                        "displayName" : "字符串"
+                      },
+                      "enumValues" : [ {
+                        "name" : "制单",
+                        "value" : "Billing"
+                      }, {
+                        "name" : "提交审批",
+                        "value" : "SubmitApproval"
+                      }, {
+                        "name" : "审批通过",
+                        "value" : "Approved"
+                      }, {
+                        "name" : "审批不通过",
+                        "value" : "ApprovalNotPassed"
+                      } ]
+                    },
+                    "path" : "BillStatus.BillState",
+                    "bindingField" : "billStatus_BillState",
+                    "bindingPath" : "billStatus.billState",
+                    "originalId" : "a0b19650-0101-468f-ae3f-40c76c0f06b0",
+                    "code" : "BillState",
+                    "label" : "billState"
+                  } ],
+                  "displayName" : "状态"
+                },
+                "path" : "BillStatus",
+                "bindingField" : "billStatus",
+                "bindingPath" : "billStatus",
+                "originalId" : "af82be1a-950c-43c0-9950-affef7c67edd",
+                "code" : "BillStatus",
+                "label" : "billStatus"
+              }, {
+                "$type" : "ComplexField",
+                "name" : "流程实例",
+                "id" : "cbcee3e3-dde9-4b62-9daa-7d28e745f9fe",
+                "type" : {
+                  "$type" : "ObjectType",
+                  "name" : "ProcessInstanceCbCe",
+                  "fields" : [ {
+                    "$type" : "SimpleField",
+                    "defaultValue" : "",
+                    "editor" : {
+                      "$type" : "TextBox"
+                    },
+                    "readonly" : false,
+                    "require" : false,
+                    "multiLanguage" : false,
+                    "name" : "流程实例",
+                    "id" : "cbcee3e3-ad8f-4da3-a430-c8a7f2162135",
+                    "type" : {
+                      "$type" : "StringType",
+                      "length" : 36,
+                      "name" : "String",
+                      "displayName" : "字符串"
+                    },
+                    "path" : "ProcessInstance.ProcessInstance",
+                    "bindingField" : "processInstance_ProcessInstance",
+                    "bindingPath" : "processInstance.processInstance",
+                    "originalId" : "2e1beb7d-ad8f-4da3-a430-c8a7f2162135",
+                    "code" : "ProcessInstance",
+                    "label" : "processInstance"
+                  } ],
+                  "displayName" : "流程实例"
+                },
+                "path" : "ProcessInstance",
+                "bindingField" : "processInstance",
+                "bindingPath" : "processInstance",
+                "originalId" : "cbcee3e3-dde9-4b62-9daa-7d28e745f9fe",
+                "code" : "ProcessInstance",
+                "label" : "processInstance"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "类别编码",
+                "id" : "149f1904-f247-4194-a99e-5aa58cb78de1",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomCategoryCode",
+                "bindingField" : "momCategoryCode",
+                "bindingPath" : "momCategoryCode",
+                "originalId" : "149f1904-f247-4194-a99e-5aa58cb78de1",
+                "code" : "MomCategoryCode",
+                "label" : "momCategoryCode"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "类别名称",
+                "id" : "0c5cd30d-412b-47bf-846e-1952497145c4",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomCategoryName",
+                "bindingField" : "momCategoryName",
+                "bindingPath" : "momCategoryName",
+                "originalId" : "0c5cd30d-412b-47bf-846e-1952497145c4",
+                "code" : "MomCategoryName",
+                "label" : "momCategoryName"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "工厂",
+                "id" : "89588ad3-92a8-49b0-b21d-5e7074d6c7cd",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomFactory",
+                "bindingField" : "momFactory",
+                "bindingPath" : "momFactory",
+                "originalId" : "89588ad3-92a8-49b0-b21d-5e7074d6c7cd",
+                "code" : "MomFactory",
+                "label" : "momFactory"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段1",
+                "id" : "b4ff2b9f-242e-4dbd-988f-0c49d1c93824",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy1",
+                "bindingField" : "momBy1",
+                "bindingPath" : "momBy1",
+                "originalId" : "b4ff2b9f-242e-4dbd-988f-0c49d1c93824",
+                "code" : "MomBy1",
+                "label" : "momBy1"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段2",
+                "id" : "b170754e-033a-405f-b57c-94133da5007e",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy2",
+                "bindingField" : "momBy2",
+                "bindingPath" : "momBy2",
+                "originalId" : "b170754e-033a-405f-b57c-94133da5007e",
+                "code" : "MomBy2",
+                "label" : "momBy2"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段3",
+                "id" : "bcf31862-4bfe-450b-8ec8-2cb117977590",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy3",
+                "bindingField" : "momBy3",
+                "bindingPath" : "momBy3",
+                "originalId" : "bcf31862-4bfe-450b-8ec8-2cb117977590",
+                "code" : "MomBy3",
+                "label" : "momBy3"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段4",
+                "id" : "b09d9467-22aa-41ee-8a07-c47209389a0a",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy4",
+                "bindingField" : "momBy4",
+                "bindingPath" : "momBy4",
+                "originalId" : "b09d9467-22aa-41ee-8a07-c47209389a0a",
+                "code" : "MomBy4",
+                "label" : "momBy4"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段5",
+                "id" : "b6ad1686-a7a7-480b-a59c-bf69a9b0e9b0",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy5",
+                "bindingField" : "momBy5",
+                "bindingPath" : "momBy5",
+                "originalId" : "b6ad1686-a7a7-480b-a59c-bf69a9b0e9b0",
+                "code" : "MomBy5",
+                "label" : "momBy5"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段6",
+                "id" : "1253d789-3a77-431d-ae73-2400920de935",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy6",
+                "bindingField" : "momBy6",
+                "bindingPath" : "momBy6",
+                "originalId" : "1253d789-3a77-431d-ae73-2400920de935",
+                "code" : "MomBy6",
+                "label" : "momBy6"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段7",
+                "id" : "5246d469-d2d4-4d58-a6a4-b3aa16e946f9",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy7",
+                "bindingField" : "momBy7",
+                "bindingPath" : "momBy7",
+                "originalId" : "5246d469-d2d4-4d58-a6a4-b3aa16e946f9",
+                "code" : "MomBy7",
+                "label" : "momBy7"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段8",
+                "id" : "be9d1e03-d294-46d2-a8cc-ff7fa4cb12b6",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy8",
+                "bindingField" : "momBy8",
+                "bindingPath" : "momBy8",
+                "originalId" : "be9d1e03-d294-46d2-a8cc-ff7fa4cb12b6",
+                "code" : "MomBy8",
+                "label" : "momBy8"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段9",
+                "id" : "6d32276f-b5c2-4b6f-8a8c-80ab3a1f1edf",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy9",
+                "bindingField" : "momBy9",
+                "bindingPath" : "momBy9",
+                "originalId" : "6d32276f-b5c2-4b6f-8a8c-80ab3a1f1edf",
+                "code" : "MomBy9",
+                "label" : "momBy9"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备用字段10",
+                "id" : "8111d2ea-caa7-4a91-a20b-26b0d33649b3",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 255,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomBy10",
+                "bindingField" : "momBy10",
+                "bindingPath" : "momBy10",
+                "originalId" : "8111d2ea-caa7-4a91-a20b-26b0d33649b3",
+                "code" : "MomBy10",
+                "label" : "momBy10"
+              }, {
+                "$type" : "ComplexField",
+                "name" : "数据新增和更新的人和时间",
+                "id" : "815e0f83-ec00-4240-bd6a-bbdadaf3347d",
+                "type" : {
+                  "$type" : "ObjectType",
+                  "name" : "AdministrativeInfo815e",
+                  "fields" : [ {
+                    "$type" : "SimpleField",
+                    "defaultValue" : "",
+                    "editor" : {
+                      "$type" : "TextBox"
+                    },
+                    "readonly" : false,
+                    "require" : false,
+                    "multiLanguage" : false,
+                    "name" : "创建人",
+                    "id" : "815e0f83-cbd0-415b-b9b5-2dd85c02e3d8",
+                    "type" : {
+                      "$type" : "StringType",
+                      "length" : 256,
+                      "name" : "String",
+                      "displayName" : "字符串"
+                    },
+                    "path" : "MomCreateEdit.CreatedBy",
+                    "bindingField" : "momCreateEdit_CreatedBy",
+                    "bindingPath" : "momCreateEdit.createdBy",
+                    "originalId" : "06b8f722-cbd0-415b-b9b5-2dd85c02e3d8",
+                    "code" : "CreatedBy",
+                    "label" : "createdBy"
+                  }, {
+                    "$type" : "SimpleField",
+                    "defaultValue" : "",
+                    "editor" : {
+                      "$type" : "DateBox",
+                      "format" : "'yyyy-MM-dd'"
+                    },
+                    "readonly" : false,
+                    "require" : false,
+                    "multiLanguage" : false,
+                    "name" : "创建时间",
+                    "id" : "815e0f83-1961-459e-8e08-c613ea144d1c",
+                    "type" : {
+                      "$type" : "DateTimeType",
+                      "name" : "DateTime",
+                      "displayName" : "日期时间"
+                    },
+                    "path" : "MomCreateEdit.CreatedOn",
+                    "bindingField" : "momCreateEdit_CreatedOn",
+                    "bindingPath" : "momCreateEdit.createdOn",
+                    "originalId" : "c4b07f76-1961-459e-8e08-c613ea144d1c",
+                    "code" : "CreatedOn",
+                    "label" : "createdOn"
+                  }, {
+                    "$type" : "SimpleField",
+                    "defaultValue" : "",
+                    "editor" : {
+                      "$type" : "TextBox"
+                    },
+                    "readonly" : false,
+                    "require" : false,
+                    "multiLanguage" : false,
+                    "name" : "最后修改人",
+                    "id" : "815e0f83-db7d-4441-a911-2d11ca7e8a44",
+                    "type" : {
+                      "$type" : "StringType",
+                      "length" : 256,
+                      "name" : "String",
+                      "displayName" : "字符串"
+                    },
+                    "path" : "MomCreateEdit.LastChangedBy",
+                    "bindingField" : "momCreateEdit_LastChangedBy",
+                    "bindingPath" : "momCreateEdit.lastChangedBy",
+                    "originalId" : "980fa808-db7d-4441-a911-2d11ca7e8a44",
+                    "code" : "LastChangedBy",
+                    "label" : "lastChangedBy"
+                  }, {
+                    "$type" : "SimpleField",
+                    "defaultValue" : "",
+                    "editor" : {
+                      "$type" : "DateBox",
+                      "format" : "'yyyy-MM-dd'"
+                    },
+                    "readonly" : false,
+                    "require" : false,
+                    "multiLanguage" : false,
+                    "name" : "最后修改时间",
+                    "id" : "815e0f83-495b-4f29-a8fa-30644dd72fe6",
+                    "type" : {
+                      "$type" : "DateTimeType",
+                      "name" : "DateTime",
+                      "displayName" : "日期时间"
+                    },
+                    "path" : "MomCreateEdit.LastChangedOn",
+                    "bindingField" : "momCreateEdit_LastChangedOn",
+                    "bindingPath" : "momCreateEdit.lastChangedOn",
+                    "originalId" : "fde64ec2-495b-4f29-a8fa-30644dd72fe6",
+                    "code" : "LastChangedOn",
+                    "label" : "lastChangedOn"
+                  } ],
+                  "displayName" : "更新信息"
+                },
+                "path" : "MomCreateEdit",
+                "bindingField" : "momCreateEdit",
+                "bindingPath" : "momCreateEdit",
+                "originalId" : "815e0f83-ec00-4240-bd6a-bbdadaf3347d",
+                "code" : "MomCreateEdit",
+                "label" : "momCreateEdit"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "TextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "是否弃用(0:否，1: 是)",
+                "id" : "2c9e2be7-f6c2-4308-8e9a-5b3acc9df0e7",
+                "type" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "path" : "MomlsAbandon",
+                "bindingField" : "momlsAbandon",
+                "bindingPath" : "momlsAbandon",
+                "originalId" : "2c9e2be7-f6c2-4308-8e9a-5b3acc9df0e7",
+                "code" : "MomlsAbandon",
+                "label" : "momlsAbandon"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "NumericBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "数据状态(0:有效，1:无效)",
+                "id" : "f70c0ca0-951a-45af-bcc2-82eed4995026",
+                "type" : {
+                  "$type" : "NumericType",
+                  "length" : 0,
+                  "name" : "Number",
+                  "displayName" : "数字",
+                  "precision" : 0
+                },
+                "path" : "MomDataState",
+                "bindingField" : "momDataState",
+                "bindingPath" : "momDataState",
+                "originalId" : "f70c0ca0-951a-45af-bcc2-82eed4995026",
+                "code" : "MomDataState",
+                "label" : "momDataState"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "editor" : {
+                  "$type" : "MultiTextBox"
+                },
+                "readonly" : false,
+                "require" : false,
+                "multiLanguage" : false,
+                "name" : "备注",
+                "id" : "72094f17-eacb-4e91-95fb-52472d4db5eb",
+                "type" : {
+                  "$type" : "TextType",
+                  "length" : 0,
+                  "name" : "Text",
+                  "displayName" : "文本"
+                },
+                "path" : "MomRemarks",
+                "bindingField" : "momRemarks",
+                "bindingPath" : "momRemarks",
+                "originalId" : "72094f17-eacb-4e91-95fb-52472d4db5eb",
+                "code" : "MomRemarks",
+                "label" : "momRemarks"
+              }, {
+                "$type" : "SimpleField",
+                "defaultValue" : "",
+                "multiLanguage" : false,
+                "require" : false,
+                "readonly" : false,
+                "editor" : {
+                  "$type" : "CheckBox"
+                },
+                "name" : "逻辑删除",
+                "id" : "5c6d0fd8-fb2f-4a42-9818-5687b5897a39",
+                "type" : {
+                  "$type" : "BooleanType",
+                  "name" : "Boolean",
+                  "displayName" : "布尔"
+                },
+                "path" : "MomDataStatus",
+                "bindingPath" : "momDataStatus",
+                "bindingField" : "momDataStatus",
+                "originalId" : "5c6d0fd8-fb2f-4a42-9818-5687b5897a39",
+                "label" : "momDataStatus",
+                "code" : "MomDataStatus"
+              } ],
+              "entities" : [ ],
+              "primary" : "id",
+              "name" : "DGMOMGLSYMXTSJSBLX",
+              "displayName" : "设备类型"
+            },
+            "code" : "DGMOMGLSYMXTSJSBLX",
+            "label" : "dgmomglsymxtsjsblxs"
+          } ],
+          "sourceUri" : "api/dgmompt/dgmomgl/v1.0/DGMOMGLSYMXTSJSBLXWHForm_frm",
+          "sourceType" : "vo",
+          "code" : "DGMOMGLSYMXTSJSBLXWHForm_frm",
+          "variables" : [ ],
+          "eapiId" : "da1c2e5b-4504-451e-9786-11ee6e187373",
+          "eapiCode" : "DGMOMGLSYMXTSJSBLXWHForm_frm",
+          "eapiName" : "设备类型维护表单_frm",
+          "eapiNameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+          "voPath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components",
+          "voNameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front"
+        } ],
+        "states" : [ ],
+        "contents" : [ ],
+        "stateMachines" : [ {
+          "id" : "DGMOMGLSYMXTSJSBLXWHForm_state_machine",
+          "name" : "设备类型维护表单_frm",
+          "uri" : "4e0639d1-ea39-48d9-87a5-b36ffccdd35a",
+          "code" : "DGMOMGLSYMXTSJSBLXWHForm_frm",
+          "nameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front"
+        } ],
+        "viewmodels" : [ {
+          "id" : "root-viewmodel",
+          "code" : "root-viewmodel",
+          "name" : "设备类型",
+          "fields" : [ ],
+          "stateMachine" : "DGMOMGLSYMXTSJSBLXWHForm_state_machine",
+          "serviceRefs" : [ ],
+          "commands" : [ {
+            "id" : "e05264fb-796d-43fb-b83b-9e2f3866c328",
+            "code" : "Load1",
+            "name" : "加载",
+            "params" : [ {
+              "name" : "action",
+              "shownName" : "初始方法",
+              "value" : "{UISTATE~/#{root-component}/action}",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "Load",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "246a275c-88c9-4c8a-aa82-be6a950a4325",
+            "code" : "LoadAndAdd1",
+            "name" : "加载并新增",
+            "params" : [ {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Create",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "LoadAndAdd",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "70acc053-fa15-45be-851c-cf694e1bcaf7",
+            "code" : "LoadAndView1",
+            "name" : "加载并查看",
+            "params" : [ {
+              "name" : "id",
+              "shownName" : "待查看数据的标识",
+              "value" : "{UISTATE~/root-component/id}",
+              "defaultValue" : null
+            }, {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Cancel",
+              "defaultValue" : null
+            }, {
+              "name" : "transitionActionParamName",
+              "shownName" : "状态迁移动作参数编号",
+              "value" : "",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "LoadAndView",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "3e72ee6f-8f7b-4f29-aa0e-5887f2861117",
+            "code" : "LoadAndEdit1",
+            "name" : "加载并编辑",
+            "params" : [ {
+              "name" : "id",
+              "shownName" : "待编辑数据的标识",
+              "value" : "{UISTATE~/#{root-component}/id}",
+              "defaultValue" : null
+            }, {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Edit",
+              "defaultValue" : null
+            }, {
+              "name" : "transitionActionParamName",
+              "shownName" : "状态迁移动作参数编号",
+              "value" : "",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "LoadAndEdit",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "f90aadfa-988c-4da5-a5db-1416c3333794",
+            "code" : "Add1",
+            "name" : "新增数据",
+            "params" : [ {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Create",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "Add",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "a323e27b-b9c6-4848-93b9-f117403a94ff",
+            "code" : "Edit1",
+            "name" : "编辑数据",
+            "params" : [ {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Edit",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "Edit",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "31b814db-01e4-407d-8fad-0f08dbb01999",
+            "code" : "Save1",
+            "name" : "保存数据",
+            "params" : [ {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Cancel",
+              "defaultValue" : null
+            }, {
+              "name" : "successMsg",
+              "shownName" : "保存成功提示信息",
+              "value" : "",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "Save",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "4f5ed2ec-8def-4a3c-8e7b-397ea93010e8",
+            "code" : "Cancel1",
+            "name" : "取消变更",
+            "params" : [ {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Cancel",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "Cancel",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "c8504c24-33e8-487a-91ce-2218b803fe01",
+            "code" : "ChangeItem1",
+            "name" : "ChangeItem",
+            "params" : [ {
+              "name" : "id",
+              "shownName" : "当前数据标识",
+              "value" : "{DATA~/root-component/id}",
+              "defaultValue" : null
+            }, {
+              "name" : "type",
+              "shownName" : "切换类型(prev|next)",
+              "value" : "prev",
+              "defaultValue" : null
+            }, {
+              "name" : "parentId",
+              "shownName" : "parentId",
+              "value" : "{UISTATE~/root-component/innerData/WEB_FORM_ROUTER_PARENT_ID}"
+            }, {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Cancel",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "ChangeItem",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "4a0cfb1a-1262-41a2-aeb9-c8edd5c09683",
+            "code" : "ChangeItem2",
+            "name" : "ChangeItem2",
+            "params" : [ {
+              "name" : "id",
+              "shownName" : "当前数据标识",
+              "value" : "{DATA~/root-component/id}",
+              "defaultValue" : null
+            }, {
+              "name" : "type",
+              "shownName" : "切换类型(prev|next)",
+              "value" : "next",
+              "defaultValue" : null
+            }, {
+              "name" : "parentId",
+              "shownName" : "parentId",
+              "value" : "{UISTATE~/root-component/innerData/WEB_FORM_ROUTER_PARENT_ID}"
+            }, {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Cancel",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "ChangeItem",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "0d34f338-b601-4716-8530-493b0752483b",
+            "code" : "submitWithBizDefKey1",
+            "name" : "提交审批",
+            "params" : [ {
+              "name" : "dataId",
+              "shownName" : "表单数据id",
+              "value" : "{DATA~/basic-form-component/id}",
+              "defaultValue" : null
+            }, {
+              "name" : "bizDefKey",
+              "shownName" : "流程分类id",
+              "value" : "",
+              "defaultValue" : null
+            }, {
+              "name" : "action",
+              "shownName" : "迁移动作（可选）",
+              "value" : "",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "submitWithBizDefKey",
+            "cmpId" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "e492063e-a22d-4f23-8aed-7fe139843220",
+            "code" : "cancelSubmitWithDataId1",
+            "name" : "取消提交",
+            "params" : [ {
+              "name" : "dataId",
+              "shownName" : "表单数据id",
+              "value" : "{DATA~/basic-form-component/id}",
+              "defaultValue" : null
+            }, {
+              "name" : "bizDefKey",
+              "shownName" : "流程分类id",
+              "value" : "",
+              "defaultValue" : null
+            }, {
+              "name" : "action",
+              "shownName" : "迁移动作（可选）",
+              "value" : "",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "cancelSubmitWithDataId",
+            "cmpId" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false
+          }, {
+            "id" : "b74c0418-ff0e-4651-ab9f-e82671f09565",
+            "code" : "rootviewmodelSaveAndClose1",
+            "name" : "保存并关闭1",
+            "params" : [ {
+              "name" : "transitionAction",
+              "shownName" : "状态机动作",
+              "value" : "Cancel",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "SaveAndClose",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false,
+            "isNewGenerated" : true,
+            "targetComponent" : "root-component"
+          }, {
+            "id" : "826eec2d-c7ca-4531-8aef-716c5e5182b5",
+            "code" : "rootviewmodelClose1",
+            "name" : "关闭1",
+            "params" : [ ],
+            "handlerName" : "Close",
+            "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false,
+            "isNewGenerated" : true,
+            "targetComponent" : "root-component"
+          }, {
+            "id" : "0b347657-ff44-4864-a71c-fb1f6bad7cf4",
+            "code" : "rootviewmodelmethod1",
+            "name" : "method1",
+            "params" : [ {
+              "name" : "action",
+              "shownName" : "迁移动作",
+              "value" : "Create",
+              "defaultValue" : null
+            } ],
+            "handlerName" : "method",
+            "cmpId" : "d7ef3393-9474-4382-b055-2bd516b10e6f",
+            "shortcut" : { },
+            "extensions" : [ ],
+            "isInvalid" : false,
+            "isNewGenerated" : true,
+            "targetComponent" : "root-component"
+          } ],
+          "states" : [ ],
+          "bindTo" : "/",
+          "enableUnifiedSession" : false
+        }, {
+          "id" : "basic-form-viewmodel",
+          "code" : "basic-form-viewmodel",
+          "name" : "设备类型",
+          "fields" : [ {
+            "type" : "Form",
+            "id" : "149f1904-f247-4194-a99e-5aa58cb78de1",
+            "fieldName" : "momCategoryCode",
+            "groupId" : null,
+            "groupName" : null,
+            "updateOn" : "blur",
+            "fieldSchema" : {
+              "require" : true
+            }
+          }, {
+            "type" : "Form",
+            "id" : "0c5cd30d-412b-47bf-846e-1952497145c4",
+            "fieldName" : "momCategoryName",
+            "groupId" : null,
+            "groupName" : null,
+            "updateOn" : "blur",
+            "fieldSchema" : {
+              "require" : true
+            }
+          }, {
+            "type" : "Form",
+            "id" : "72094f17-eacb-4e91-95fb-52472d4db5eb",
+            "fieldName" : "momRemarks",
+            "groupId" : null,
+            "groupName" : null,
+            "updateOn" : "blur"
+          }, {
+            "type" : "Form",
+            "id" : "89588ad3-92a8-49b0-b21d-5e7074d6c7cd",
+            "fieldName" : "momFactory",
+            "groupId" : "",
+            "groupName" : "",
+            "valueChanging" : "",
+            "valueChanged" : "",
+            "updateOn" : "blur",
+            "fieldSchema" : {
+              "editor" : {
+                "$type" : "LookupEdit",
+                "dataSource" : {
+                  "uri" : "DGMOMGLSYMXTSJSBLX.momFactory",
+                  "displayName" : "所属工厂帮助",
+                  "idField" : "id",
+                  "type" : "ViewObject"
+                },
+                "valueField" : "momFactoryName",
+                "textField" : "momFactoryName",
+                "displayType" : "List",
+                "mapFields" : "{'momFactoryName':'momFactory'}",
+                "helpId" : "096444df-aefb-4611-adb6-e1e01138d287"
+              },
+              "name" : "工厂",
+              "require" : true,
+              "readonly" : false
+            }
+          } ],
+          "serviceRefs" : [ ],
+          "commands" : [ ],
+          "states" : [ ],
+          "bindTo" : "/",
+          "parent" : "root-viewmodel",
+          "enableValidation" : true
+        } ],
+        "components" : [ {
+          "id" : "root-component",
+          "type" : "Component",
+          "viewModel" : "root-viewmodel",
+          "componentType" : "Frame",
+          "onInit" : "Load1",
+          "contents" : [ {
+            "id" : "root-layout",
+            "type" : "ContentContainer",
+            "appearance" : {
+              "class" : "f-page f-page-card  f-page-is-midcard"
+            },
+            "size" : null,
+            "contents" : [ {
+              "id" : "page-layout",
+              "type" : "ContentContainer",
+              "appearance" : {
+                "class" : "f-page-layout"
+              },
+              "size" : null,
+              "contents" : [ {
+                "id" : "page-container",
+                "type" : "ContentContainer",
+                "appearance" : {
+                  "class" : "f-page-container d-block",
+                  "style" : "width:100%;"
+                },
+                "size" : null,
+                "contents" : [ {
+                  "id" : "page-header",
+                  "type" : "ContentContainer",
+                  "appearance" : {
+                    "class" : "f-page-header"
+                  },
+                  "size" : null,
+                  "contents" : [ {
+                    "id" : "header-nav",
+                    "type" : "ContentContainer",
+                    "appearance" : {
+                      "class" : "f-page-header-base"
+                    },
+                    "size" : null,
+                    "contents" : [ {
+                      "id" : "header-title-container",
+                      "type" : "ContentContainer",
+                      "appearance" : {
+                        "class" : "f-title"
+                      },
+                      "size" : null,
+                      "contents" : [ {
+                        "id" : "page-header-title",
+                        "type" : "HtmlTemplate",
+                        "html" : "<span class=\"f-title-icon f-text-orna-bill\"><i class=\"f-icon f-icon-page-title-record\"></i></span><h4 class=\"f-title-text\">{{'title'|lang:lang:'设备类型维护表单'}}</h4>"
+                      } ],
+                      "visible" : true,
+                      "isScrollspyContainer" : false,
+                      "isLikeCardContainer" : false
+                    }, {
+                      "id" : "page-header-toolbar",
+                      "type" : "ToolBar",
+                      "appearance" : {
+                        "class" : "col-7 f-toolbar"
+                      },
+                      "size" : null,
+                      "items" : [ {
+                        "id" : "button-add",
+                        "type" : "ToolBarItem",
+                        "text" : "新增",
+                        "appearance" : {
+                          "class" : "btn-primary"
+                        },
+                        "disable" : "!viewModel.stateMachine['canAdd']",
+                        "visible" : false,
+                        "click" : "rootviewmodelmethod1",
+                        "items" : [ ],
+                        "usageMode" : "button",
+                        "modalConfig" : null
+                      }, {
+                        "id" : "button-edit",
+                        "type" : "ToolBarItem",
+                        "text" : "编辑",
+                        "appearance" : null,
+                        "disable" : "!viewModel.stateMachine['canEdit']",
+                        "visible" : false,
+                        "click" : "Edit1",
+                        "items" : [ ],
+                        "usageMode" : "button",
+                        "modalConfig" : null
+                      } ],
+                      "visible" : true,
+                      "buttonSize" : "default",
+                      "popDirection" : "default"
+                    } ],
+                    "visible" : true,
+                    "isScrollspyContainer" : false,
+                    "isLikeCardContainer" : false
+                  } ],
+                  "visible" : true,
+                  "isScrollspyContainer" : false,
+                  "isLikeCardContainer" : false
+                }, {
+                  "id" : "basic-form-component-ref",
+                  "type" : "ComponentRef",
+                  "component" : "basic-form-component",
+                  "visible" : true
+                }, {
+                  "id" : "footer-buttons",
+                  "type" : "ContentContainer",
+                  "appearance" : {
+                    "class" : "f-btn-wrapper d-block"
+                  },
+                  "size" : null,
+                  "contents" : [ {
+                    "id" : "button-approve",
+                    "type" : "Button",
+                    "text" : "提交",
+                    "appearance" : {
+                      "class" : "btn btn-primary btn-lg btn-px"
+                    },
+                    "disable" : "!viewModel.stateMachine['canApprove']",
+                    "icon" : null,
+                    "iconPosition" : null,
+                    "seperate" : true,
+                    "textAligment" : "center",
+                    "click" : "submitWithBizDefKey1",
+                    "template" : null,
+                    "visible" : false,
+                    "dataSourceType" : "static",
+                    "usageMode" : "button"
+                  }, {
+                    "id" : "button-cancel-approve",
+                    "type" : "Button",
+                    "text" : "取消提交",
+                    "appearance" : {
+                      "class" : "btn btn-secondary btn-lg"
+                    },
+                    "disable" : "!viewModel.stateMachine['canCancelApprove']",
+                    "icon" : null,
+                    "iconPosition" : null,
+                    "seperate" : true,
+                    "textAligment" : "center",
+                    "click" : "cancelSubmitWithDataId1",
+                    "template" : null,
+                    "visible" : false,
+                    "dataSourceType" : "static",
+                    "usageMode" : "button"
+                  }, {
+                    "id" : "button-save",
+                    "type" : "Button",
+                    "text" : "保存",
+                    "appearance" : {
+                      "class" : "btn btn-primary btn-lg btn-px"
+                    },
+                    "disable" : "!viewModel.stateMachine['canSave']",
+                    "visible" : true,
+                    "click" : "rootviewmodelSaveAndClose1",
+                    "dataSourceType" : "static",
+                    "usageMode" : "button"
+                  }, {
+                    "id" : "button-cancel",
+                    "type" : "Button",
+                    "text" : "取消",
+                    "appearance" : {
+                      "class" : "btn btn-primary btn-lg btn-px"
+                    },
+                    "disable" : "!viewModel.stateMachine['canCancel']",
+                    "visible" : true,
+                    "click" : "rootviewmodelClose1",
+                    "dataSourceType" : "static",
+                    "usageMode" : "button"
+                  } ],
+                  "visible" : true,
+                  "isScrollspyContainer" : false,
+                  "isLikeCardContainer" : false
+                } ],
+                "visible" : true,
+                "isScrollspyContainer" : false,
+                "isLikeCardContainer" : false,
+                "inlineStyle" : null
+              } ],
+              "visible" : true,
+              "isScrollspyContainer" : false,
+              "isLikeCardContainer" : false
+            } ],
+            "visible" : true,
+            "isScrollspyContainer" : false,
+            "isLikeCardContainer" : false
+          } ],
+          "appearance" : null,
+          "visible" : true,
+          "afterViewInit" : null
+        }, {
+          "id" : "basic-form-component",
+          "type" : "Component",
+          "viewModel" : "basic-form-viewmodel",
+          "componentType" : "form-col-2",
+          "appearance" : {
+            "class" : "f-struct-wrapper"
+          },
+          "onInit" : "",
+          "contents" : [ {
+            "id" : "basic-form-section",
+            "type" : "Section",
+            "appearance" : {
+              "class" : "f-section-form f-section-in-mainsubcard"
+            },
+            "visible" : true,
+            "mainTitle" : "填报信息",
+            "subTitle" : "",
+            "headerClass" : "",
+            "titleClass" : "",
+            "extendedHeaderAreaClass" : "",
+            "toolbarClass" : "",
+            "extendedAreaClass" : "",
+            "contentTemplateClass" : "",
+            "fill" : false,
+            "expanded" : true,
+            "enableMaximize" : false,
+            "enableAccordion" : false,
+            "accordionMode" : "default",
+            "showHeader" : true,
+            "headerTemplate" : "",
+            "titleTemplate" : "",
+            "extendedHeaderAreaTemplate" : "",
+            "toolbarTemplate" : "",
+            "extendedAreaTemplate" : "",
+            "contents" : [ {
+              "id" : "basic-form-layout",
+              "type" : "Form",
+              "appearance" : {
+                "class" : "f-form-layout farris-form-auto farris-form farris-form-controls-inline"
+              },
+              "size" : null,
+              "contents" : [ {
+                "id" : "momCategoryCode_149f1904_9x7b",
+                "type" : "TextBox",
+                "titleSourceType" : "static",
+                "title" : "类别编码",
+                "appearance" : {
+                  "class" : "col-12 col-md-6 col-xl-6 col-el-6"
+                },
+                "size" : null,
+                "binding" : {
+                  "type" : "Form",
+                  "path" : "momCategoryCode",
+                  "field" : "149f1904-f247-4194-a99e-5aa58cb78de1",
+                  "fullPath" : "MomCategoryCode"
+                },
+                "readonly" : "!viewModel.stateMachine['editable']",
+                "require" : true,
+                "disable" : false,
+                "placeHolder" : "",
+                "format" : null,
+                "validation" : null,
+                "value" : null,
+                "maxLength" : 36,
+                "linkedLabelEnabled" : false,
+                "linkedLabelClick" : null,
+                "visible" : true,
+                "holdPlace" : false,
+                "isTextArea" : true,
+                "isPassword" : false,
+                "tabindex" : -1,
+                "hasDefaultFocus" : false,
+                "focusState" : null,
+                "titleWidth" : null,
+                "enableTips" : true,
+                "path" : "momCategoryCode",
+                "enableAppend" : false,
+                "inputAppendType" : "button",
+                "inputAppendDisabled" : false,
+                "formatValidation" : {
+                  "type" : "none",
+                  "expression" : "",
+                  "message" : ""
+                },
+                "autoHeight" : false,
+                "maxHeight" : 500,
+                "labelAutoOverflow" : false,
+                "updateOn" : "blur"
+              }, {
+                "id" : "momCategoryName_0c5cd30d_e8c5",
+                "type" : "TextBox",
+                "titleSourceType" : "static",
+                "title" : "类别名称",
+                "appearance" : {
+                  "class" : "col-12 col-md-6 col-xl-6 col-el-6"
+                },
+                "size" : null,
+                "binding" : {
+                  "type" : "Form",
+                  "path" : "momCategoryName",
+                  "field" : "0c5cd30d-412b-47bf-846e-1952497145c4",
+                  "fullPath" : "MomCategoryName"
+                },
+                "readonly" : "!viewModel.stateMachine['editable']",
+                "require" : true,
+                "disable" : false,
+                "placeHolder" : "",
+                "format" : null,
+                "validation" : null,
+                "value" : null,
+                "maxLength" : 36,
+                "linkedLabelEnabled" : false,
+                "linkedLabelClick" : null,
+                "visible" : true,
+                "holdPlace" : false,
+                "isTextArea" : true,
+                "isPassword" : false,
+                "tabindex" : -1,
+                "hasDefaultFocus" : false,
+                "focusState" : null,
+                "titleWidth" : null,
+                "enableTips" : true,
+                "path" : "momCategoryName",
+                "enableAppend" : false,
+                "inputAppendType" : "button",
+                "inputAppendDisabled" : false,
+                "formatValidation" : {
+                  "type" : "none",
+                  "expression" : "",
+                  "message" : ""
+                },
+                "autoHeight" : false,
+                "maxHeight" : 500,
+                "labelAutoOverflow" : false,
+                "updateOn" : "blur"
+              }, {
+                "id" : "momFactory_89588ad3_ntno",
+                "type" : "LookupEdit",
+                "titleSourceType" : "static",
+                "title" : "工厂",
+                "appearance" : {
+                  "class" : "col-12 col-md-6 col-xl-6 col-el-6"
+                },
+                "size" : null,
+                "binding" : {
+                  "type" : "Form",
+                  "path" : "momFactory",
+                  "field" : "89588ad3-92a8-49b0-b21d-5e7074d6c7cd",
+                  "fullPath" : "MomFactory"
+                },
+                "readonly" : "!viewModel.stateMachine['editable']",
+                "require" : true,
+                "disable" : false,
+                "placeHolder" : "",
+                "dataSource" : {
+                  "uri" : "DGMOMGLSYMXTSJSBLX.momFactory",
+                  "displayName" : "所属工厂帮助",
+                  "idField" : "id",
+                  "type" : "ViewObject"
+                },
+                "textField" : "momFactoryName",
+                "valueField" : "momFactoryName",
+                "displayType" : "List",
+                "multiSelect" : false,
+                "pageList" : "10,20,30,50",
+                "pageSize" : 20,
+                "pageIndex" : null,
+                "pagination" : null,
+                "dialogTitle" : "",
+                "showMaxButton" : null,
+                "showCloseButton" : null,
+                "resizable" : null,
+                "buttonAlign" : null,
+                "mapFields" : "{'momFactoryName':'momFactory'}",
+                "lookupStyle" : "popup",
+                "holdPlace" : false,
+                "isTextArea" : true,
+                "useTip" : false,
+                "useFavorite" : true,
+                "noSearch" : false,
+                "maxSearchLength" : 36,
+                "enableToSelect" : true,
+                "isRecordSize" : false,
+                "lookupPicking" : null,
+                "lookupPicked" : null,
+                "linkedLabelEnabled" : false,
+                "linkedLabelClick" : null,
+                "visible" : true,
+                "enableExtendLoadMethod" : true,
+                "editable" : false,
+                "enableFullTree" : false,
+                "enableClear" : true,
+                "clear" : null,
+                "loadTreeDataType" : "default",
+                "expandLevel" : -1,
+                "enableCascade" : false,
+                "cascadeStatus" : "enable",
+                "onShown" : null,
+                "onHidden" : null,
+                "beforeShow" : null,
+                "beforeHide" : null,
+                "tabindex" : 0,
+                "hasDefaultFocus" : false,
+                "focusState" : null,
+                "titleWidth" : null,
+                "textAlign" : "left",
+                "useExtendInfo" : false,
+                "extInfoFields" : null,
+                "extInfoFormatter" : null,
+                "customFormatter" : null,
+                "customNavFormatter" : null,
+                "selectFirstInNav" : false,
+                "loadDataWhenOpen" : true,
+                "onlySelectLeaf" : "default",
+                "viewType" : "text",
+                "autoHeight" : false,
+                "maxHeight" : 500,
+                "autoWidth" : true,
+                "showHeader" : true,
+                "beforeSelectData" : null,
+                "enableAppend" : false,
+                "inputAppendType" : "button",
+                "inputAppendDisabled" : false,
+                "enableContextMenu" : false,
+                "quickSelect" : {
+                  "enable" : false,
+                  "showItemsCount" : 10,
+                  "formatter" : null,
+                  "showMore" : true
+                },
+                "treeToList" : false,
+                "navTreeToList" : false,
+                "showNavigation" : true,
+                "showCascadeControl" : true,
+                "path" : "momFactory",
+                "isRTControl" : false,
+                "labelAutoOverflow" : false,
+                "updateOn" : "blur",
+                "fieldValueChanging" : "",
+                "fieldValueChanged" : "",
+                "helpId" : "096444df-aefb-4611-adb6-e1e01138d287",
+                "linkConfig" : {
+                  "enable" : false,
+                  "config" : [ ]
+                }
+              }, {
+                "id" : "momRemarks_72094f17_4m5c",
+                "type" : "MultiTextBox",
+                "titleSourceType" : "static",
+                "title" : "备注",
+                "binding" : {
+                  "type" : "Form",
+                  "path" : "momRemarks",
+                  "field" : "72094f17-eacb-4e91-95fb-52472d4db5eb",
+                  "fullPath" : "MomRemarks"
+                },
+                "placeHolder" : "",
+                "appearance" : {
+                  "class" : "col-12 col-md-6 col-xl-6 col-el-6"
+                },
+                "size" : null,
+                "readonly" : "!viewModel.stateMachine['editable']",
+                "require" : false,
+                "disable" : false,
+                "format" : null,
+                "validation" : null,
+                "value" : null,
+                "maxLength" : 0,
+                "linkedLabelEnabled" : false,
+                "linkedLabelClick" : null,
+                "visible" : true,
+                "holdPlace" : false,
+                "isTextArea" : true,
+                "tabindex" : -1,
+                "hasDefaultFocus" : false,
+                "focusState" : null,
+                "titleWidth" : null,
+                "autoHeight" : false,
+                "path" : "momRemarks",
+                "editType" : "default",
+                "dialogWidth" : 500,
+                "dialogHeight" : 400,
+                "maxHeight" : 500,
+                "enableWordCount" : false,
+                "countType" : "surplus",
+                "onlyShowInDialog" : false,
+                "enableAppend" : false,
+                "inputAppendType" : "button",
+                "inputAppendDisabled" : false,
+                "useComments" : false,
+                "labelAutoOverflow" : false,
+                "updateOn" : "blur"
+              } ],
+              "controlsInline" : true,
+              "formAutoIntl" : true,
+              "visible" : true,
+              "labelAutoOverflow" : false
+            } ],
+            "isScrollSpyItem" : false,
+            "toolbar" : {
+              "type" : "SectionToolbar",
+              "position" : "inHead",
+              "contents" : [ ]
+            }
+          } ],
+          "visible" : true,
+          "afterViewInit" : null
+        } ],
+        "webcmds" : [ {
+          "id" : "8172a979-2c80-4637-ace7-b13074d3f393",
+          "path" : "/projects/packages/Inspur.GS.Gsp.Web.WebCmp/webcmd",
+          "name" : "CardController.webcmd",
+          "refedHandlers" : [ {
+            "host" : "e05264fb-796d-43fb-b83b-9e2f3866c328",
+            "handler" : "Load"
+          }, {
+            "host" : "246a275c-88c9-4c8a-aa82-be6a950a4325",
+            "handler" : "LoadAndAdd"
+          }, {
+            "host" : "70acc053-fa15-45be-851c-cf694e1bcaf7",
+            "handler" : "LoadAndView"
+          }, {
+            "host" : "3e72ee6f-8f7b-4f29-aa0e-5887f2861117",
+            "handler" : "LoadAndEdit"
+          }, {
+            "host" : "f90aadfa-988c-4da5-a5db-1416c3333794",
+            "handler" : "Add"
+          }, {
+            "host" : "a323e27b-b9c6-4848-93b9-f117403a94ff",
+            "handler" : "Edit"
+          }, {
+            "host" : "31b814db-01e4-407d-8fad-0f08dbb01999",
+            "handler" : "Save"
+          }, {
+            "host" : "4f5ed2ec-8def-4a3c-8e7b-397ea93010e8",
+            "handler" : "Cancel"
+          }, {
+            "host" : "c8504c24-33e8-487a-91ce-2218b803fe01",
+            "handler" : "ChangeItem"
+          }, {
+            "host" : "4a0cfb1a-1262-41a2-aeb9-c8edd5c09683",
+            "handler" : "ChangeItem"
+          }, {
+            "host" : "b74c0418-ff0e-4651-ab9f-e82671f09565",
+            "handler" : "SaveAndClose"
+          }, {
+            "host" : "826eec2d-c7ca-4531-8aef-716c5e5182b5",
+            "handler" : "Close"
+          } ],
+          "code" : "CardController",
+          "nameSpace" : "Inspur.GS.Gsp.Web.WebCmp"
+        }, {
+          "id" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+          "path" : null,
+          "name" : "ApproveController.webcmd",
+          "refedHandlers" : [ {
+            "host" : "0d34f338-b601-4716-8530-493b0752483b",
+            "handler" : "submitWithBizDefKey"
+          }, {
+            "host" : "e492063e-a22d-4f23-8aed-7fe139843220",
+            "handler" : "cancelSubmitWithDataId"
+          } ],
+          "code" : "ApproveController",
+          "nameSpace" : "Inspur.GS.Gsp.Web.WebApprove"
+        }, {
+          "id" : "d7ef3393-9474-4382-b055-2bd516b10e6f",
+          "path" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components",
+          "name" : "DGMOMGLSYMXTSJSBLXWHForm_frm_Controller.webcmd",
+          "refedHandlers" : [ {
+            "host" : "21f9675d-5976-4ae3-9fbb-40a023523bce",
+            "handler" : "method1"
+          }, {
+            "host" : "28c8c4be-ad42-4be7-8539-fe945826ff4f",
+            "handler" : "method1"
+          }, {
+            "host" : "0b347657-ff44-4864-a71c-fb1f6bad7cf4",
+            "handler" : "method"
+          } ],
+          "code" : "DGMOMGLSYMXTSJSBLXWHForm_frm_Controller",
+          "nameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front"
+        } ],
+        "serviceRefs" : [ ],
+        "projectName" : "bo-dgmomglsymxtsjsbgl-front",
+        "showType" : "page",
+        "toolbar" : {
+          "items" : { },
+          "configs" : { }
+        },
+        "declarations" : {
+          "events" : [ {
+            "code" : "SaveClick",
+            "name" : "保存事件",
+            "event" : "click",
+            "path" : "root-component.root-layout.page-layout.page-container.footer-buttons.button-save",
+            "params" : [ ],
+            "type" : "controlEvent"
+          } ],
+          "commands" : [ ],
+          "states" : [ ]
+        },
+        "subscriptions" : [ ],
+        "extraImports" : [ ],
+        "expressions" : [ ],
+        "metadataId" : "88d94ecc-9651-4aa4-9e0e-87f58bfffc09",
+        "actions" : [ {
+          "sourceComponent" : {
+            "id" : "button-add",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "click",
+                "name" : "点击事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "0b347657-ff44-4864-a71c-fb1f6bad7cf4",
+                "label" : "rootviewmodelmethod1",
+                "name" : "method1",
+                "handlerName" : "method",
+                "params" : [ {
+                  "name" : "action",
+                  "shownName" : "迁移动作",
+                  "value" : "Create",
+                  "defaultValue" : null
+                } ],
+                "cmpId" : "d7ef3393-9474-4382-b055-2bd516b10e6f",
+                "isNewGenerated" : true,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "d7ef3393-9474-4382-b055-2bd516b10e6f",
+                "label" : "DGMOMGLSYMXTSJSBLXWHForm_frm_Controller",
+                "name" : "设备类型维护表单_frm_Controller"
+              }
+            } ]
+          }
+        }, {
+          "sourceComponent" : {
+            "id" : "button-edit",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "click",
+                "name" : "点击事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "a323e27b-b9c6-4848-93b9-f117403a94ff",
+                "label" : "Edit1",
+                "name" : "编辑数据",
+                "handlerName" : "Edit",
+                "params" : [ {
+                  "name" : "transitionAction",
+                  "shownName" : "状态机动作",
+                  "value" : "Edit",
+                  "defaultValue" : null
+                } ],
+                "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "isNewGenerated" : false,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "label" : "CardController",
+                "name" : "卡片控制器"
+              }
+            } ]
+          }
+        }, {
+          "sourceComponent" : {
+            "id" : "button-approve",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "click",
+                "name" : "点击事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "0d34f338-b601-4716-8530-493b0752483b",
+                "label" : "submitWithBizDefKey1",
+                "name" : "提交审批",
+                "handlerName" : "submitWithBizDefKey",
+                "params" : [ {
+                  "name" : "dataId",
+                  "shownName" : "表单数据id",
+                  "value" : "{DATA~/basic-form-component/id}",
+                  "defaultValue" : null
+                }, {
+                  "name" : "bizDefKey",
+                  "shownName" : "流程分类id",
+                  "value" : "",
+                  "defaultValue" : null
+                }, {
+                  "name" : "action",
+                  "shownName" : "迁移动作（可选）",
+                  "value" : "",
+                  "defaultValue" : null
+                } ],
+                "cmpId" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+                "isNewGenerated" : false,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+                "label" : "ApproveController",
+                "name" : "审批控制器"
+              }
+            } ]
+          }
+        }, {
+          "sourceComponent" : {
+            "id" : "button-cancel-approve",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "click",
+                "name" : "点击事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "e492063e-a22d-4f23-8aed-7fe139843220",
+                "label" : "cancelSubmitWithDataId1",
+                "name" : "取消提交",
+                "handlerName" : "cancelSubmitWithDataId",
+                "params" : [ {
+                  "name" : "dataId",
+                  "shownName" : "表单数据id",
+                  "value" : "{DATA~/basic-form-component/id}",
+                  "defaultValue" : null
+                }, {
+                  "name" : "bizDefKey",
+                  "shownName" : "流程分类id",
+                  "value" : "",
+                  "defaultValue" : null
+                }, {
+                  "name" : "action",
+                  "shownName" : "迁移动作（可选）",
+                  "value" : "",
+                  "defaultValue" : null
+                } ],
+                "cmpId" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+                "isNewGenerated" : false,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "a7cb7d01-9df1-4a32-8202-99c9d0f4c339",
+                "label" : "ApproveController",
+                "name" : "审批控制器"
+              }
+            } ]
+          }
+        }, {
+          "sourceComponent" : {
+            "id" : "button-save",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "click",
+                "name" : "点击事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "b74c0418-ff0e-4651-ab9f-e82671f09565",
+                "label" : "rootviewmodelSaveAndClose1",
+                "name" : "保存并关闭1",
+                "handlerName" : "SaveAndClose",
+                "params" : [ {
+                  "name" : "transitionAction",
+                  "shownName" : "状态机动作",
+                  "value" : "Cancel",
+                  "defaultValue" : null
+                } ],
+                "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "isNewGenerated" : true,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "label" : "CardController",
+                "name" : "卡片控制器"
+              }
+            } ]
+          }
+        }, {
+          "sourceComponent" : {
+            "id" : "button-cancel",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "click",
+                "name" : "点击事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "826eec2d-c7ca-4531-8aef-716c5e5182b5",
+                "label" : "rootviewmodelClose1",
+                "name" : "关闭1",
+                "handlerName" : "Close",
+                "params" : [ ],
+                "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "isNewGenerated" : true,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "label" : "CardController",
+                "name" : "卡片控制器"
+              }
+            } ]
+          }
+        }, {
+          "sourceComponent" : {
+            "id" : "root-component",
+            "viewModelId" : "root-viewmodel",
+            "map" : [ {
+              "event" : {
+                "label" : "onInit",
+                "name" : "初始化事件"
+              },
+              "targetComponent" : {
+                "id" : "root-component",
+                "viewModelId" : "root-viewmodel"
+              },
+              "command" : {
+                "id" : "e05264fb-796d-43fb-b83b-9e2f3866c328",
+                "label" : "Load1",
+                "name" : "加载",
+                "handlerName" : "Load",
+                "params" : [ {
+                  "name" : "action",
+                  "shownName" : "初始方法",
+                  "value" : "{UISTATE~/#{root-component}/action}",
+                  "defaultValue" : null
+                } ],
+                "cmpId" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "isNewGenerated" : false,
+                "isInvalid" : false
+              },
+              "controller" : {
+                "id" : "8172a979-2c80-4637-ace7-b13074d3f393",
+                "label" : "CardController",
+                "name" : "卡片控制器"
+              }
+            } ]
+          }
+        } ]
+      },
+      "options" : {
+        "enableTextArea" : true,
+        "renderMode" : "compile",
+        "enableDeleteSourceCode" : true,
+        "changeSetPolicy" : "valid",
+        "enableServerSideChangeDetection" : false
+      }
+    },
+    "CreationDate" : null,
+    "Id" : "88d94ecc-9651-4aa4-9e0e-87f58bfffc09"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

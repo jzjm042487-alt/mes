@@ -1,0 +1,795 @@
+{
+  "Header" : {
+    "Code" : "MaterialHelp",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHCDY.DGMOMGLHCDY.Front",
+    "CertId" : null,
+    "Name" : "物料帮助",
+    "FileName" : "MaterialHelp.hlp",
+    "BizobjectID" : "3b6f7229-0815-361c-89b6-e511620f967e",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "f2eedb8d-2d95-442c-9dca-36bdf701b94a",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "c7c4c0ce-2f78-4e2d-bbd2-ab99f63b3a13",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHCDY.DGMOMGLHCDY.Front",
+      "Code" : "MaterialHelp_hlp",
+      "Name" : "物料帮助_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "3b6f7229-0815-361c-89b6-e511620f967e"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "809fef3f-fb64-4be1-a458-e05f4e633f6c",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHCDY.DGMOMGLHCDY.Front",
+      "Code" : "MaterialHelp.hlp",
+      "Name" : "MaterialHelp.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "3b6f7229-0815-361c-89b6-e511620f967e"
+    }
+  } ],
+  "Content" : {
+    "code" : "MaterialHelp",
+    "name" : "物料帮助",
+    "version" : "0.0.2",
+    "id" : "f2eedb8d-2d95-442c-9dca-36bdf701b94a",
+    "title" : "物料信息",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "id",
+    "textFieldName" : "主键",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momMaterialCode",
+        "title" : "物料编码",
+        "width" : 100,
+        "fieldPath" : "MomMaterialCode",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momMaterialName",
+        "title" : "物料名称",
+        "width" : 100,
+        "fieldPath" : "MomMaterialName",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momMark",
+        "title" : "牌号",
+        "width" : 100,
+        "fieldPath" : "MomMark",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momSpecifications",
+        "title" : "规格",
+        "width" : 100,
+        "fieldPath" : "MomSpecifications",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLLJJCKGLHCRJK/bo-dgmomglljjckglhcrjk-back/metadata/be/DGMOMGLLJJCKGLJCSJWH.be",
+      "sourceName" : "基础数据维护",
+      "sourceId" : "746dabd6-d7bc-4068-ae03-85124b5d74ba",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHCDY/bo-dgmomglhcdy-front/metadata/lookups/MaterialHelp_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHCDY.DGMOMGLHCDY.Front.Vo.MaterialHelp_hlp",
+      "voSourceId" : "c7c4c0ce-2f78-4e2d-bbd2-ab99f63b3a13",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "name" : "物料帮助_ViewObject",
+        "id" : "c7c4c0ce-2f78-4e2d-bbd2-ab99f63b3a13",
+        "variables" : [ ],
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "sourceType" : "vo",
+        "code" : "MaterialHelp_hlp",
+        "entities" : [ {
+          "name" : "基础数据维护",
+          "id" : "4ce703e0-cd2d-4b82-9fad-a7b4af139d69",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "a0793e9a-04a0-4fcf-bdf4-0bf3a884ba46_ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "label" : "id",
+              "code" : "ID",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "originalId" : "a0793e9a-04a0-4fcf-bdf4-0bf3a884ba46",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "版本",
+              "id" : "0c1bee23-9fe2-40a8-8d83-8efa06302ea3_Version",
+              "type" : {
+                "$type" : "DateTimeType"
+              },
+              "path" : "Version",
+              "label" : "version",
+              "code" : "Version",
+              "bindingField" : "version",
+              "bindingPath" : "version",
+              "originalId" : "0c1bee23-9fe2-40a8-8d83-8efa06302ea3",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "物料编码",
+              "id" : "91fee6dd-0f6f-42b5-9743-f43c24abd6e0_MomMaterialCode",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialCode",
+              "label" : "momMaterialCode",
+              "code" : "MomMaterialCode",
+              "bindingField" : "momMaterialCode",
+              "bindingPath" : "momMaterialCode",
+              "originalId" : "91fee6dd-0f6f-42b5-9743-f43c24abd6e0",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "物料名称",
+              "id" : "378b66be-85e7-4b0a-b979-e07b160ca6fe_MomMaterialName",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialName",
+              "label" : "momMaterialName",
+              "code" : "MomMaterialName",
+              "bindingField" : "momMaterialName",
+              "bindingPath" : "momMaterialName",
+              "originalId" : "378b66be-85e7-4b0a-b979-e07b160ca6fe",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "牌号",
+              "id" : "284a9358-dc10-44b4-a10d-76594186a9d8_MomMark",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMark",
+              "label" : "momMark",
+              "code" : "MomMark",
+              "bindingField" : "momMark",
+              "bindingPath" : "momMark",
+              "originalId" : "284a9358-dc10-44b4-a10d-76594186a9d8",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "规格",
+              "id" : "50b96e3d-bc2b-41aa-a6f9-952f9e781eab_MomSpecifications",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomSpecifications",
+              "label" : "momSpecifications",
+              "code" : "MomSpecifications",
+              "bindingField" : "momSpecifications",
+              "bindingPath" : "momSpecifications",
+              "originalId" : "50b96e3d-bc2b-41aa-a6f9-952f9e781eab",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "标准烘焙时间",
+              "id" : "401123dc-89c2-4977-b6b5-2d7951b99989_MomStandardBakingTime",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomStandardBakingTime",
+              "label" : "momStandardBakingTime",
+              "code" : "MomStandardBakingTime",
+              "bindingField" : "momStandardBakingTime",
+              "bindingPath" : "momStandardBakingTime",
+              "originalId" : "401123dc-89c2-4977-b6b5-2d7951b99989",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "烘焙时间上限",
+              "id" : "31d616b2-1410-4a1f-a0d8-f05fafd9400a_MomBakingTimeUpperLimit",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomBakingTimeUpperLimit",
+              "label" : "momBakingTimeUpperLimit",
+              "code" : "MomBakingTimeUpperLimit",
+              "bindingField" : "momBakingTimeUpperLimit",
+              "bindingPath" : "momBakingTimeUpperLimit",
+              "originalId" : "31d616b2-1410-4a1f-a0d8-f05fafd9400a",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "烘焙时间下限",
+              "id" : "61ff4ea9-c321-4e1a-8825-ea1fdde0e07a_MomBakingTimeLowerLimit",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomBakingTimeLowerLimit",
+              "label" : "momBakingTimeLowerLimit",
+              "code" : "MomBakingTimeLowerLimit",
+              "bindingField" : "momBakingTimeLowerLimit",
+              "bindingPath" : "momBakingTimeLowerLimit",
+              "originalId" : "61ff4ea9-c321-4e1a-8825-ea1fdde0e07a",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "标准烘焙温度",
+              "id" : "bb7a679b-d68f-4631-8eaf-aec76fa93f58_MomStandardBakingTemp",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomStandardBakingTemp",
+              "label" : "momStandardBakingTemp",
+              "code" : "MomStandardBakingTemp",
+              "bindingField" : "momStandardBakingTemp",
+              "bindingPath" : "momStandardBakingTemp",
+              "originalId" : "bb7a679b-d68f-4631-8eaf-aec76fa93f58",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "烘焙温度上限",
+              "id" : "701a6c74-74eb-423c-a75a-86aa0a25d256_MomUpperLimitOfBakingTemp",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomUpperLimitOfBakingTemp",
+              "label" : "momUpperLimitOfBakingTemp",
+              "code" : "MomUpperLimitOfBakingTemp",
+              "bindingField" : "momUpperLimitOfBakingTemp",
+              "bindingPath" : "momUpperLimitOfBakingTemp",
+              "originalId" : "701a6c74-74eb-423c-a75a-86aa0a25d256",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "烘焙温度下限",
+              "id" : "a9715f76-66aa-46bb-84c6-eb028bdb59df_MomLowerLimitOfBakingTemp",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomLowerLimitOfBakingTemp",
+              "label" : "momLowerLimitOfBakingTemp",
+              "code" : "MomLowerLimitOfBakingTemp",
+              "bindingField" : "momLowerLimitOfBakingTemp",
+              "bindingPath" : "momLowerLimitOfBakingTemp",
+              "originalId" : "a9715f76-66aa-46bb-84c6-eb028bdb59df",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "常规最大烘焙次数",
+              "id" : "9cbee6b9-e8ae-48d0-aafc-b20ff0569ddb_MomRegularMaximumBakingTimes",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomRegularMaximumBakingTimes",
+              "label" : "momRegularMaximumBakingTimes",
+              "code" : "MomRegularMaximumBakingTimes",
+              "bindingField" : "momRegularMaximumBakingTimes",
+              "bindingPath" : "momRegularMaximumBakingTimes",
+              "originalId" : "9cbee6b9-e8ae-48d0-aafc-b20ff0569ddb",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "是否核电",
+              "id" : "90446a51-fe1b-43ff-a806-b4bb3a51a18f_MomIsNuclearPower",
+              "type" : {
+                "$type" : "EnumType",
+                "valueType" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "enumValues" : [ {
+                  "name" : "否",
+                  "value" : "0"
+                }, {
+                  "name" : "是",
+                  "value" : "1"
+                } ]
+              },
+              "path" : "MomIsNuclearPower",
+              "label" : "momIsNuclearPower",
+              "code" : "MomIsNuclearPower",
+              "bindingField" : "momIsNuclearPower",
+              "bindingPath" : "momIsNuclearPower",
+              "originalId" : "90446a51-fe1b-43ff-a806-b4bb3a51a18f",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "核电最大烘焙次数",
+              "id" : "aeac4498-7a43-487e-84d5-68da01074393_MomNuclearPowerMaxBakingTimes",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomNuclearPowerMaxBakingTimes",
+              "label" : "momNuclearPowerMaxBakingTimes",
+              "code" : "MomNuclearPowerMaxBakingTimes",
+              "bindingField" : "momNuclearPowerMaxBakingTimes",
+              "bindingPath" : "momNuclearPowerMaxBakingTimes",
+              "originalId" : "aeac4498-7a43-487e-84d5-68da01074393",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "库存上限",
+              "id" : "27ec4b4a-fa62-4d99-b9ed-ff55b1b709b9_MomInventoryUpperLimit",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomInventoryUpperLimit",
+              "label" : "momInventoryUpperLimit",
+              "code" : "MomInventoryUpperLimit",
+              "bindingField" : "momInventoryUpperLimit",
+              "bindingPath" : "momInventoryUpperLimit",
+              "originalId" : "27ec4b4a-fa62-4d99-b9ed-ff55b1b709b9",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "库存下限",
+              "id" : "56d056ff-74aa-40a7-bb75-899a14d5768c_MomInventoryLowerLimit",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomInventoryLowerLimit",
+              "label" : "momInventoryLowerLimit",
+              "code" : "MomInventoryLowerLimit",
+              "bindingField" : "momInventoryLowerLimit",
+              "bindingPath" : "momInventoryLowerLimit",
+              "originalId" : "56d056ff-74aa-40a7-bb75-899a14d5768c",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "是否专用",
+              "id" : "e9101676-c669-43b9-add5-0f01f155887f_MomIsSpecialUse",
+              "type" : {
+                "$type" : "EnumType",
+                "valueType" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "enumValues" : [ {
+                  "name" : "否",
+                  "value" : "0"
+                }, {
+                  "name" : "是",
+                  "value" : "1"
+                } ]
+              },
+              "path" : "MomIsSpecialUse",
+              "label" : "momIsSpecialUse",
+              "code" : "MomIsSpecialUse",
+              "bindingField" : "momIsSpecialUse",
+              "bindingPath" : "momIsSpecialUse",
+              "originalId" : "e9101676-c669-43b9-add5-0f01f155887f",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "出库时长限制",
+              "id" : "a6d1eade-5ca7-4496-8fad-63cc2a3b0aeb_MomOutboundTimeLimit",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 0
+              },
+              "path" : "MomOutboundTimeLimit",
+              "label" : "momOutboundTimeLimit",
+              "code" : "MomOutboundTimeLimit",
+              "bindingField" : "momOutboundTimeLimit",
+              "bindingPath" : "momOutboundTimeLimit",
+              "originalId" : "a6d1eade-5ca7-4496-8fad-63cc2a3b0aeb",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备注",
+              "id" : "1069874f-5e99-4396-a1fd-098054f6dbd9_MomNotes",
+              "type" : {
+                "$type" : "TextType"
+              },
+              "path" : "MomNotes",
+              "label" : "momNotes",
+              "code" : "MomNotes",
+              "bindingField" : "momNotes",
+              "bindingPath" : "momNotes",
+              "originalId" : "1069874f-5e99-4396-a1fd-098054f6dbd9",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段1",
+              "id" : "e6b23da0-c7dc-4d78-aadc-cc5706b9e34e_MomBy1",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy1",
+              "label" : "momBy1",
+              "code" : "MomBy1",
+              "bindingField" : "momBy1",
+              "bindingPath" : "momBy1",
+              "originalId" : "e6b23da0-c7dc-4d78-aadc-cc5706b9e34e",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段2",
+              "id" : "fb92a299-9d0b-41cf-a581-8d7698711289_MomBy2",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy2",
+              "label" : "momBy2",
+              "code" : "MomBy2",
+              "bindingField" : "momBy2",
+              "bindingPath" : "momBy2",
+              "originalId" : "fb92a299-9d0b-41cf-a581-8d7698711289",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段3",
+              "id" : "0df0d41d-e084-4a27-ba10-8dcfdd60754d_MomBy3",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy3",
+              "label" : "momBy3",
+              "code" : "MomBy3",
+              "bindingField" : "momBy3",
+              "bindingPath" : "momBy3",
+              "originalId" : "0df0d41d-e084-4a27-ba10-8dcfdd60754d",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段4",
+              "id" : "4d34e5f9-245d-484b-aa2c-b3a7532a2133_MomBy4",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy4",
+              "label" : "momBy4",
+              "code" : "MomBy4",
+              "bindingField" : "momBy4",
+              "bindingPath" : "momBy4",
+              "originalId" : "4d34e5f9-245d-484b-aa2c-b3a7532a2133",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段5",
+              "id" : "1694ceae-a728-4cd8-a7f6-7c7f0578875d_MomBy5",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy5",
+              "label" : "momBy5",
+              "code" : "MomBy5",
+              "bindingField" : "momBy5",
+              "bindingPath" : "momBy5",
+              "originalId" : "1694ceae-a728-4cd8-a7f6-7c7f0578875d",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段6",
+              "id" : "12953e7c-d50b-45d5-9bf6-ebf8a82b9362_MomBy6",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy6",
+              "label" : "momBy6",
+              "code" : "MomBy6",
+              "bindingField" : "momBy6",
+              "bindingPath" : "momBy6",
+              "originalId" : "12953e7c-d50b-45d5-9bf6-ebf8a82b9362",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段7",
+              "id" : "361f24e1-7bca-4f32-bddc-b83c9b73bbdc_MomBy7",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy7",
+              "label" : "momBy7",
+              "code" : "MomBy7",
+              "bindingField" : "momBy7",
+              "bindingPath" : "momBy7",
+              "originalId" : "361f24e1-7bca-4f32-bddc-b83c9b73bbdc",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段8",
+              "id" : "f5fdcc7b-f3b2-4456-b6cd-8fc2df363918_MomBy8",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy8",
+              "label" : "momBy8",
+              "code" : "MomBy8",
+              "bindingField" : "momBy8",
+              "bindingPath" : "momBy8",
+              "originalId" : "f5fdcc7b-f3b2-4456-b6cd-8fc2df363918",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段9",
+              "id" : "bc4f6693-0f0c-4b06-8d70-1af24fea1219_MomBy9",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy9",
+              "label" : "momBy9",
+              "code" : "MomBy9",
+              "bindingField" : "momBy9",
+              "bindingPath" : "momBy9",
+              "originalId" : "bc4f6693-0f0c-4b06-8d70-1af24fea1219",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "备用字段10",
+              "id" : "7294563e-5121-4ab8-b9b8-962dbde8c4a7_MomBy10",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBy10",
+              "label" : "momBy10",
+              "code" : "MomBy10",
+              "bindingField" : "momBy10",
+              "bindingPath" : "momBy10",
+              "originalId" : "7294563e-5121-4ab8-b9b8-962dbde8c4a7",
+              "parentPath" : ""
+            }, {
+              "$type" : "ComplexField",
+              "name" : "数据新增和更新的人和时间",
+              "id" : "8b9628b9-57d0-4597-a332-d0d93b080f9d_MomCreateEdit",
+              "type" : {
+                "$type" : "ObjectType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "require" : false,
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "TextBox"
+                  },
+                  "readonly" : false,
+                  "name" : "创建人",
+                  "id" : "8b9628b9-cbd0-415b-b9b5-2dd85c02e3d8_MomCreateEdit.CreatedBy",
+                  "type" : {
+                    "$type" : "StringType",
+                    "length" : 256,
+                    "name" : "String",
+                    "displayName" : "字符串"
+                  },
+                  "path" : "MomCreateEdit.CreatedBy",
+                  "label" : "createdBy",
+                  "code" : "CreatedBy",
+                  "bindingField" : "momCreateEdit_CreatedBy",
+                  "bindingPath" : "momCreateEdit.createdBy",
+                  "originalId" : "06b8f722-cbd0-415b-b9b5-2dd85c02e3d8",
+                  "parentPath" : "momCreateEdit"
+                }, {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "require" : false,
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "DateBox",
+                    "format" : "'yyyy-MM-dd'"
+                  },
+                  "readonly" : false,
+                  "name" : "创建时间",
+                  "id" : "8b9628b9-1961-459e-8e08-c613ea144d1c_MomCreateEdit.CreatedOn",
+                  "type" : {
+                    "$type" : "DateTimeType",
+                    "name" : "DateTime",
+                    "displayName" : "日期时间"
+                  },
+                  "path" : "MomCreateEdit.CreatedOn",
+                  "label" : "createdOn",
+                  "code" : "CreatedOn",
+                  "bindingField" : "momCreateEdit_CreatedOn",
+                  "bindingPath" : "momCreateEdit.createdOn",
+                  "originalId" : "c4b07f76-1961-459e-8e08-c613ea144d1c",
+                  "parentPath" : "momCreateEdit"
+                }, {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "require" : false,
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "TextBox"
+                  },
+                  "readonly" : false,
+                  "name" : "最后修改人",
+                  "id" : "8b9628b9-db7d-4441-a911-2d11ca7e8a44_MomCreateEdit.LastChangedBy",
+                  "type" : {
+                    "$type" : "StringType",
+                    "length" : 256,
+                    "name" : "String",
+                    "displayName" : "字符串"
+                  },
+                  "path" : "MomCreateEdit.LastChangedBy",
+                  "label" : "lastChangedBy",
+                  "code" : "LastChangedBy",
+                  "bindingField" : "momCreateEdit_LastChangedBy",
+                  "bindingPath" : "momCreateEdit.lastChangedBy",
+                  "originalId" : "980fa808-db7d-4441-a911-2d11ca7e8a44",
+                  "parentPath" : "momCreateEdit"
+                }, {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "require" : false,
+                  "multiLanguage" : false,
+                  "editor" : {
+                    "$type" : "DateBox",
+                    "format" : "'yyyy-MM-dd'"
+                  },
+                  "readonly" : false,
+                  "name" : "最后修改时间",
+                  "id" : "8b9628b9-495b-4f29-a8fa-30644dd72fe6_MomCreateEdit.LastChangedOn",
+                  "type" : {
+                    "$type" : "DateTimeType",
+                    "name" : "DateTime",
+                    "displayName" : "日期时间"
+                  },
+                  "path" : "MomCreateEdit.LastChangedOn",
+                  "label" : "lastChangedOn",
+                  "code" : "LastChangedOn",
+                  "bindingField" : "momCreateEdit_LastChangedOn",
+                  "bindingPath" : "momCreateEdit.lastChangedOn",
+                  "originalId" : "fde64ec2-495b-4f29-a8fa-30644dd72fe6",
+                  "parentPath" : "momCreateEdit"
+                } ]
+              },
+              "path" : "MomCreateEdit",
+              "label" : "momCreateEdit",
+              "code" : "MomCreateEdit",
+              "bindingField" : "momCreateEdit",
+              "bindingPath" : "momCreateEdit",
+              "originalId" : "8b9628b9-57d0-4597-a332-d0d93b080f9d",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "是否弃用(0:否，1: 是)",
+              "id" : "8a68afdc-02d5-4440-8285-63da3cddff19_MomlsAbandon",
+              "type" : {
+                "$type" : "EnumType",
+                "valueType" : {
+                  "$type" : "StringType",
+                  "length" : 36,
+                  "name" : "String",
+                  "displayName" : "字符串"
+                },
+                "enumValues" : [ {
+                  "name" : "否",
+                  "value" : "0"
+                }, {
+                  "name" : "是",
+                  "value" : "1"
+                } ]
+              },
+              "path" : "MomlsAbandon",
+              "label" : "momlsAbandon",
+              "code" : "MomlsAbandon",
+              "bindingField" : "momlsAbandon",
+              "bindingPath" : "momlsAbandon",
+              "originalId" : "8a68afdc-02d5-4440-8285-63da3cddff19",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "数据状态(0:有效，1:无效)",
+              "id" : "84ddb2b7-12a5-405f-a68c-b02e7517073a_MomDataState",
+              "type" : {
+                "$type" : "BooleanType"
+              },
+              "path" : "MomDataState",
+              "label" : "momDataState",
+              "code" : "MomDataState",
+              "bindingField" : "momDataState",
+              "bindingPath" : "momDataState",
+              "originalId" : "84ddb2b7-12a5-405f-a68c-b02e7517073a",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "数据所属车间",
+              "id" : "0b6a251c-b1fc-4ad4-a2fe-4f7cfa693e33_Workshopld",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Workshopld",
+              "label" : "workshopld",
+              "code" : "Workshopld",
+              "bindingField" : "workshopld",
+              "bindingPath" : "workshopld",
+              "originalId" : "0b6a251c-b1fc-4ad4-a2fe-4f7cfa693e33",
+              "parentPath" : ""
+            } ],
+            "entities" : [ ],
+            "primary" : "id",
+            "name" : "DGMOMGLLJJCKGLJCSJWH",
+            "displayName" : "基础数据维护"
+          },
+          "label" : "dgmomglljjckgljcsjwhs",
+          "code" : "DGMOMGLLJJCKGLJCSJWH"
+        } ],
+        "sourceUri" : null
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2023-08-18 14:12:51"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHCDY/bo-dgmomglhcdy-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

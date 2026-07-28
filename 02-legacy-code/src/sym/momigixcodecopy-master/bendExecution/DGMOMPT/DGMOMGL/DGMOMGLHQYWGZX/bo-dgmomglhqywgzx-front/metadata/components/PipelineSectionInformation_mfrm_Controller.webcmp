@@ -1,0 +1,65 @@
+{
+  "Header" : {
+    "Code" : "PipelineSectionInformation_mfrm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "管段信息_mfrm_Controller",
+    "FileName" : "PipelineSectionInformation_mfrm_Controller.webcmp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "33201a4e-6838-4dc3-b63d-e36d1198b39b",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "管段信息_mfrm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/PipelineSectionInformation_mfrm_Controller.ts",
+      "className" : "PipelineSectionInformationMfrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "PipelineSectionInformation_mfrm_Controller",
+    "Id" : "33201a4e-6838-4dc3-b63d-e36d1198b39b",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "mysendcode",
+      "Name" : "传递孔组件编号跳转取数加载",
+      "Description" : "",
+      "Id" : "c1606be6-b186-494e-b46b-3acb8c6d2d58",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "myback",
+      "Name" : "myback",
+      "Description" : "",
+      "Id" : "f8685b0d-b0e0-4c3c-b3ab-d09212bc216a",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "PipelineSectionInformationMfrmControllerService",
+    "FormCode" : "PipelineSectionInformation",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/PipelineSectionInformation_mfrm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"PipelineSectionInformation\",\"sourceCode\":\"import { BeActionService, RouterService, LoadDataService, BaseDataService, VoVariableService, NotifyService, CommandService } from '@farris/mobile-command-services';\\r\\nimport { ViewModelContext, HttpClient, HttpMethod, HttpHeaders, HttpParams, HttpRequestConfig } from '@farris/mobile-devkit';\\r\\nimport { switchMap, map } from 'rxjs/operators';\\r\\nimport { format } from 'date-fns';\\r\\nimport { tap } from 'rxjs/operators';\\r\\nimport { BefRepository } from '@farris/mobile-bef';\\r\\nexport class PipelineSectionInformationMfrmControllerService extends BaseDataService {\\r\\n  public beActionService: BeActionService;\\r\\n  public notifyService: NotifyService;\\r\\n  private httpClient: HttpClient;\\r\\n  private routerService: RouterService;\\r\\n  private loadDataService: LoadDataService;\\r\\n  private voVariableService: VoVariableService;\\r\\n  private commandService: CommandService;\\r\\n  constructor(viewModelContext: ViewModelContext\\r\\n  ) {\\r\\n    super(viewModelContext);\\r\\n    this.httpClient = new HttpClient();\\r\\n    this.routerService = this.getService<RouterService>(RouterService);\\r\\n    this.loadDataService = this.getService<LoadDataService>(LoadDataService);\\r\\n    this.voVariableService = this.getService<VoVariableService>(VoVariableService);\\r\\n    this.commandService = this.getService<CommandService>(CommandService);\\r\\n    this.beActionService = this.getService<BeActionService>(BeActionService);\\r\\n    this.notifyService = this.getService<NotifyService>(NotifyService);\\r\\n  }\\r\\n  /**\\r\\n     * 传递孔组件编号跳转取数加载\\r\\n     * @remarks \\r\\n     * @returns \\r\\n     */\\r\\n  mysendcode() {\\r\\n    //获取上一个页面传递过来的路由变量\\r\\n    // let momHoleAssemblyNo = this.viewModelContext.uiState.routerState.queryParams.momHoleAssemblyNo;\\r\\n    let pid = sessionStorage.getItem(\\\"momHoleAssemblyNo\\\");\\r\\n    console.log(42, pid)\\r\\n    this.viewModelContext.uiState.setPropertyValue(\\\"temp\\\", {\\r\\n      \\\"momHoleAssemblyNo\\\": pid,\\r\\n    });\\r\\n    const filters = [{\\r\\n      Compare: 0,\\r\\n      Expresstype: 0,\\r\\n      FilterField: \\\"momHoleAssemblyNo\\\",\\r\\n      Lbracket: \\\"\\\",\\r\\n      Rbracket: \\\"\\\",\\r\\n      Relation: 0,\\r\\n      Value: pid\\r\\n    }];\\r\\n    this.viewModelContext.uiState.setPropertyValue('filterState', { filters });\\r\\n    this.viewModelContext.root.uiState.setPropertyValue('filterState', { filters })\\r\\n\\r\\n    //2.取数\\r\\n    const filters1 = this.loadDataService.mergeFilters(filters, true);\\r\\n    return this.loadDataService.loadForList(filters1)\\r\\n\\r\\n  }\\r\\n  /**\\r\\n   * myback\\r\\n   */\\r\\n  myback() {\\r\\n    // history.go(-2)///不行\\r\\n    location.href = '/apps/dgmompt/dgmomgl/mob/bo-dgmomglhqywgzx-front/index.html#/HoleComponentTask/list-page-component';\\r\\n    location.reload();//可以\\r\\n\\r\\n  }\\r\\n\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

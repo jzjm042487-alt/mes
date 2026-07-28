@@ -1,0 +1,105 @@
+{
+  "Header" : {
+    "Code" : "TKWH_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.tk.tk.Front",
+    "CertId" : null,
+    "Name" : "题库维护_frm_Controller",
+    "FileName" : "TKWH_frm_Controller.webcmp",
+    "BizobjectID" : "0efdf4bc-f3ee-f3ff-ad81-f67c55826012",
+    "Language" : null,
+    "Extendable" : false,
+    "NameLanguage" : {
+      "zh-CHS" : "题库维护_frm_Controller",
+      "en" : "",
+      "zh-CHT" : ""
+    },
+    "ID" : "92bc262b-9de0-4be5-a51e-c1f3eefb7685",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "89e828db-443b-4f03-b5c6-272fe03a5eb6",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.tk.tk.Front",
+      "Code" : "TKWH_frm_Controller.webcmp",
+      "Name" : "TKWH_frm_Controller.webcmp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "0efdf4bc-f3ee-f3ff-ad81-f67c55826012"
+    }
+  } ],
+  "Content" : {
+    "name" : "题库维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/tk/bo-tk-front/metadata/components/TKWH_frm_Controller.ts",
+      "className" : "TKWHFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "TKWH_frm_Controller",
+    "Id" : "92bc262b-9de0-4be5-a51e-c1f3eefb7685",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick",
+      "Name" : "保存点击事件",
+      "Description" : "",
+      "Id" : "a28cbe8a-a8a1-483b-9d00-cd66e4c88570",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "topicType",
+        "Name" : "topicType",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "7354b811-da1e-4517-b2c5-d2c6430bc599",
+        "IsRetVal" : false
+      }, {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "8cf2d9cb-1bb3-47af-89af-420e2e2b57db",
+        "IsRetVal" : true
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "TKWHFrmControllerService",
+    "FormCode" : "TKWH",
+    "Source" : "DGMOMPT/DGMOMGL/tk/bo-tk-front/metadata/components/TKWH_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/tk/bo-tk-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"TKWH\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\nimport { of } from 'rxjs';\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\n@Injectable()\\nexport class TKWHFrmControllerService {\\n  constructor(\\n    private frameContext: FrameContext,\\n    private beActionService: BeActionService,\\n    private commandService: CommandService,\\n    private messageService: FormMessageService,\\n    private appContext: AppContext) { }\\n  /**\\n   * 保存点击事件\\n   * @remarks \\n   * @returns \\n   */\\n  toolBarItemClick(topicType): any {\\n    //校验题型\\n    // console.log(\\\"题型\\\", topicType)\\n    //除多选以外的答案是否正确只能有一个是正确的\\n    //\\n\\n    let tablearr = this.frameContext.appContext.componentManager.get(['TKWH-oq2v-component_tkwh_dgmomglsymtkmxb-component', 'dataGrid_dgmomglsymtkmxb']).data;\\n    let isradioanserflag = tablearr.filter(item => item.correctAnswer == '1');\\n    if (isradioanserflag.length > 1 && topicType != 1) {\\n      return this.messageService.error(\\\"题库明细表除多选以外的【正确答案】只能有一个是正确的,请检查!\\\")\\n    } else {\\n      this.commandService.execute(\\\"rootSaveAndClose1\\\", \\\"TKWH-oq2v-component_tkwh_root-component\\\")\\n    }\\n\\n  }\\n}\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

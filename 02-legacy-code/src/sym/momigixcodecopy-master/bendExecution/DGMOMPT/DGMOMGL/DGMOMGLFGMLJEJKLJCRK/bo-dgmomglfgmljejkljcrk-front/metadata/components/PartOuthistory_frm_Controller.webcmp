@@ -1,0 +1,94 @@
+{
+  "Header" : {
+    "Code" : "PartOuthistory_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLFGMLJEJKLJCRK.DGMOMGLFGMLJEJKLJCRK.Front",
+    "CertId" : null,
+    "Name" : "零件出库历史查看_frm_Controller",
+    "FileName" : "PartOuthistory_frm_Controller.webcmp",
+    "BizobjectID" : "e4ca6269-6433-35bc-95bc-65eabfc962d4",
+    "Language" : null,
+    "Extendable" : false,
+    "NameLanguage" : null,
+    "ID" : "a9505e74-26b5-4d77-925f-80a746551b99",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "09571cf8-f8fb-41f5-bc1c-555f52dec895",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLFGMLJEJKLJCRK.DGMOMGLFGMLJEJKLJCRK.Front",
+      "Code" : "PartOuthistory_frm_Controller.webcmp",
+      "Name" : "PartOuthistory_frm_Controller.webcmp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "e4ca6269-6433-35bc-95bc-65eabfc962d4"
+    }
+  } ],
+  "Content" : {
+    "name" : "零件出库历史查看_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLFGMLJEJKLJCRK/bo-dgmomglfgmljejkljcrk-front/metadata/components/PartOuthistory_frm_Controller.ts",
+      "className" : "PartOuthistoryFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "PartOuthistory_frm_Controller",
+    "Id" : "a9505e74-26b5-4d77-925f-80a746551b99",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "test",
+      "Name" : "test",
+      "Description" : "",
+      "Id" : "289be267-8d1f-4843-bac5-f7a49e782839",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "hongchong",
+      "Name" : "红冲点击事件",
+      "Description" : "",
+      "Id" : "c9d71045-a880-4e1a-b7ac-ac0928111131",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "mainid",
+        "Name" : "mainid",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "56774213-ed8c-4eb3-932e-c62b9735a823",
+        "IsRetVal" : false
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "PartOuthistoryFrmControllerService",
+    "FormCode" : "PartOuthistory",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLFGMLJEJKLJCRK/bo-dgmomglfgmljejkljcrk-front/metadata/components/PartOuthistory_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLFGMLJEJKLJCRK/bo-dgmomglfgmljejkljcrk-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"PartOuthistory\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\nimport { BefRepository, ResponseInfo } from '@farris/bef';\\n@Injectable()\\nexport class PartOuthistoryFrmControllerService {\\n  constructor(private frameContext: FrameContext, private beActionService: BeActionService,\\n    private commandService: CommandService,\\n    private messageService: FormMessageService,\\n    private appContext: AppContext) { }\\n  /**test */\\n  test() {\\n    console.log(969696)\\n  }\\n\\n  /**\\n   * 红冲点击事件\\n   * @remarks \\n   * @returns \\n   */\\n  hongchong(mainid) {\\n    let id = mainid;//主表id\\n    //子表的ids集合;\\n    // let sonids = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid'])[\\\"checkedRows\\\"].map(val => { return val.data.childId });\\n    let sonids = this.frameContext.appContext.componentManager.get(['PartOuthistory-3q3b-component_partouthistory_dgmomljcrkmxsym-component', 'dataGrid_dgmomljcrkmxsym']).checkedRows.map(val => { return val.id });\\n    //已经红冲过得就不可以再次红冲\\n    let selectdata = this.frameContext.appContext.componentManager.get(['PartOuthistory-3q3b-component_partouthistory_dgmomljcrkmxsym-component', 'dataGrid_dgmomljcrkmxsym']).checkedRows;\\n    let hongchongflag = selectdata.some(val => { return val.data.momFlag || val.data.momRedRush == '1' });\\n\\n    // let sendarr=selectdata.map(item =>{return item.data.id + ',' + item.data.momCopyId?item.data.momCopyId:item.data.momBBID});\\n    let sendarr = selectdata.map(item => {\\n      const id = item.data.id;\\n      const copyId = item.data.momCopyId || item.data.momBBID; // 简化为逻辑或操作\\n      return `${id},${copyId}`; // 使用模板字符串提高可读性\\n    });\\n    console.log('sendarr', sendarr, \\\"selectdata\\\", selectdata)\\n\\n    if (selectdata.length == 0) {\\n      return this.messageService.warning(\\\"当前未进行数据选中，请选中一条数据后进行操作!\\\")\\n    } else if (hongchongflag) {\\n      return this.messageService.warning(\\\"已红冲的数据不可以再次红冲!\\\")\\n    } else {\\n      const repository = this.frameContext.repository as BefRepository<any>;\\n      const requestInfo = repository.restService.buildRequestInfo();\\n      //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\n      const actionUri = 'copydatack';\\n      const body = {\\n        childIds: sendarr,\\n        mainId: id,\\n        requestInfo: requestInfo\\n      }\\n      //调用构件\\n      const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\n      action$.subscribe(() => {\\n        this.frameContext.repository.updateById('').subscribe(() => {\\n          this.messageService.info(\\\"红冲完成!\\\");\\n          this.commandService.execute(\\\"Load1\\\", \\\"root-component\\\")//调用主表的加载\\n\\n        })\\n      })\\n    }\\n  }\\n}\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

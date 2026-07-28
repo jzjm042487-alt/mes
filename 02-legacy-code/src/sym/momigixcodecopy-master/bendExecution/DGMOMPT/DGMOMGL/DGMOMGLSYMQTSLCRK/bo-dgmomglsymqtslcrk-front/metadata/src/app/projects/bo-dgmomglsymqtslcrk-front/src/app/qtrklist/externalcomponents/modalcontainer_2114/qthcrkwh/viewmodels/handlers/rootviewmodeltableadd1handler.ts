@@ -1,0 +1,25 @@
+
+import { Injectable } from '@angular/core';
+import { CommandHandler, NgCommandHandler, CommandContext } from '@farris/devkit';
+
+import { QTHCRKWHFrmControllerService as QTHCRKWHFrmControllerService1 } from '../../services/qthcrkwh_frm_controller';
+
+@Injectable()
+@NgCommandHandler({
+    commandName: 'rootviewmodeltableAdd1'
+})
+export class Modalcontainer2114qthcrkwhrootviewmodeltableAdd1Handler extends CommandHandler {
+    constructor(
+        public _QTHCRKWHFrmControllerService1: QTHCRKWHFrmControllerService1
+    ) {
+        super();
+    }
+
+    schedule() {
+        this.addTask('tableAdd', (context: CommandContext) => {
+            const args = [];
+            return this.invoke(this._QTHCRKWHFrmControllerService1, 'tableAdd', args, context);
+        });
+
+    }
+}

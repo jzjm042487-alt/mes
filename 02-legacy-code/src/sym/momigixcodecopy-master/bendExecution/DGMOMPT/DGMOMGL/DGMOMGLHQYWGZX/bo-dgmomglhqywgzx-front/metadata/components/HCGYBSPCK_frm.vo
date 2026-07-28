@@ -1,0 +1,595 @@
+{
+  "Header" : {
+    "Code" : "HCGYBSPCK_frm",
+    "Type" : "GSPViewModel",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "焊材工艺表审批查看",
+    "FileName" : "HCGYBSPCK_frm.vo",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : "zh-CHS",
+    "Extendable" : false,
+    "NameLanguage" : {
+      "zh-CHS" : "焊材工艺表审批查看",
+      "en" : "",
+      "zh-CHT" : ""
+    },
+    "ID" : "99f16a07-2c45-4e2a-a5c0-84b9f24209a9",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Back",
+      "Code" : "DGMOMGLSYMHCGYB106",
+      "Name" : "焊材工艺表106",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "a0b19650-0101-468f-ae3f-40c76c0f06b0",
+      "CertId" : null,
+      "NameSpace" : "Inspur.Gsp.Common.CommonUdt",
+      "Code" : "BillState",
+      "Name" : "状态",
+      "Type" : "UnifiedDataType",
+      "BizobjectID" : "CommonUdt"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "2e1beb7d-ad8f-4da3-a430-c8a7f2162135",
+      "CertId" : null,
+      "NameSpace" : "Inspur.Gsp.Common.CommonUdt",
+      "Code" : "ProcessInstance",
+      "Name" : "流程实例",
+      "Type" : "UnifiedDataType",
+      "BizobjectID" : "CommonUdt"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "21a5a440-523f-4558-a432-7d71b5e19dfe",
+      "CertId" : null,
+      "NameSpace" : "Inspur.Gsp.Common.CommonUdt",
+      "Code" : "UpdateInformation",
+      "Name" : "更新信息",
+      "Type" : "UnifiedDataType",
+      "BizobjectID" : "CommonUdt"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "1f1c56be-24ad-4a46-a42f-e2bf41e0765b",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+      "Code" : "HCGYBSPCK_frm.vo",
+      "Name" : "HCGYBSPCK_frm.vo",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de"
+    }
+  } ],
+  "Content" : {
+    "ID" : "99f16a07-2c45-4e2a-a5c0-84b9f24209a9",
+    "Code" : "HCGYBSPCK_frm",
+    "Name" : "焊材工艺表审批查看_frm",
+    "GeneratingAssembly" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo",
+    "JavaGeneratingAssembly" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.vo",
+    "IsUseNamespaceConfig" : true,
+    "IsSimplifyGen" : true,
+    "MainObject" : {
+      "ID" : "ee603695-0e34-4fa9-b142-f537fd4c09a7",
+      "Code" : "DGMOMGLSYMHCGYB106",
+      "Name" : "焊材工艺表106",
+      "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo.HCGYBSPCK_frm.DGMOMGLSYMHCGYB106",
+      "ContainElements" : [ {
+        "ID" : "eaf8937f-2a51-422e-9892-7866641a9896",
+        "LabelID" : "ID",
+        "ChildAssociations" : [ ],
+        "Code" : "ID",
+        "Name" : "主键",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsRequire" : true,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "2c8a9e86-987b-469d-81b4-9cd3a4ec7c32",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "2c8a9e86-987b-469d-81b4-9cd3a4ec7c32"
+        }
+      }, {
+        "ID" : "76854769-350a-4f3e-9c23-2155f74067db",
+        "LabelID" : "Version",
+        "ChildAssociations" : [ ],
+        "Code" : "Version",
+        "Name" : "版本",
+        "MDataType" : "DateTime",
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "aa71a6ed-849a-4f9e-ba8f-d1272b0d904d",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "aa71a6ed-849a-4f9e-ba8f-d1272b0d904d"
+        }
+      }, {
+        "ID" : "05396dd4-94da-4c3d-aad2-1502757e1b65",
+        "LabelID" : "BillStatus",
+        "ChildAssociations" : [ ],
+        "ChildElements" : [ {
+          "ID" : "3692f16b-0187-4208-a3ed-a5dcb00b70ea",
+          "LabelID" : "BillStatus_BillStatus",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "BillStatus_BillStatus",
+          "Name" : "状态",
+          "MDataType" : "String",
+          "Length" : 36,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "5b4bffff-c56e-43e3-bc37-b46fcf561d7a",
+            "TargetObjectId" : "",
+            "TargetElementId" : "5b4bffff-c56e-43e3-bc37-b46fcf561d7a"
+          }
+        } ],
+        "Code" : "BillStatus",
+        "Name" : "状态",
+        "ObjectType" : "Enum",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsUdt" : true,
+        "EnableRtrim" : true,
+        "UdtID" : "a0b19650-0101-468f-ae3f-40c76c0f06b0",
+        "UdtName" : "状态",
+        "EnumIndexType" : 0,
+        "ContainEnumValues" : [ {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo.HCGYBSPCK_frm.DGMOMGLSYMHCGYB106.BillStatus.Billing",
+          "Index" : 0,
+          "IsDefaultEnum" : true,
+          "StringIndex" : "",
+          "Value" : "Billing",
+          "Name" : "制单"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo.HCGYBSPCK_frm.DGMOMGLSYMHCGYB106.BillStatus.SubmitApproval",
+          "Index" : 1,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "",
+          "Value" : "SubmitApproval",
+          "Name" : "提交审批"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo.HCGYBSPCK_frm.DGMOMGLSYMHCGYB106.BillStatus.Approved",
+          "Index" : 2,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "",
+          "Value" : "Approved",
+          "Name" : "审批通过"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo.HCGYBSPCK_frm.DGMOMGLSYMHCGYB106.BillStatus.ApprovalNotPassed",
+          "Index" : 3,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "",
+          "Value" : "ApprovalNotPassed",
+          "Name" : "审批不通过"
+        } ],
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "ec7eb4d5-0d88-411c-8609-31e48279148d",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "ec7eb4d5-0d88-411c-8609-31e48279148d"
+        }
+      }, {
+        "ID" : "0a687480-ec53-4337-a66d-1571f68415ad",
+        "LabelID" : "ProcessInstance",
+        "ChildAssociations" : [ ],
+        "ChildElements" : [ {
+          "ID" : "8c574fb0-af10-4c9e-a9de-fd5e0f86983b",
+          "LabelID" : "ProcessInstance_ProcessInstance",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "ProcessInstance_ProcessInstance",
+          "Name" : "",
+          "MDataType" : "String",
+          "Length" : 36,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "f88c36e0-bc12-43cc-9bea-cbea6e38ea7a",
+            "TargetObjectId" : "",
+            "TargetElementId" : "f88c36e0-bc12-43cc-9bea-cbea6e38ea7a"
+          }
+        } ],
+        "Code" : "ProcessInstance",
+        "Name" : "流程实例",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsUdt" : true,
+        "EnableRtrim" : true,
+        "UdtID" : "2e1beb7d-ad8f-4da3-a430-c8a7f2162135",
+        "UdtName" : "流程实例",
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "0ac2dac0-f5c6-4d0d-8e8b-478b0fd5cc51",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "0ac2dac0-f5c6-4d0d-8e8b-478b0fd5cc51"
+        }
+      }, {
+        "ID" : "488e2470-ef98-4fc2-b505-210351ae91d6",
+        "LabelID" : "MomCreateEdit",
+        "ChildAssociations" : [ ],
+        "ChildElements" : [ {
+          "ID" : "f2d1acfd-89a3-4003-91ff-de86d44e46e5",
+          "LabelID" : "MomCreateEdit_CreatedBy",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_CreatedBy",
+          "Name" : "创建人",
+          "MDataType" : "String",
+          "Length" : 256,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "69b27b2f-0ad3-4372-8b4d-370f85e6b04e",
+            "TargetObjectId" : "",
+            "TargetElementId" : "69b27b2f-0ad3-4372-8b4d-370f85e6b04e"
+          }
+        }, {
+          "ID" : "8250797f-5ef7-4dae-98ed-bb0732fc686c",
+          "LabelID" : "MomCreateEdit_CreatedOn",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_CreatedOn",
+          "Name" : "创建时间",
+          "MDataType" : "DateTime",
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "d4568328-4282-43d2-8e19-4b43a5b145bb",
+            "TargetObjectId" : "",
+            "TargetElementId" : "d4568328-4282-43d2-8e19-4b43a5b145bb"
+          }
+        }, {
+          "ID" : "406801be-32cb-4552-91c6-463ad398bb58",
+          "LabelID" : "MomCreateEdit_LastChangedBy",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_LastChangedBy",
+          "Name" : "最后修改人",
+          "MDataType" : "String",
+          "Length" : 256,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "929171dd-678d-41c9-93ae-476c6e29e63a",
+            "TargetObjectId" : "",
+            "TargetElementId" : "929171dd-678d-41c9-93ae-476c6e29e63a"
+          }
+        }, {
+          "ID" : "3e46c547-1045-4756-8f06-fa90e39d972e",
+          "LabelID" : "MomCreateEdit_LastChangedOn",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_LastChangedOn",
+          "Name" : "最后修改时间",
+          "MDataType" : "DateTime",
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "9a0259a0-c827-43b4-b057-73af577ccc36",
+            "TargetObjectId" : "",
+            "TargetElementId" : "9a0259a0-c827-43b4-b057-73af577ccc36"
+          }
+        }, {
+          "ID" : "1f83120d-44af-4b5b-9177-c6f118159e36",
+          "LabelID" : "MomCreateEdit_CreatedById",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_CreatedById",
+          "Name" : "创建人ID",
+          "MDataType" : "String",
+          "Length" : 36,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "0bca68d9-10d9-4524-a469-59d49e8cb8b6",
+            "TargetObjectId" : "",
+            "TargetElementId" : "0bca68d9-10d9-4524-a469-59d49e8cb8b6"
+          }
+        }, {
+          "ID" : "8b5cc6ad-62bf-4ced-9736-e9a346c66559",
+          "LabelID" : "MomCreateEdit_LastChangedById",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_LastChangedById",
+          "Name" : "最后修改人ID",
+          "MDataType" : "String",
+          "Length" : 36,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+            "TargetObjId" : "fff60561-e9b9-4da7-86cb-513e8333be22",
+            "TargetObjectId" : "",
+            "TargetElementId" : "fff60561-e9b9-4da7-86cb-513e8333be22"
+          }
+        } ],
+        "Code" : "MomCreateEdit",
+        "Name" : "数据新增和更新的人和时间",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsUdt" : true,
+        "EnableRtrim" : true,
+        "UdtID" : "21a5a440-523f-4558-a432-7d71b5e19dfe",
+        "UdtName" : "更新信息",
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "b2608fa2-cdaa-4962-891d-0d229ac7c6c7",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "b2608fa2-cdaa-4962-891d-0d229ac7c6c7"
+        }
+      }, {
+        "ID" : "8aeeb3b3-6045-4091-a362-0a67b1aba652",
+        "LabelID" : "MomDataState",
+        "ChildAssociations" : [ ],
+        "Code" : "MomDataState",
+        "Name" : "数据状态(0:有效，1:无效)",
+        "MDataType" : "Boolean",
+        "Length" : 1,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "f4be8589-5bd8-4677-a917-0a0424ede588",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "f4be8589-5bd8-4677-a917-0a0424ede588"
+        }
+      }, {
+        "ID" : "863fab28-a613-4be4-861d-d46844bc91bb",
+        "LabelID" : "StructuralComponent",
+        "ChildAssociations" : [ ],
+        "Code" : "StructuralComponent",
+        "Name" : "结构件",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "5af4a3eb-9fdc-4e0a-af5c-491b703c66fb",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "5af4a3eb-9fdc-4e0a-af5c-491b703c66fb"
+        }
+      }, {
+        "ID" : "1d21320d-f4f2-49c5-a5cd-357816ed0f13",
+        "LabelID" : "BaseMaterial1",
+        "ChildAssociations" : [ ],
+        "Code" : "BaseMaterial1",
+        "Name" : "母材材质1",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "9703c52d-0cbf-4fdb-b021-a1d651db1173",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "9703c52d-0cbf-4fdb-b021-a1d651db1173"
+        }
+      }, {
+        "ID" : "0d58da06-794f-47f6-a201-cb4659be455e",
+        "LabelID" : "BaseMaterial2",
+        "ChildAssociations" : [ ],
+        "Code" : "BaseMaterial2",
+        "Name" : "母材材质2",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "1799010b-91ce-44e7-9d8d-e14e6abd0268",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "1799010b-91ce-44e7-9d8d-e14e6abd0268"
+        }
+      }, {
+        "ID" : "8fb9bc5e-2581-4f2d-b9e9-8dcbee4b52cb",
+        "LabelID" : "WeldingMethod",
+        "ChildAssociations" : [ ],
+        "Code" : "WeldingMethod",
+        "Name" : "焊接方法",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "7c19ba97-d624-40dc-a391-17b311bc486b",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "7c19ba97-d624-40dc-a391-17b311bc486b"
+        }
+      }, {
+        "ID" : "56b82126-570f-4808-9df8-03fb0703f723",
+        "LabelID" : "WeldingMaterialGrade",
+        "ChildAssociations" : [ ],
+        "Code" : "WeldingMaterialGrade",
+        "Name" : "焊材牌号",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "26667000-9c80-41af-8a5a-9196883aae30",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "26667000-9c80-41af-8a5a-9196883aae30"
+        }
+      }, {
+        "ID" : "6cdf59e6-ac25-47b1-8f74-f012a3e98c6b",
+        "LabelID" : "Specifications",
+        "ChildAssociations" : [ ],
+        "Code" : "Specifications",
+        "Name" : "焊材规格",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "3447efc2-5307-427a-ad13-0632129bb026",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "3447efc2-5307-427a-ad13-0632129bb026"
+        }
+      }, {
+        "ID" : "44a9ae83-dbd7-49be-804a-cd4e0abb3601",
+        "LabelID" : "WeldingCurrent",
+        "ChildAssociations" : [ ],
+        "Code" : "WeldingCurrent",
+        "Name" : "焊接电流",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "0092a187-4b20-41fb-b0bc-e5a88f1809bf",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "0092a187-4b20-41fb-b0bc-e5a88f1809bf"
+        }
+      }, {
+        "ID" : "9c002414-705b-4113-9d2b-b3bea330a326",
+        "LabelID" : "WeldingVoltage",
+        "ChildAssociations" : [ ],
+        "Code" : "WeldingVoltage",
+        "Name" : "焊接电压",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "e6f08f8c-1ebe-4ee3-a865-188152067a07",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "e6f08f8c-1ebe-4ee3-a865-188152067a07"
+        }
+      }, {
+        "ID" : "268a39bc-8621-4121-86ba-24924b0ddeca",
+        "LabelID" : "WeldingSpeed",
+        "ChildAssociations" : [ ],
+        "Code" : "WeldingSpeed",
+        "Name" : "焊接速度",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "2aa0f2d2-c789-4bf4-88f0-579021115569",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "2aa0f2d2-c789-4bf4-88f0-579021115569"
+        }
+      }, {
+        "ID" : "bc591cc3-cfde-4677-bf9e-831e7d0904c6",
+        "LabelID" : "PreheatingTemperature",
+        "ChildAssociations" : [ ],
+        "Code" : "PreheatingTemperature",
+        "Name" : "预热温度",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "023c012c-0470-4925-a880-3419a824b33f",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "023c012c-0470-4925-a880-3419a824b33f"
+        }
+      }, {
+        "ID" : "b6ea88f6-efc7-46a1-8b23-3552030876fc",
+        "LabelID" : "InterpassTemperature",
+        "ChildAssociations" : [ ],
+        "Code" : "InterpassTemperature",
+        "Name" : "层间温度",
+        "MDataType" : "String",
+        "Length" : 100,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "0920cc94-8d76-4c9e-9e6b-dbcba49b83bf",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "0920cc94-8d76-4c9e-9e6b-dbcba49b83bf"
+        }
+      }, {
+        "ID" : "002e3d12-0e4d-4332-8d98-81d9e1c07c81",
+        "LabelID" : "MomNotes",
+        "ChildAssociations" : [ ],
+        "Code" : "MomNotes",
+        "Name" : "备注",
+        "MDataType" : "String",
+        "Length" : 500,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+          "TargetObjId" : "19ca0d2b-3d66-464c-80f8-9f754a2cff32",
+          "TargetObjectId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1",
+          "TargetElementId" : "19ca0d2b-3d66-464c-80f8-9f754a2cff32"
+        }
+      } ],
+      "RefObjectName" : "7cd1c046-da71-4373-bfc7-cd195f32a30a",
+      "ColumnGenerateID" : {
+        "ColumnParameters" : [ ],
+        "ElementID" : "eaf8937f-2a51-422e-9892-7866641a9896",
+        "GenerateType" : "Guid"
+      },
+      "BelongModelID" : "99f16a07-2c45-4e2a-a5c0-84b9f24209a9",
+      "Mapping" : {
+        "MapType" : "BEObject",
+        "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+        "TargetObjId" : "0c4abcf1-7c97-4c07-9ea6-8987e7c7efe1"
+      }
+    },
+    "Variables" : {
+      "ID" : "7013dde6-b095-455a-9eef-af0bf20eda21",
+      "Code" : "HCGYBSPCK_frmVariable",
+      "Name" : "焊材工艺表审批查看_frm变量",
+      "I18nResourceInfoPrefix" : "",
+      "ContainElements" : [ {
+        "ID" : "0f888d42-3c4b-43c6-8b7b-3336091cc546",
+        "LabelID" : "bffSysFormConfigId",
+        "I18nResourceInfoPrefix" : ".bffSysFormConfigId",
+        "ChildAssociations" : [ ],
+        "Code" : "bffSysFormConfigId",
+        "Name" : "表单流程配置",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true
+      } ]
+    },
+    "ConvertMsg" : false,
+    "Mapping" : {
+      "MapType" : "BizEntity",
+      "TargetMetadataId" : "3fda7063-5807-444d-aca6-5b7ac163bb22",
+      "TargetObjId" : "3fda7063-5807-444d-aca6-5b7ac163bb22"
+    },
+    "ExtendProperties" : { }
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "E:/momWorkSpace/bendExecution/DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

@@ -1,0 +1,43 @@
+{
+  "Header" : {
+    "Code" : "GCJMhqyGZZXM_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front",
+    "CertId" : null,
+    "Name" : "工作中心管理_frm_Controller",
+    "FileName" : "GCJMhqyGZZXM_frm_Controller.webcmp",
+    "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "d65cfe6a-e545-4eea-b869-c9a9cf6b1ff4",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "工作中心管理_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYXTSJGCJM/bo-dgmomglhqyxtsjgcjm-front/metadata/components/GCJMhqyGZZXM_frm_Controller.ts",
+      "className" : "GCJMhqyGZZXMFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "GCJMhqyGZZXM_frm_Controller",
+    "Id" : "d65cfe6a-e545-4eea-b869-c9a9cf6b1ff4",
+    "Description" : null,
+    "Operations" : [ ],
+    "IsCommon" : false,
+    "ClassName" : "GCJMhqyGZZXMFrmControllerService",
+    "FormCode" : "GCJMhqyGZZXM",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYXTSJGCJM/bo-dgmomglhqyxtsjgcjm-front/metadata/components/GCJMhqyGZZXM_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYXTSJGCJM/bo-dgmomglhqyxtsjgcjm-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"GCJMhqyGZZXM\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\nimport { FrameContext } from '@farris/devkit';\\nimport { BefRepository, ResponseInfo } from '@farris/bef';\\nimport { BeActionService, FormMessageService } from '@farris/command-services';\\nimport { tap, switchMap } from 'rxjs/operators';\\nimport { of } from 'rxjs/observable/of';\\n\\n@Injectable()\\nexport class GCJMhqyGZZXMFrmControllerService {\\n  constructor(\\n    private frameContext: FrameContext,\\n    private beActionService: BeActionService,\\n    private messageService: FormMessageService\\n  ) { }\\n\\n  /**\\n   *逻辑删除\\n   * @remarks \\n   * @returns \\n   */\\n  // delete(id, flag): any {\\n  //   return this.messageService.confirm(\\\"是否确认删除?\\\").pipe(\\n  //     switchMap((value) => {\\n  //       if (value) {\\n  //         const repository = this.frameContext.repository as BefRepository<any>;\\n  //         const requestInfo = repository.restService.buildRequestInfo();\\n  //         //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\n  //         const actionUri = 'isdelete';\\n  //         const body = {\\n  //           id: id,\\n  //           flag: flag,\\n  //           requestInfo: requestInfo\\n  //         }\\n  //         const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\n  //         return action$.pipe(\\n  //           switchMap(() => {\\n  //             return this.frameContext.repository.updateById(id).pipe(\\n  //               tap(() => {\\n  //                 this.messageService.info(\\\"删除成功!\\\");\\n  //               })\\n  //             )\\n  //           })\\n  //         )\\n  //       }\\n  //       return of({});\\n  //     }\\n  //     )\\n  //   )\\n  // }\\n}\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

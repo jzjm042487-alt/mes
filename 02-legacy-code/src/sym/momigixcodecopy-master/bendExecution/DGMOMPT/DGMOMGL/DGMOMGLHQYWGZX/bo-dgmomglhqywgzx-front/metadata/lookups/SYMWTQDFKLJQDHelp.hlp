@@ -1,0 +1,240 @@
+{
+  "Header" : {
+    "Code" : "SYMWTQDFKLJQDHelp",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "零件清单帮助问题清单反馈用",
+    "FileName" : "SYMWTQDFKLJQDHelp.hlp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "23216e0f-7e6f-447d-839a-4e2cc7b65c56",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "bf404c04-0e65-4cbe-9723-0347ee5dda6d",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+      "Code" : "SYMWTQDFKLJQDHelp_hlp",
+      "Name" : "零件清单帮助问题清单反馈用_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "7bd26cee-1236-4371-a1b7-3a09dfbc7a77",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+      "Code" : "SYMWTQDFKLJQDHelp.hlp",
+      "Name" : "SYMWTQDFKLJQDHelp.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de"
+    }
+  } ],
+  "Content" : {
+    "code" : "SYMWTQDFKLJQDHelp",
+    "name" : "零件清单帮助问题清单反馈用",
+    "version" : "0.0.2",
+    "id" : "23216e0f-7e6f-447d-839a-4e2cc7b65c56",
+    "title" : "零件清单帮助问题清单反馈用",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "drawing",
+    "textFieldName" : "图号(零件图)",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "drawing",
+        "title" : "图号(零件图)",
+        "width" : 100,
+        "fieldPath" : "Drawing",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLFGMJCSJLJQD/bo-dgmomglfgmjcsjljqd-back/metadata/be/DgFgmComponent.be",
+      "sourceName" : "零件清单实体",
+      "sourceId" : "e2c87bb3-4f92-4004-89e6-0b2a779d86aa",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/lookups/SYMWTQDFKLJQDHelp_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front.Vo.SYMWTQDFKLJQDHelp_hlp",
+      "voSourceId" : "bf404c04-0e65-4cbe-9723-0347ee5dda6d",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "name" : "零件清单帮助问题清单反馈用_ViewObject",
+        "id" : "7b1db5d2-6a37-48b5-b5fa-dda055219754",
+        "sourceType" : "vo",
+        "variables" : [ ],
+        "code" : "SYMWTQDFKLJQDHelp_hlp",
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "entities" : [ {
+          "name" : "零件清单实体",
+          "id" : "24222d55-c047-4674-93c9-01a185aacc0b",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "e7713585-6a5c-4cbe-83a3-a3754f6b2e00",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "code" : "ID",
+              "originalId" : "e7713585-6a5c-4cbe-83a3-a3754f6b2e00",
+              "label" : "id",
+              "bindingField" : "id",
+              "bindingPath" : "id"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "图号(零件图)",
+              "id" : "501c8677-142b-434f-a659-ffc93e6944be",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Drawing",
+              "code" : "Drawing",
+              "originalId" : "501c8677-142b-434f-a659-ffc93e6944be",
+              "label" : "drawing",
+              "bindingField" : "drawing",
+              "bindingPath" : "drawing"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "零件编码",
+              "id" : "31a22b8d-5a1c-466c-9145-baa971f6970d",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "CompCode",
+              "code" : "CompCode",
+              "originalId" : "31a22b8d-5a1c-466c-9145-baa971f6970d",
+              "label" : "compCode",
+              "bindingField" : "compCode",
+              "bindingPath" : "compCode"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "零件名称",
+              "id" : "149e52fa-9133-47b5-b346-27b000384c89",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "CompName",
+              "code" : "CompName",
+              "originalId" : "149e52fa-9133-47b5-b346-27b000384c89",
+              "label" : "compName",
+              "bindingField" : "compName",
+              "bindingPath" : "compName"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "单重",
+              "id" : "e514cc21-c6fd-4884-a1dd-196a6bfe66ce",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "SingleWeight",
+              "code" : "SingleWeight",
+              "originalId" : "e514cc21-c6fd-4884-a1dd-196a6bfe66ce",
+              "label" : "singleWeight",
+              "bindingField" : "singleWeight",
+              "bindingPath" : "singleWeight"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "总重",
+              "id" : "4d3fb7d4-bd91-4ef6-b29c-ead665e54695",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "SumWeight",
+              "code" : "SumWeight",
+              "originalId" : "4d3fb7d4-bd91-4ef6-b29c-ead665e54695",
+              "label" : "sumWeight",
+              "bindingField" : "sumWeight",
+              "bindingPath" : "sumWeight"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "直径",
+              "id" : "586ba799-ce21-4a9d-9313-4134960f3b4c",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Diameter",
+              "code" : "Diameter",
+              "originalId" : "586ba799-ce21-4a9d-9313-4134960f3b4c",
+              "label" : "diameter",
+              "bindingField" : "diameter",
+              "bindingPath" : "diameter"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "零件分类",
+              "id" : "d387d602-7553-4285-93c1-651ca06fb8ac",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "Ljfl",
+              "code" : "Ljfl",
+              "originalId" : "d387d602-7553-4285-93c1-651ca06fb8ac",
+              "label" : "ljfl",
+              "bindingField" : "ljfl",
+              "bindingPath" : "ljfl"
+            } ],
+            "primary" : "id",
+            "entities" : [ ],
+            "name" : "DgFgmComponent",
+            "displayName" : "零件清单实体"
+          },
+          "code" : "DgFgmComponent",
+          "label" : "dgFgmComponents"
+        } ],
+        "sourceUri" : null
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2025-07-15 11:05:57"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

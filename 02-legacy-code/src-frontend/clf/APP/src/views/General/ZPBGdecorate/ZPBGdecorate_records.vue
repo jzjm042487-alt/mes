@@ -1,0 +1,93 @@
+
+
+<template>
+    <div class="fx-col" style="height: 100%;background-color: #fff;overflow:auto">
+        <main class="parent">
+            <el-descriptions :column="2" class="minbox">
+                <el-descriptions-item min-width="130px" label="任务详情"></el-descriptions-item>
+                <el-descriptions-item min-width="130px" >
+                </el-descriptions-item>
+                <el-descriptions-item min-width="130px" label="工号:">{{ clickdata.jobNumber }}</el-descriptions-item>
+                <el-descriptions-item label="部件号:">{{ clickdata.partsDrawingNumber ||'-'}}</el-descriptions-item>
+                <el-descriptions-item  label="零件名:">{{ clickdata.componentOrderId_partsDrawingName||'-' }}</el-descriptions-item>
+                <el-descriptions-item label="零件号:">{{ clickdata.componentDrawingNumber ||'-'}}</el-descriptions-item>
+                <el-descriptions-item label="派工量:">{{ clickdata.nums}}
+                </el-descriptions-item>
+                <el-descriptions-item label="完成量:">{{ clickdata.reportNum}}
+                </el-descriptions-item>
+            </el-descriptions> 
+            <div style="border-bottom:1px solid #e5e2e2;width:100%"></div>
+            <ListCard :Data="Partselection_data" :field-conf="fieldConf"  :column=2>
+            </ListCard>
+        </main>
+    </div>
+</template>
+<script setup lang="ts">
+import { useRouter } from "vue-router";
+import { onMounted, ref, } from "vue";
+import { $post,$get } from '@/utils/request'
+
+let clickdata: any = ref({});
+/* 1.特殊属性 */
+interface listType {
+    [x: string]: any,
+}
+// 卡片列表
+let Partselection_data=ref<listType[]>([]);   
+// 卡片字段
+let fieldConf = [{
+    label: '批次号:',
+    prop: 'batchNo',
+}, {  label: '数量:',
+    prop: 'reportQty',
+}, {
+   label: '报工时间:',
+    prop: 'reportDate',
+    span: 2,
+},{
+    label: '报工人员:',
+    prop: 'detail',
+    span: 2,
+}]
+onMounted(() => {
+    //获取上一页传过来的值
+    if(history.state.params){
+        const params = JSON.parse(history.state.params);
+        clickdata.value = params
+    }
+    get_reportRecord();  //获取报工记录数据
+     document.title ='报工记录'
+    })  
+   
+   // 查询报工记录数据
+   async function get_reportRecord() {
+    let res = await $get('/api/dgmompt/dgmomgl/v1.0/assemblyPlan/ap/reportRecord/'+clickdata.value.id)
+    if(res.length>0){
+        Partselection_data.value=res
+    }else{
+        Partselection_data.value=[]
+    }
+    }
+
+</script>
+<style scoped>
+.titles{
+    padding-top:10px;
+    text-align:left;
+    padding-left:3.5%;
+    font-size:15px
+}
+
+
+.minbox {
+    padding: 10px;
+}
+
+.box {
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    height: 40px;
+    z-index: 100000;
+}
+</style>

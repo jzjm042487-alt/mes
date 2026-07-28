@@ -1,0 +1,148 @@
+{
+  "Header" : {
+    "Code" : "HqySbGXLookup",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+    "CertId" : null,
+    "Name" : "设备工序帮助",
+    "FileName" : "HqySbGXLookup.hlp",
+    "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "703596b5-bd8d-492b-93cf-78cb807011f1",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "e68680a3-3106-4afa-9a52-7a291b3e1746",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+      "Code" : "HqySbGXLookup.hlp",
+      "Name" : "HqySbGXLookup.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb"
+    }
+  } ],
+  "Content" : {
+    "code" : "HqySbGXLookup",
+    "name" : "设备工序帮助",
+    "version" : "0.0.2",
+    "id" : "703596b5-bd8d-492b-93cf-78cb807011f1",
+    "title" : "设备工序帮助",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momWorkOrder",
+    "textFieldName" : "工序",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momWorkOrder",
+        "title" : "工序",
+        "width" : 100,
+        "fieldPath" : "MomWorkOrder",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-back/metadata/be/DGMOMGLHqySBDirect.be",
+      "sourceName" : "设备管理字典",
+      "sourceId" : "9c87d2c3-e40a-4e4c-bf81-b385ffc519fb",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/lookups/HqySbGXLookup_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front.Vo.HqySbGXLookup_hlp",
+      "voSourceId" : "22dd920b-ef8b-4e54-bd4f-e47927227996",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "sourceType" : "vo",
+        "sourceUri" : null,
+        "name" : "设备工序帮助_ViewObject",
+        "id" : "22dd920b-ef8b-4e54-bd4f-e47927227996",
+        "entities" : [ {
+          "name" : "设备管理字典",
+          "id" : "6ea4db8a-3e38-4541-867a-79a74fe9a240",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "originalId" : "6746ea19-e076-4c39-a4bb-1297a1084990",
+              "name" : "主键",
+              "id" : "6746ea19-e076-4c39-a4bb-1297a1084990_ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "bindingPath" : "id",
+              "bindingField" : "id",
+              "code" : "ID",
+              "label" : "id",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "originalId" : "d736a8bc-5143-49a8-a3e5-903ffc9f5c0c",
+              "name" : "工序",
+              "id" : "d736a8bc-5143-49a8-a3e5-903ffc9f5c0c_MomWorkOrder",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomWorkOrder",
+              "bindingPath" : "momWorkOrder",
+              "bindingField" : "momWorkOrder",
+              "code" : "MomWorkOrder",
+              "label" : "momWorkOrder",
+              "parentPath" : ""
+            } ],
+            "entities" : [ ],
+            "primary" : "id",
+            "name" : "DGMOMGLHqySBDirect",
+            "displayName" : "设备管理字典"
+          },
+          "code" : "DGMOMGLHqySBDirect",
+          "label" : "dgmomglHqySBDirects"
+        } ],
+        "variables" : [ ],
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "code" : "HqySbGXLookup_hlp"
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2023-06-20 10:28:52"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

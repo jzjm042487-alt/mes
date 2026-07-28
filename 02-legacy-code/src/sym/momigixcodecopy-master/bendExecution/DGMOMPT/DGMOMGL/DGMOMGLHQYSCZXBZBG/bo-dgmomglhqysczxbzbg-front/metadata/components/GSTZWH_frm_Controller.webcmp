@@ -1,0 +1,54 @@
+{
+  "Header" : {
+    "Code" : "GSTZWH_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSCZXBZBG.DGMOMGLHQYSCZXBZBG.Front",
+    "CertId" : null,
+    "Name" : "工时调整维护_frm_Controller",
+    "FileName" : "GSTZWH_frm_Controller.webcmp",
+    "BizobjectID" : "ee632341-a8c6-d43d-8963-cf7fe9d53d82",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "ad6234a8-2769-463f-9c8f-1015b7125b13",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "工时调整维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/GSTZWH_frm_Controller.ts",
+      "className" : "GSTZWHFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "GSTZWH_frm_Controller",
+    "Id" : "ad6234a8-2769-463f-9c8f-1015b7125b13",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "save",
+      "Name" : "保存",
+      "Description" : "",
+      "Id" : "1cc6429d-40e4-4cc0-ba61-9c29e96698ba",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "GSTZWHFrmControllerService",
+    "FormCode" : "GSTZWH",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/GSTZWH_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"GSTZWH\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\n@Injectable()\\r\\nexport class GSTZWHFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext,\\r\\n    private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n  /**\\r\\n    *保存\\r\\n    * @remarks \\r\\n    * @returns \\r\\n    */\\r\\n  save() {\\r\\n    // console.log(\\\"666\\\")\\r\\n    const seldata = this.frameContext.appContext.componentManager.get(['GSTZWH-0uqs-component_gstzwh_data-grid-component', 'dataGrid'])[\\\"checkedRows\\\"]\\r\\n    console.log(\\\"seldata\\\",seldata)\\r\\n    \\r\\n    let data = seldata.map((item, i) => {\\r\\n      return {\\r\\n        \\\"MomDispatcherOrderId\\\": item['id'],\\r\\n        \\\"MomOriginalWorkHours\\\":String(item['data']['baseTotalManHour']),//原始工时\\r\\n        \\\"MomActualHour\\\": String(item['data']['momActualHour']),\\r\\n        \\\"MomCodeNumber\\\":item['data']['momCodeNumber'],\\r\\n        \\\"MomBhbzMxId\\\":item['data']['mombhbzmx']\\r\\n        // \\\"iiii\\\":item['data']['momCodeNumber'],\\r\\n      }\\r\\n    })\\r\\nconsole.log(\\\"888\\\",data)\\r\\n    \\r\\n    let flag=data.some(item=>{\\r\\n      // console.log(\\\"123456item\\\",item)\\r\\n      return ( item['MomActualHour']=='null' || item['MomActualHour']==null)\\r\\n    })\\r\\n    if(flag){\\r\\n      return this.messageService.error(\\\"调整工时不能为空！\\\")\\r\\n    }else{\\r\\n// console.log(\\\"888\\\",data,\\\"flag\\\",flag)\\r\\n    //调用系统保存方法\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const requestInfo = repository.restService.buildRequestInfo();\\r\\n    //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n    const actionUri = 'addgstzlistdata';\\r\\n    const body = {\\r\\n      datas: data,\\r\\n      requestInfo: requestInfo\\r\\n    }\\r\\n    const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n    action$.subscribe(() => {\\r\\n      this.frameContext.repository.updateById(\\\"\\\").subscribe(() => {\\r\\n        this.messageService.info(\\\"新增成功!\\\");\\r\\n        this.commandService.execute(\\\"rootviewmodelClose1\\\")\\r\\n        this.commandService.execute(\\\"Filter1\\\",\\\"root-component\\\")\\r\\n      })\\r\\n    })\\r\\n    }\\r\\n    \\r\\n  }\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

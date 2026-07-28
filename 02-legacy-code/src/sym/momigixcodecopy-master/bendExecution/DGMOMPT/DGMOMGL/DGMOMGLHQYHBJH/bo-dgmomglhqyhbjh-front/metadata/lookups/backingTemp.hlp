@@ -1,0 +1,279 @@
+{
+  "Header" : {
+    "Code" : "backingTemp",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHBJH.DGMOMGLHQYHBJH.Front",
+    "CertId" : null,
+    "Name" : "烘焙模板名称",
+    "FileName" : "backingTemp.hlp",
+    "BizobjectID" : "729a2816-3d1f-6da3-8177-869f7b92cb05",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "4f37251d-4972-489f-a05e-5d1ba34388b2",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "6aeb86cd-22db-4e54-9e2d-0ef646b44e5b",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHBJH.DGMOMGLHQYHBJH.Front",
+      "Code" : "backingTemp_hlp",
+      "Name" : "烘焙模板名称_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "729a2816-3d1f-6da3-8177-869f7b92cb05"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "0d7f6f47-d1fe-4f7a-9df2-b4cd287b4341",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHBJH.DGMOMGLHQYHBJH.Front",
+      "Code" : "backingTemp.hlp",
+      "Name" : "backingTemp.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "729a2816-3d1f-6da3-8177-869f7b92cb05"
+    }
+  } ],
+  "Content" : {
+    "code" : "backingTemp",
+    "name" : "烘焙模板名称",
+    "version" : "0.0.2",
+    "id" : "4f37251d-4972-489f-a05e-5d1ba34388b2",
+    "title" : "烘焙模板名称",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momTemplateName",
+    "textFieldName" : "模板名称",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momTemplateName",
+        "title" : "模板名称",
+        "width" : 100,
+        "fieldPath" : "MomTemplateName",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHBJH/bo-dgmomglhqyhbjh-back/metadata/be/DGMOMGLHQYHBJHMB.be",
+      "sourceName" : "烘焙计划模板",
+      "sourceId" : "80ed7051-a32a-4545-a0c7-ee5d0d9818fd",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHBJH/bo-dgmomglhqyhbjh-front/metadata/lookups/backingTemp_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHBJH.DGMOMGLHQYHBJH.Front.Vo.backingTemp_hlp",
+      "voSourceId" : "6aeb86cd-22db-4e54-9e2d-0ef646b44e5b",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "name" : "烘焙模板名称_ViewObject",
+        "id" : "6aeb86cd-22db-4e54-9e2d-0ef646b44e5b",
+        "sourceType" : "vo",
+        "entities" : [ {
+          "name" : "烘焙计划模板",
+          "id" : "03c0e6ef-7527-4ec2-87d8-70edef0696c9",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "a232ef48-30da-43a8-b3f8-3096f02338f0_ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "originalId" : "a232ef48-30da-43a8-b3f8-3096f02338f0",
+              "label" : "id",
+              "code" : "ID",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "版本",
+              "id" : "8fdd3fd3-3d12-429c-a5bb-4f2afab095be_Version",
+              "type" : {
+                "$type" : "DateTimeType"
+              },
+              "path" : "Version",
+              "originalId" : "8fdd3fd3-3d12-429c-a5bb-4f2afab095be",
+              "label" : "version",
+              "code" : "Version",
+              "bindingField" : "version",
+              "bindingPath" : "version",
+              "parentPath" : ""
+            }, {
+              "$type" : "ComplexField",
+              "name" : "仓库id",
+              "id" : "e733149a-1cf6-41cc-9e85-ca55f3f16a68_MomWareHouseId",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "仓库id",
+                  "id" : "0f7a1e66-fcba-4690-9d3b-e8f394555de2_MomWareHouseId.MomWareHouseId",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWareHouseId.MomWareHouseId",
+                  "originalId" : "0f7a1e66-fcba-4690-9d3b-e8f394555de2",
+                  "label" : "momWareHouseId",
+                  "code" : "MomWareHouseId",
+                  "bindingField" : "momWareHouseId",
+                  "bindingPath" : "momWareHouseId.momWareHouseId",
+                  "parentPath" : "momWareHouseId"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "c6a8628a-280f-4b86-9a64-6f883b191120_MomWareHouseId.MomWareHouseId_ID",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWareHouseId.MomWareHouseId_ID",
+                  "originalId" : "c6a8628a-280f-4b86-9a64-6f883b191120",
+                  "label" : "momWareHouseId_ID",
+                  "code" : "ID",
+                  "bindingField" : "momWareHouseId_MomWareHouseId_ID",
+                  "bindingPath" : "momWareHouseId.momWareHouseId_ID",
+                  "parentPath" : "momWareHouseId"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "仓库名称",
+                  "id" : "494e0662-1c7a-40c4-aa1d-baec07e43abc_MomWareHouseId.MomWareHouseId_MomWarehouseName",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWareHouseId.MomWareHouseId_MomWarehouseName",
+                  "originalId" : "494e0662-1c7a-40c4-aa1d-baec07e43abc",
+                  "label" : "momWareHouseId_MomWarehouseName",
+                  "code" : "MomWarehouseName",
+                  "bindingField" : "momWareHouseId_MomWareHouseId_MomWarehouseName",
+                  "bindingPath" : "momWareHouseId.momWareHouseId_MomWarehouseName",
+                  "parentPath" : "momWareHouseId"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "仓库编码",
+                  "id" : "4c114497-f40f-46f6-9127-106efa4d6fc3_MomWareHouseId.MomWareHouseId_MomWarehouseCode",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWareHouseId.MomWareHouseId_MomWarehouseCode",
+                  "originalId" : "4c114497-f40f-46f6-9127-106efa4d6fc3",
+                  "label" : "momWareHouseId_MomWarehouseCode",
+                  "code" : "MomWarehouseCode",
+                  "bindingField" : "momWareHouseId_MomWareHouseId_MomWarehouseCode",
+                  "bindingPath" : "momWareHouseId.momWareHouseId_MomWarehouseCode",
+                  "parentPath" : "momWareHouseId"
+                } ],
+                "entities" : [ ],
+                "primary" : "momWareHouseId"
+              },
+              "path" : "MomWareHouseId",
+              "originalId" : "e733149a-1cf6-41cc-9e85-ca55f3f16a68",
+              "label" : "momWareHouseId",
+              "code" : "MomWareHouseId",
+              "bindingField" : "momWareHouseId",
+              "bindingPath" : "momWareHouseId",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "模板名称",
+              "id" : "4e7ef6c7-538b-428b-aadc-b459eb29276b_MomTemplateName",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomTemplateName",
+              "originalId" : "4e7ef6c7-538b-428b-aadc-b459eb29276b",
+              "label" : "momTemplateName",
+              "code" : "MomTemplateName",
+              "bindingField" : "momTemplateName",
+              "bindingPath" : "momTemplateName",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "数据新增和更新的人和时间",
+              "id" : "f76db3c0-f606-4752-99ad-3b047276442b_MomCreateEdit",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomCreateEdit",
+              "originalId" : "f76db3c0-f606-4752-99ad-3b047276442b",
+              "label" : "momCreateEdit",
+              "code" : "MomCreateEdit",
+              "bindingField" : "momCreateEdit",
+              "bindingPath" : "momCreateEdit",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "数据状态(0:有效，1:无效)",
+              "id" : "2596955b-493a-4d7a-a475-59a103db52e8_MomDataState",
+              "type" : {
+                "$type" : "BooleanType"
+              },
+              "path" : "MomDataState",
+              "originalId" : "2596955b-493a-4d7a-a475-59a103db52e8",
+              "label" : "momDataState",
+              "code" : "MomDataState",
+              "bindingField" : "momDataState",
+              "bindingPath" : "momDataState",
+              "parentPath" : ""
+            } ],
+            "entities" : [ ],
+            "primary" : "id",
+            "name" : "DGMOMGLHQYHBJHMB",
+            "displayName" : "烘焙计划模板"
+          },
+          "label" : "dgmomglhqyhbjhmbs",
+          "code" : "DGMOMGLHQYHBJHMB"
+        } ],
+        "sourceUri" : null,
+        "variables" : [ ],
+        "code" : "backingTemp_hlp",
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        }
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2024-03-04 15:52:25"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHBJH/bo-dgmomglhqyhbjh-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

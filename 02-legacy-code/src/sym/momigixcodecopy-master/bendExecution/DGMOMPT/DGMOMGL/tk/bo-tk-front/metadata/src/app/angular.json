@@ -1,0 +1,171 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-tk-front": {
+      "root": "projects/bo-tk-front/",
+      "sourceRoot": "projects/bo-tk-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-tk-front",
+            "ngcOut": "out-tsc/app/projects/bo-tk-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-tk-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1756693763067",
+            "tsConfig": "projects/bo-tk-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "tklist": {
+                "entry": "src/app/tklist/tklist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "tklist"
+              },
+              "tkwh": {
+                "entry": "src/app/tkwh/tkwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "tkwh"
+              },
+              "tkstjllist": {
+                "entry": "src/app/tkstjllist/tkstjllist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "tkstjllist"
+              },
+              "tkstjlmxwh": {
+                "entry": "src/app/tkstjlmxwh/tkstjlmxwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "tkstjlmxwh"
+              },
+              "unweldtesymhqylist": {
+                "entry": "src/app/unweldtesymhqylist/unweldtesymhqylist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "unweldtesymhqylist"
+              },
+              "unweldtesymhqycard": {
+                "entry": "src/app/unweldtesymhqycard/unweldtesymhqycard.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "unweldtesymhqycard"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/bendExecution/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/bendExecution/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-tk-front/src/app/tklist/i18n": "dist-rollup/bo-tk-front/tklist/i18n",
+              "projects/bo-tk-front/src/app/tklist/expressions": "dist-rollup/bo-tk-front/tklist/expressions",
+              "projects/bo-tk-front/src/app/tklist/viewrules": "dist-rollup/bo-tk-front/tklist/viewrules",
+              "projects/bo-tk-front/src/app/tklist/metadata": "dist-rollup/bo-tk-front/tklist",
+              "projects/bo-tk-front/src/app/tklist/services/dist-rollup": "dist-rollup/bo-tk-front/tklist/services",
+              "projects/bo-tk-front/src/app/tkwh/i18n": "dist-rollup/bo-tk-front/tkwh/i18n",
+              "projects/bo-tk-front/src/app/tkwh/expressions": "dist-rollup/bo-tk-front/tkwh/expressions",
+              "projects/bo-tk-front/src/app/tkwh/viewrules": "dist-rollup/bo-tk-front/tkwh/viewrules",
+              "projects/bo-tk-front/src/app/tkwh/metadata": "dist-rollup/bo-tk-front/tkwh",
+              "projects/bo-tk-front/src/app/tkwh/services/dist-rollup": "dist-rollup/bo-tk-front/tkwh/services",
+              "projects/bo-tk-front/src/app/tkstjllist/i18n": "dist-rollup/bo-tk-front/tkstjllist/i18n",
+              "projects/bo-tk-front/src/app/tkstjllist/expressions": "dist-rollup/bo-tk-front/tkstjllist/expressions",
+              "projects/bo-tk-front/src/app/tkstjllist/viewrules": "dist-rollup/bo-tk-front/tkstjllist/viewrules",
+              "projects/bo-tk-front/src/app/tkstjllist/metadata": "dist-rollup/bo-tk-front/tkstjllist",
+              "projects/bo-tk-front/src/app/tkstjllist/services/dist-rollup": "dist-rollup/bo-tk-front/tkstjllist/services",
+              "projects/bo-tk-front/src/app/tkstjlmxwh/i18n": "dist-rollup/bo-tk-front/tkstjlmxwh/i18n",
+              "projects/bo-tk-front/src/app/tkstjlmxwh/expressions": "dist-rollup/bo-tk-front/tkstjlmxwh/expressions",
+              "projects/bo-tk-front/src/app/tkstjlmxwh/viewrules": "dist-rollup/bo-tk-front/tkstjlmxwh/viewrules",
+              "projects/bo-tk-front/src/app/tkstjlmxwh/metadata": "dist-rollup/bo-tk-front/tkstjlmxwh",
+              "projects/bo-tk-front/src/app/tkstjlmxwh/services/dist-rollup": "dist-rollup/bo-tk-front/tkstjlmxwh/services",
+              "projects/bo-tk-front/src/app/unweldtesymhqylist/i18n": "dist-rollup/bo-tk-front/unweldtesymhqylist/i18n",
+              "projects/bo-tk-front/src/app/unweldtesymhqylist/expressions": "dist-rollup/bo-tk-front/unweldtesymhqylist/expressions",
+              "projects/bo-tk-front/src/app/unweldtesymhqylist/viewrules": "dist-rollup/bo-tk-front/unweldtesymhqylist/viewrules",
+              "projects/bo-tk-front/src/app/unweldtesymhqylist/metadata": "dist-rollup/bo-tk-front/unweldtesymhqylist",
+              "projects/bo-tk-front/src/app/unweldtesymhqylist/services/dist-rollup": "dist-rollup/bo-tk-front/unweldtesymhqylist/services",
+              "projects/bo-tk-front/src/app/unweldtesymhqycard/i18n": "dist-rollup/bo-tk-front/unweldtesymhqycard/i18n",
+              "projects/bo-tk-front/src/app/unweldtesymhqycard/expressions": "dist-rollup/bo-tk-front/unweldtesymhqycard/expressions",
+              "projects/bo-tk-front/src/app/unweldtesymhqycard/viewrules": "dist-rollup/bo-tk-front/unweldtesymhqycard/viewrules",
+              "projects/bo-tk-front/src/app/unweldtesymhqycard/metadata": "dist-rollup/bo-tk-front/unweldtesymhqycard",
+              "projects/bo-tk-front/src/app/unweldtesymhqycard/services/dist-rollup": "dist-rollup/bo-tk-front/unweldtesymhqycard/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1756693763067",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-tk-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-tk-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-tk-front"
+}

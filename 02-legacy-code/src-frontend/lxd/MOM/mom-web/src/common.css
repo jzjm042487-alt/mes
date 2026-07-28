@@ -1,0 +1,446 @@
+/* 由于框架生成的HTML不受局部（scoped）样式控制，所以写在单独的CSS文件中 */
+/* 1.Web端 =================================================================================*/
+/* 修改滚动条样式 .title_state为div盒子*/
+/* .ping-contain::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+  overflow-x: scroll;
+}
+
+.ping-contain::-webkit-scrollbar-thumb {
+  background: red;
+}
+
+.ping-contain::-webkit-scrollbar-track {
+  background: blue;
+} */
+/* 图标按钮 */
+.btn-icon {
+  border: 1px solid #D9D9D9;
+  border-radius: 3px;
+  width: calc(1.5rem + .125rem);
+  height: calc(1.5rem + .125rem);
+  text-align: center;
+  line-height: 20px;
+  box-shadow: 0 2px 6px 0 rgba(31, 35, 41, .06);
+}
+
+.fx-group .btn ,.fx-group .item {
+  margin-left: 8px;
+}
+
+/* 下拉菜单 */
+.el-dropdown:hover{
+ cursor: pointer;
+}
+/* small 按钮 */
+.el-button.el-button--small{
+  --el-button-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* 搜索栏 */
+.header-search {
+  margin: 0;
+  border-radius: 2px;
+  background: #fff;
+  padding:.625rem .875rem .125rem;
+  border: 1px solid rgba(57, 66, 100, .08);
+  box-shadow: var(--el-box-shadow-light);
+}
+
+/* 表头图标 */
+.f-title-icon {
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-right: 8px;
+}
+
+/* 表格 */
+.main-table {
+  background: #fff;
+  box-shadow: 2px 2px 6px 4px rgba(57, 66, 100, .08);
+  border-radius: 10px;
+  margin: .5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 鼠标悬浮 */
+.hover-row>td{
+  cursor: pointer;
+  background-color: var(--igix-hover) !important;
+  transition: background-color .1s ease-in;
+}
+/* 行选中 */
+.el-table{
+  --el-table-current-row-bg-color:var(--igix-checked) !important;
+}
+.el-checkbox .el-checkbox__input.is-indeterminate .el-checkbox__inner{
+  background-color:var(--igix-primary) ;
+  border-color:var(--igix-primary) ;
+}
+.el-checkbox .el-checkbox__input.is-checked .el-checkbox__inner,
+ .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color:var(--igix-primary);
+  border-color:var(--igix-primary);
+}
+.el-scrollbar__view{
+  width: 100%;
+}
+
+.table-header {
+  padding: 10px 14px 6px 14px;
+
+}
+/* 表格头 */
+.el-table .header-row>.el-table__cell{
+  background-color: #F0F0F1 !important;
+  color: rgba(0, 0, 0, .75);
+  font-weight: 600;
+  height: 36px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.el-table .header-row>.el-table__cell>.cell{
+  white-space: nowrap;
+  user-select:text;
+}
+/* 表格主体 */
+.table-body {
+  padding: 0px 14px 6px 14px;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+/* 滚动条 */
+.el-scrollbar>.el-scrollbar__bar.is-horizontal{
+  height:12px;
+}
+.table-row {
+  line-height: 1.25;
+}
+
+/* 行内边距 */
+.el-table .el-table__row .el-table__cell {
+  padding: 4px 0;
+}
+.el-table .el-table__row {
+  color: rgba(0,0,0,.75);
+}
+.cell {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+/* 树表格 */
+.tree-table .header-row>.el-table__cell{
+  background-color: var(--igix-checked) !important;
+  color: rgba(0, 0, 0, .75);
+  font-weight: 600;
+  height: 26px;
+  padding: 0;
+  font-size: 12px;
+}
+.tree-table .el-table__row .el-table__cell {
+  padding: 0;
+}
+/* 表头 */
+th .cell::after {
+  content: '';
+  height: 95%;
+  position: absolute;
+  top: 4%;
+  right: 0;
+  border-right: 1px solid #cecece;
+}
+
+.el-table__header-wrapper {
+  background-color: var(--el-color-info-light-9);
+}
+
+/* 分页器 */
+.el-pagination {
+  justify-content: end;
+  padding-top: 5px;
+}
+
+.el-pagination.is-background .el-pager li.is-active.number{
+  background-color:var(--igix-primary);
+  color: #FFF;
+}
+/* 空状态 */
+.el-table__empty-text {
+  padding-top: 100px;
+  min-height: 120px;
+  background-image: url(@/assets/imgs/table-norecords.png);
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: center;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.el-loading-mask{
+  background-color: #f1f1f180 !important;
+}
+
+#page-main {
+  border-radius: 10px;
+}
+
+/* body容器高度 */
+.body-bg{
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+}
+.web-body-bg{
+  width: 100%;
+  min-width: 768px;
+  height: 100vh;
+  background-color: #fff;
+}
+/* 表单项 */
+.v-form .el-form-item>.el-form-item__label{
+  color: #000000D9;
+  font-size: 14px;
+}
+.v-form .el-select{
+  width: 100%;
+}
+
+@media only screen and (min-width: 1200px){
+  .form-col-item.el-col-lg-5 {
+      display: block;
+      max-width: 20%;
+      flex: 0 0 20%;
+  }
+}
+/* @media only screen and (min-width: 1400px){
+  .form-col-item.el-col-lg-5 {
+      display: block;
+      max-width: 16.6666666666%;
+      flex: 0 0 16.6666666666%;
+  }
+} */
+
+.el-dialog .el-dialog__body{
+  padding-top: 5px;
+  padding-bottom: 10px;
+}
+/* 弹窗表格 */
+.edit-table {
+  min-height: 300px;
+  height: 75vh;
+}
+/* tab页 */
+.el-tabs>.el-tabs__header{
+  margin: 0;
+}
+.el-tabs.fx-col >.el-tabs__content{
+  height: 100%;
+}
+.el-tabs.fx-col .el-tabs__nav.is-top{
+  width: 100%;
+  justify-content: center;
+}
+.el-tabs-fill.el-tabs--border-card>.el-tabs__content{
+  padding: 0;
+  height: 100%;
+}
+.el-tabs-fill .table-body{
+  padding: 0 ;
+}
+/* 下拉菜单 */
+.dropdown-active{
+  background-color: var(--igix-checked);
+}
+
+.user-transfer .el-transfer-panel{
+  width: 400px;
+}
+.user-transfer{
+  min-width: 1000px;
+}
+
+/* 树状图平铺 */
+.out-border{
+  border: 1px solid #dcdfe6;
+}
+.out-border.is-current {
+  border: 1px solid var(--igix-primary);
+  color: var(--igix-primary);
+}
+
+/* 复选框组 */
+.ping-contain.el-checkbox-group .el-checkbox .el-checkbox__input{
+  align-self: flex-start;
+}
+.ping-contain.el-checkbox-group .el-checkbox .el-checkbox__input{
+  opacity: 0;
+}
+.ping-contain.el-checkbox-group .el-checkbox .el-checkbox__label{
+  padding-left: 0;
+}
+
+/* 单选框组 */
+.ping-contain.el-radio-group {
+  justify-content: space-between;
+}
+.ping-contain.el-radio-group .el-radio .el-radio__input{
+  align-self: flex-start;
+}
+.ping-contain.el-radio-group .el-radio .el-radio__input{
+  opacity: 0;
+  position: absolute;
+}
+.ping-contain.el-radio-group .el-radio .el-radio__label{
+  padding-left: 0;
+}
+
+/* 输入框append */
+.el-input>.el-input-group__append{
+  padding: 0 10px;
+}
+.hide {
+  opacity: 0;
+}
+
+/* 料单编制的拖拽 */
+.line-box.dragging{
+  opacity: 0;
+}
+.min-picture-card .el-upload--picture-card {
+  width: auto;
+  height: auto;
+}
+
+.draw-edit >.el-overlay-dialog >.el-dialog{
+  overflow: hidden;
+}
+
+/* 隐藏 */
+.hide-none {
+  display: none !important;
+}
+
+/* 料单标记 */
+.is-last-column.blue-bg {
+  background-color: #2dc4dc !important;
+  position: relative;
+}
+.is-last-column.blue-bg::after {
+  content: "图";
+  position: absolute;
+  bottom: 3px;
+  right: 7px;
+  font-size: 12px;
+}
+
+/* 选择标记 */
+.is-last-column.check-bg {
+  background-color: #67C23A !important;
+  position: relative;
+}
+.is-last-column.check-bg::after {
+  content: "√";
+  position: absolute;
+  bottom: 3px;
+  right: 7px;
+  font-size: 12px;
+}
+
+/* 子表选中样式 - 仅对 processSerialNumber 列生效 */
+.sub-check-bg {
+  background-color: #40d4b976 !important;
+  position: relative;
+}
+
+
+/* ============================================
+质保书表格可编辑单元格统一样式
+用于：el-input / el-textarea 在表格单元格内的样式
+============================================ */
+.zhibaoshu-table-input {
+width: 100%;
+
+.el-input__wrapper {
+  padding: 0 4px;
+  box-shadow: none;
+  background: transparent;
+  border: 1px dashed #ccc;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+
+.el-input__inner {
+  height: 22px;
+  font-size: 12px;
+  font-family: "Times New Roman", serif;
+  text-align: center;
+  color: #000;
+
+  &::placeholder {
+    color: #999;
+    font-size: 10px;
+  }
+}
+
+&:hover .el-input__wrapper,
+&:focus-within .el-input__wrapper,
+.el-input.is-focus .el-input__wrapper {
+  border-color: #409eff;
+  background: #fff;
+}
+
+/* textarea 样式 */
+.el-textarea__inner {
+  padding: 0 4px;
+  box-shadow: none;
+  background: transparent;
+  border: 1px dashed #ccc;
+  border-radius: 2px;
+  transition: all 0.2s;
+  font-size: 12px;
+  font-family: "Times New Roman", serif;
+  text-align: center;
+  color: #000;
+  resize: none;
+
+  &::placeholder {
+    color: #999;
+    font-size: 10px;
+  }
+
+  &:hover {
+    border-color: #409eff;
+    background: #fff;
+  }
+
+  &:focus {
+    border-color: #409eff;
+    background: #fff;
+  }
+}
+}
+
+/* 禁用状态 */
+.zhibaoshu-table-input.is-disabled,
+.zhibaoshu-wrapper.is-disabled .zhibaoshu-table-input {
+.el-input__wrapper {
+  border-color: transparent;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.el-input__inner {
+  cursor: not-allowed;
+}
+
+.el-textarea__inner {
+  border-color: transparent;
+  background: transparent;
+  cursor: not-allowed;
+}
+}

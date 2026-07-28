@@ -1,0 +1,1 @@
+export const validationRule = [{"path":"/lineationFinshNum","validRules":[{"type":"NumberMaxValue","constraints":[1.7976931348623157e+308]},{"type":"NumberMinValue","constraints":[-5e-324]}]},{"path":"/reportQty","validRules":[{"type":"NumberMaxValue","constraints":[1.7976931348623157e+308]},{"type":"NumberMinValue","constraints":[-5e-324]}]},]

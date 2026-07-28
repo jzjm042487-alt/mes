@@ -1,0 +1,72 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLSYMBZGLGLYHForm_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+    "CertId" : null,
+    "Name" : "班组管理关联用户表单_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3",
+    "FileName" : "DGMOMGLSYMBZGLGLYHForm_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3.webcmp",
+    "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "82449b91-9a81-4d0d-ac9e-296c86e105a5",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "班组管理关联用户表单_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components/DGMOMGLSYMBZGLGLYHForm_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3.ts",
+      "className" : "DGMOMGLSYMBZGLGLYHFormFrmDGMOMGLSYMBZGLGLYHFormFrmControllerService3Service",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLSYMBZGLGLYHForm_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3",
+    "Id" : "82449b91-9a81-4d0d-ac9e-296c86e105a5",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "onNumberChange",
+      "Name" : "翻页666",
+      "Description" : "",
+      "Id" : "7b079735-09be-4637-8ecc-edb31a013ccb",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "0952c0cc-4a2f-44c3-a02b-209a76dc79d6",
+        "IsRetVal" : true
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLSYMBZGLGLYHFormFrmDGMOMGLSYMBZGLGLYHFormFrmControllerService3Service",
+    "FormCode" : "DGMOMGLSYMBZGLGLYHForm",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components/DGMOMGLSYMBZGLGLYHForm_frm_DGMOMGLSYMBZGLGLYHFormFrmControllerService3.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLSYMBZGLGLYHForm\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { BefRepository, RequestInfo, ResponseInfo } from '@farris/bef';\\r\\nimport { BeActionService } from '@farris/command-services';\\r\\nimport { tap } from 'rxjs/operators';\\r\\nimport { Repository, FrameContext, Change } from '@farris/devkit';\\r\\nimport { FormMessageService, FormLoadingService, FormNotifyService } from '@farris/command-services';\\r\\n@Injectable()\\r\\nexport class DGMOMGLSYMBZGLGLYHFormFrmDGMOMGLSYMBZGLGLYHFormFrmControllerService3Service {\\r\\n  constructor(private frameContext: FrameContext,\\r\\n    private beActionService: BeActionService,\\r\\n    private msgService: FormMessageService) { }\\r\\n\\r\\n  /**\\r\\n   * 翻页666\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  onNumberChange(): any {\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const requestInfo = repository.restService.buildRequestInfo();\\r\\n    // const actionUri = 'query';\\r\\n        let body= { dataChange: [], variableChange: null }\\r\\n    const jsonObj = {\\\"FilterConditions\\\":[],\\\"SortConditions\\\":[],\\\"IsUsePagination\\\":true,\\\"Pagination\\\":{\\\"PageIndex\\\":1,\\\"PageSize\\\":100,\\\"PageCount\\\":null,\\\"TotalCount\\\":null}}\\r\\n     // 将JSON对象转换为JSON字符串  \\r\\n      var jsonStr = JSON.stringify(jsonObj);\\r\\n\\r\\n      // 使用encodeURIComponent将JSON字符串进行URL编码  \\r\\n      var urlEncodedStr = encodeURIComponent(jsonStr);\\r\\n    // const action$ = this.beActionService.executeAction(actionUri, 'PUT', null, null, body);\\r\\n    // return action$.pipe(\\r\\n    //   tap((responseInfo: ResponseInfo) => {\\r\\n    //   console.log(\\\"6666\\\",responseInfo)\\r\\n    //   }\\r\\n    //   ))\\r\\n    const url = `/api/dgmompt/dgmomgl/v1.0/dgmomglhqybzxzglrylist_frm/extension/query?entityFilter=%7B%22FilterConditions%22:[],%22SortConditions%22:[],%22IsUsePagination%22:true,%22Pagination%22:%7B%22PageIndex%22:1,%22PageSize%22:100,%22PageCount%22:0,%22TotalCount%22:0%7D%7D`;\\r\\n    let res = fetch(url, { body:JSON.stringify(body), method: \\\"put\\\", headers: { 'Content-Type': 'application/json' } }).then(response => response.json())\\r\\n      .then(data => {\\r\\n        console.log(\\\"请求数据\\\", data)\\r\\n\\r\\n      })\\r\\n  }\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

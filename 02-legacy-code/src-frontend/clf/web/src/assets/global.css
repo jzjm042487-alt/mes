@@ -1,0 +1,283 @@
+body {
+    background: #ffffff;
+}
+  .f-title-icon {
+    padding: 3px 6px;
+    border-radius: 5px;
+    margin-right: 8px;
+}
+#app {
+    font-family: Avenir,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #2c3e50;
+    margin-top: 0px;
+}
+#vueapp{
+    background-color: white;
+    height: 100%;
+    text-align: left;
+    overflow: auto;
+}
+.headerborder{
+    border-bottom: 8px solid #EDF0F4;
+}
+.headerpadding{
+    padding: 15px 20px 0 20px;
+}
+ /* 滚动条 */
+.el-table>.el-table__body-wrapper::-webkit-scrollbar {
+   height:11px;
+  }
+  .el-table__fixed .el-table__fixed-body-wrapper, .el-table__fixed-right .el-table__fixed-body-wrapper,
+  .el-table__fixed-right .el-table__fixed-body-wrapper{
+   padding-bottom: 7px;
+  }
+.el-table__body-wrapper::-webkit-scrollbar {
+    width: 8px; /*滚动条宽度*/
+    height: 10px; /*滚动条高度*/
+  }
+  
+   .el-table__body-wrapper::-webkit-scrollbar-track {
+    border-radius: 0px; /*滚动条的背景区域的圆角*/
+    background-color: #efefef; /*滚动条的背景颜色*/
+  }
+  
+ .el-table__body-wrapper::-webkit-scrollbar-corner {
+    background-color: #efefef;
+  }
+  
+  .el-table__body-wrapper::-webkit-scrollbar-thumb {
+    border-radius: 4px; /*滚动条的圆角*/
+    background-color: #CFCFCF; /*滚动条的背景颜色*/
+  }
+  
+  .el-table__body-wrapper::-webkit-scrollbar-thumb:hover {
+    border-radius: 4px; /*滚动条的圆角*/
+    background-color: #CFCFCF; /*滚动条的背景颜色*/
+  }
+  /* 输入框间隙 */
+  .el-form-item--mini.el-form-item, .el-form-item--small.el-form-item {
+    margin-bottom: 15px;
+}
+/* 分页样式 */
+ .el-pagination.is-background .el-pager li:not(.disabled).active{
+    background-color: var(--color);
+    color: #FFF;
+}
+/* .el-pagination.is-background .el-pager li:not(.disabled):hover {
+  color: var(--color)
+} */
+
+/* 按钮自定义样式 */
+.el-button.is-active,
+.el-button:active {
+  background: var(--color);
+  border-color: var(--color);
+  color: #fff;
+}
+
+.el-button:focus,
+.el-button:hover {
+  background: var(--color);
+  border-color: var(--color);
+  color: #fff;
+}
+
+.el-button {
+  color: #FFF;
+  background-color: var(--color);
+  border-color: var(--color);
+}
+.el-button.is-disabled {
+  background: #DCDFE6 !important;
+  border-color: #DCDFE6 !important;
+  color: #FFF !important;
+}
+
+/* 单选按钮样式 */
+.el-radio__input.is-checked+.el-radio__label{
+  color: var(--color);
+}
+.el-radio__input.is-checked .el-radio__inner {
+  border-color: var(--color);
+  background: var(--color);
+}
+
+/* 多选样式 */
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background-color:  var(--color);
+  border: 1px solid  var(--color);
+}
+.el-checkbox__inner:hover {
+  border-color: var(--color);
+}
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color:  var(--color);
+}
+.el-checkbox__input.is-focus .el-checkbox__inner { 
+  border-color:var(--color);
+}
+.btn-primary,.btn-primary:focus,.btn-primary:hover,.btn-primary:active {
+  color: #fff;
+  background: var(--color);
+  border-color: var(--color);
+  
+}
+.el-pagination {
+  position: absolute;
+  /* right: 10px; */
+  right: 0px;
+  padding: 0;
+}
+
+.flex{
+  display: flex;
+}
+.fl{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.flexw{
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin: auto;
+}
+input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+input[type="number"]{
+    -moz-appearance: textfield;
+}
+
+.radio{
+  color:  var(--color);
+  font-size: 16px;
+}
+
+
+.show_more{
+  margin-left: 10px;
+  cursor: pointer;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #a09c9c;
+  color: #a09c9c;
+  font-size: 14px;
+  transition: all 0.3s;
+  box-shadow: 0 2px 6px 0 rgba(31, 35, 41, .06);
+}
+.rotate-img {
+  transform: rotate(180deg);
+}
+.show_more:hover{
+  border: 1px solid var(--color);
+  color: var(--color);
+}
+/* 展开收起动画 */
+.expand-enter-active,
+.expand-leave-active {
+  transition: all 0.3s;
+}
+.expand-enter,
+.expand-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+
+.el-table .descending .sort-caret.descending{
+  border-top-color: var(--color);
+}
+.el-table .ascending .sort-caret.ascending {
+  border-bottom-color:var(--color);
+}
+
+/* // 表格单元格样式 */
+.el-table .el-table__cell {
+  padding: 5px 0 !important;
+  font-size: 13px !important;
+}
+
+/* 图片预览样式 */
+.ImagePreview{
+  max-width: 100%;
+  max-height: 70vh;
+  display: flex;
+  margin: auto;
+}
+.web-body-bg{
+  width: 100%;
+  min-width: 768px;
+  height: 100vh;
+  background-color: #fff;
+}
+.fx-col{
+  display: flex;
+  flex-direction: column;
+}
+/* 表格 */
+.main-table {
+  background: #fff;
+  box-shadow: 2px 2px 6px 4px rgba(57, 66, 100, .08);
+  border-radius: 10px;
+  margin: .5rem;
+  overflow: hidden;
+  position: relative;
+  /* padding: 10px; */
+}
+
+
+/* 全局表格基础行 */
+.el-table__body tr td {
+  /* background-color: #fff !important; */
+}
+
+/* 隔行变色 */
+.el-table--striped .el-table__body tr:nth-child(2n) td {
+  /* background-color: #F7F8FB !important; */
+}
+
+/* ==========================
+ 🔥 普通列 hover
+========================== */
+.el-table__body tr:hover td {
+  /* background-color: var(--Qcolor) !important; */
+}
+
+/* ==========================
+ 🔥 左固定列 hover（真正生效的写法）
+========================== */
+.el-table__fixed tr.el-table__row--hover td {
+  /* background-color: var(--Qcolor) !important; */
+}
+
+/* ==========================
+ 🔥 右固定列 hover（真正生效的写法）
+========================== */
+.el-table__fixed-right tr.el-table__row--hover td {
+  /* background-color: var(--Qcolor) !important; */
+}
+
+/* ==========================
+ 选中行（含固定列）
+========================== */
+.el-table__body tr.current-row td,
+.el-table__fixed tr.current-row td,
+.el-table__fixed-right tr.current-row td {
+  background-color: var(--Qcolor) !important;
+}
+ .el-table--enable-row-hover .el-table__body tr:hover > td {
+  background-color: var(--Qcolor);
+}
+.vtabel .el-table__body-wrapper {
+ height: 100%!important;
+}

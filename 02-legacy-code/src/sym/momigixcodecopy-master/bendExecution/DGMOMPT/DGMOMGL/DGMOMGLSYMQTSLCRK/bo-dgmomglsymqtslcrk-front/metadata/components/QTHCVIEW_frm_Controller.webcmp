@@ -1,0 +1,72 @@
+{
+  "Header" : {
+    "Code" : "QTHCVIEW_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMQTSLCRK.DGMOMGLSYMQTSLCRK.Front",
+    "CertId" : null,
+    "Name" : "查看详情_frm_Controller",
+    "FileName" : "QTHCVIEW_frm_Controller.webcmp",
+    "BizobjectID" : "89615d95-42bd-3480-a5ea-c26d5f24d5eb",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "6dd4a3b6-683a-4afb-a007-f369948b5699",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "查看详情_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLSYMQTSLCRK/bo-dgmomglsymqtslcrk-front/metadata/components/QTHCVIEW_frm_Controller.ts",
+      "className" : "QTHCVIEWFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "QTHCVIEW_frm_Controller",
+    "Id" : "6dd4a3b6-683a-4afb-a007-f369948b5699",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "hongchong",
+      "Name" : "红冲点击事件",
+      "Description" : "",
+      "Id" : "e2b1e392-4b6f-48f4-94f9-99a6e3079e33",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "mainid",
+        "Name" : "mainid",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "679d7c3e-e4b7-493a-abc0-09e2de0d1b95",
+        "IsRetVal" : false
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "QTHCVIEWFrmControllerService",
+    "FormCode" : "QTHCVIEW",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLSYMQTSLCRK/bo-dgmomglsymqtslcrk-front/metadata/components/QTHCVIEW_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMQTSLCRK/bo-dgmomglsymqtslcrk-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"QTHCVIEW\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\nimport { BefRepository, ResponseInfo } from '@farris/bef';\\r\\n@Injectable()\\r\\nexport class QTHCVIEWFrmControllerService {\\r\\n  constructor(private frameContext: FrameContext, private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n\\r\\n  /**\\r\\n   * 红冲点击事件\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  hongchong(mainid) {\\r\\n    console.log(mainid)\\r\\n    //需要判断当前组件是入库还是出库\\r\\n    let flag = this.frameContext.uiState['type'] == \\\"qtrk\\\" ? true : false;\\r\\n    if (flag) {\\r\\n      //入库红冲\\r\\n      let sonids = this.frameContext.appContext.componentManager.get(['QTHCVIEW-tfjy-component_qthcview_ljslcrkmx-component', 'dataGrid_ljslcrkmx']).checkedRows.map(val => { return val.id });\\r\\n      //已经红冲过得就不可以再次红冲\\r\\n      let selectdata = this.frameContext.appContext.componentManager.get(['QTHCVIEW-tfjy-component_qthcview_ljslcrkmx-component', 'dataGrid_ljslcrkmx']).checkedRows;\\r\\n      let hongchongflag2 = selectdata.some(val => { return val.data.momRedRush == '2' });\\r\\n      let hongchongflag = selectdata.some(val => { return val.data.momRedRush == '1' });//.some(val=>{return val.data.momFlag || val.data.momRedRush})\\r\\n      // console.log('hongchongflag', hongchongflag)\\r\\n      if (selectdata.length == 0) {\\r\\n        return this.messageService.warning(\\\"当前未进行数据选中，请选中一条数据后进行操作!\\\")\\r\\n      } else if (hongchongflag) {\\r\\n        return this.messageService.warning(\\\"已红冲的数据不可以再次红冲!\\\")\\r\\n      } else if (hongchongflag2) {\\r\\n        return this.messageService.warning(\\\"已红冲的数据不可以再次红冲!\\\")\\r\\n      } else {\\r\\n        const repository = this.frameContext.repository as BefRepository<any>;\\r\\n        const requestInfo = repository.restService.buildRequestInfo();\\r\\n        //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n        const actionUri = 'hongchong';\\r\\n        const body = {\\r\\n          childIds: sonids,\\r\\n          mainId: mainid,\\r\\n          flag: '0',//0 入库 1出库\\r\\n          requestInfo: requestInfo\\r\\n        }\\r\\n        //调用构件\\r\\n        const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n        action$.subscribe(() => {\\r\\n          this.frameContext.repository.updateById('').subscribe(() => {\\r\\n            this.messageService.info(\\\"红冲完成!\\\");\\r\\n            console.log(8888)\\r\\n\\r\\n            this.commandService.execute(\\\"Load1\\\", \\\"QTHCVIEW-tfjy-component_qthcview_root-component\\\")\\r\\n            // .subscribe(()=>{\\r\\n            console.log(6666611)\\r\\n            this.commandService.execute(\\\"rootviewmodelsearch1\\\", \\\"root-component\\\")//调用主表的加载\\r\\n            // })\\r\\n            //更新主表\\r\\n          })\\r\\n        })\\r\\n      }\\r\\n    } else {\\r\\n      //QTHCVIEW-p49q-component\\r\\n      //出库红冲\\r\\n      let sonids = this.frameContext.appContext.componentManager.get(['QTHCVIEW-p49q-component_qthcview_ljslcrkmx-component', 'dataGrid_ljslcrkmx']).checkedRows.map(val => { return val.id });\\r\\n      //已经红冲过得就不可以再次红冲\\r\\n      let selectdata = this.frameContext.appContext.componentManager.get(['QTHCVIEW-p49q-component_qthcview_ljslcrkmx-component', 'dataGrid_ljslcrkmx']).checkedRows;\\r\\n      let hongchongflag = selectdata.some(val => { return val.data.momFlag || val.data.momRedRush == '1' });//.some(val=>{return val.data.momFlag || val.data.momRedRush})\\r\\n      let hongchongflag2 = selectdata.some(val => { return val.data.momFlag || val.data.momRedRush == '2' });//.some(val=>{return val.data.momFlag || val.data.momRedRush})\\r\\n      // console.log('hongchongflag', hongchongflag)\\r\\n      if (selectdata.length == 0) {\\r\\n        return this.messageService.warning(\\\"当前未进行数据选中，请选中一条数据后进行操作!\\\")\\r\\n      } else if (hongchongflag) {\\r\\n        return this.messageService.warning(\\\"已红冲的数据不可以再次红冲!\\\")\\r\\n      } else if (hongchongflag2) {\\r\\n        return this.messageService.warning(\\\"已红冲的数据不可以再次红冲!\\\")\\r\\n      } else {\\r\\n        const repository = this.frameContext.repository as BefRepository<any>;\\r\\n        const requestInfo = repository.restService.buildRequestInfo();\\r\\n        //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n        const actionUri = 'hongchong';\\r\\n        const body = {\\r\\n          childIds: sonids,\\r\\n          mainId: mainid,\\r\\n          flag: '1',//0 入库 1出库\\r\\n          requestInfo: requestInfo\\r\\n        }\\r\\n        //调用构件\\r\\n        const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n        action$.subscribe(() => {\\r\\n          this.frameContext.repository.updateById('').subscribe(() => {\\r\\n            this.messageService.info(\\\"红冲完成!\\\");\\r\\n            // console.log(88881)\\r\\n\\r\\n            // this.commandService.execute(\\\"Load1\\\", \\\"QTHCVIEW-p49q-component_qthcview_ljslcrkmx-component\\\")\\r\\n            this.commandService.execute(\\\"Load1\\\", \\\"QTHCVIEW-p49q-component_qthcview_root-component\\\")\\r\\n            // .subscribe(()=>{\\r\\n            // console.log(8888)\\r\\n            this.commandService.execute(\\\"rootviewmodelsearch1\\\", \\\"root-component\\\")//调用主表的加载\\r\\n\\r\\n            // })\\r\\n            //更新主表\\r\\n          })\\r\\n        })\\r\\n      }\\r\\n    }\\r\\n\\r\\n\\r\\n  }\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

@@ -1,0 +1,54 @@
+{
+  "Header" : {
+    "Code" : "SketchLibraryWH_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHJJTWH.DGMOMGLHQYHJJTWH.Front",
+    "CertId" : null,
+    "Name" : "简图图库维护_frm_Controller",
+    "FileName" : "SketchLibraryWH_frm_Controller.webcmp",
+    "BizobjectID" : "fd347d3a-a2c3-70ec-bfee-ee052dfa8132",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "8ec3f0ef-74ab-43e4-b779-de4156a6dc28",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "简图图库维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHJJTWH/bo-dgmomglhqyhjjtwh-front/metadata/components/SketchLibraryWH_frm_Controller.ts",
+      "className" : "SketchLibraryWHFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "SketchLibraryWH_frm_Controller",
+    "Id" : "8ec3f0ef-74ab-43e4-b779-de4156a6dc28",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "uploadHeadImage",
+      "Name" : "上传图片",
+      "Description" : "",
+      "Id" : "c79d2267-59ba-494b-8fcf-e5e488703afd",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "SketchLibraryWHFrmControllerService",
+    "FormCode" : "SketchLibraryWH",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHJJTWH/bo-dgmomglhqyhjjtwh-front/metadata/components/SketchLibraryWH_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHJJTWH/bo-dgmomglhqyhjjtwh-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"SketchLibraryWH\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { of } from 'rxjs';\\r\\nimport { tap, switchMap } from 'rxjs/operators';\\r\\nimport { AppContext, BindingList, FrameContext } from '@farris/devkit';\\r\\nimport { CommandService, AttachmentService, FormLoadingService, FormErrorService } from '@farris/command-services';\\r\\n\\r\\n@Injectable()\\r\\nexport class SketchLibraryWHFrmControllerService {\\r\\n  constructor(  private appContext: AppContext,\\r\\n        private frameContext: FrameContext,\\r\\n        private commandService: CommandService,\\r\\n        private attachmentService: AttachmentService,\\r\\n        private loadingService: FormLoadingService,\\r\\n        private errorService: FormErrorService) { }\\r\\n  /**\\r\\n   * 上传图片\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  uploadHeadImage() {\\r\\n    const attachmentInfoFieldPath = '/diagramFileUP';\\r\\n    const rootDirId = 'default-root';\\r\\n    const subDirName = this.frameContext.bindingData.getList().currentId;\\r\\n    const fileType = '*.png; *.jpeg; *.jpg';\\r\\n    if (subDirName) {\\r\\n      return this.attachmentService.uploadAndUpdateRow(\\r\\n        attachmentInfoFieldPath,\\r\\n        rootDirId,\\r\\n        subDirName,\\r\\n        fileType\\r\\n      ).pipe(\\r\\n        tap(\\r\\n          () => {\\r\\n            this.loadingService.hide();\\r\\n          },\\r\\n          (error) => {\\r\\n            this.loadingService.hide();\\r\\n            this.errorService.exception(\\\"上传头像失败\\\", error);\\r\\n          }\\r\\n        )\\r\\n      );\\r\\n    }\\r\\n  }\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

@@ -1,0 +1,264 @@
+package com.yuejun.springboot.lj.rollweldingplan106.entity;
+
+import lombok.Data;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * @author LJ
+ * @date 2023/7/6$
+ * @see
+ */
+@Data
+public class Order {
+    private String jobnumber;//工号
+    private String partorderplanid;//部件计划id
+    private String cid;
+    private String partsdrawingnumber;//部件图号
+    private BigDecimal qty;//库存
+    private String id;
+    private String componentdrawingnumber;//零件图号
+    private String componentdrawingname;//零件名称
+    private String mommaterial;//材质
+    private String momwallthickness;//壁厚
+    private String momdiameter;//外径
+    private String mommaterialclasses;//物料类别
+    private String momcuttingsize;//下料尺寸
+    private String momprocessremarks;//工艺备注
+    private String partsdrawingname;//部件名称
+    private String mombendnumber;//弯管数量
+    private String mombendradius;//弯管半径
+    private BigDecimal finishednum;//已报数量
+    private String productionstatus;//派工单生产状态-0: 未开工,1: 执行中,2: 已完工,11: 已暂停,4: 关闭,12: 结束,
+    private String batchComponentorderId;//零件订单分批ID
+    private String processserialnumber;//工序序号
+    /**
+     * 材质
+     */
+    private String mrl;
+    /**
+     * 工序信息
+     */
+    private String processinfo;
+    /**
+     * 长度
+     */
+    private String len;
+    /**
+     * 合计工时
+     */
+    private BigDecimal basetotalmanhour;
+    /**
+     * 合计工时
+     */
+    private String hjgs;
+    /**
+     * 报工工时
+     */
+    private String bggs;
+    /**
+     * 执行班组
+     */
+    private String executiveteam;
+    /**
+     * 派工班组id
+     */
+    private String teamids;
+    private String begindate;
+    private String enddate;
+    /**
+     * 剩余数量
+     */
+    private BigDecimal surplusnumber;
+    /**
+     * 工序名称
+     */
+    private String processname;
+    /**
+     * 工序内容
+     */
+    private String processcontent;
+    /**
+     *  报工人员ids
+     */
+    private String reportuserids;
+    /**
+     * 协作人员ids
+     */
+    private String cooperationuserids;
+    /**
+     * 规格
+     */
+    private String specification;
+    /**
+     * 项目名称
+     */
+    private String projectname;
+    /**
+     * 流程号
+     */
+    private String batchno;
+    /**
+     * 单件工时
+     */
+    private String djgs;
+    /**
+     * 准结工时
+     */
+    private String zjgs;
+    private List<OrderReportDetail> reportDetailList;
+    /**
+     * 检查人
+     */
+    private String qualityinspectors;
+    /**
+     * 104质检报工状态(0:未检查,1:检查中,2:检查完成)
+     */
+    private String qcTaskStatus;
+    /**
+     * 104质检当前报工人(多个userId逗号隔开)
+     */
+    private String qcCurrentUsers;
+    private String adjustSerialNumber;
+    /**
+     * 材料规格
+     */
+    private String clgg;
+    /**
+     * 材料牌号
+     */
+    private String clph;
+    /**
+     * 产品工作号
+     */
+    private String cpgzh;
+    /**
+     * 产品名称
+     */
+    private String cpmc;
+    /**
+     * 件号
+     */
+    private String jh;
+    /**
+     * 工种
+     */
+    private String momgz;
+    /**
+     * 工装图号
+     */
+    private String momgzth;
+    /**
+     * 设备
+     */
+    private String momsb;
+    /**
+     * 支撑文件及焊材
+     */
+    private String momzcwjandhc;
+    /**
+     * 修订号
+     */
+    private String xdh;
+    /**
+     * 下料尺寸
+     */
+    private String xlcc;
+    /**
+     * 控制点
+     */
+    private String qcpointtype;
+    /**
+     * 可开工状态  0：否   1：是
+     */
+    private String canStartStatus;
+    /**
+     * 焊接方法
+     */
+    private String weldingMethod;
+    /**
+     * 主焊工
+     */
+    private String mainWelder;
+    /**
+     * 辅助焊工
+     */
+    private String auxiliaryWelder;
+    /**
+     * 备注
+     */
+    private String remark;
+    /**
+     * 附件id
+     */
+    private String attachmentId;
+    /**
+     * 检验编号
+     */
+    private String inspectionNumber;
+    /**
+     *文件号
+     */
+    private String momfilenumbers;
+    /**
+     * 检查备注
+     */
+    private String checkRemark;
+    /**
+     * 报检次数
+     */
+    private BigDecimal inspectionTime;
+    /**
+     * 驳回原因
+     */
+    private String reason;
+    /**
+     * 已补加工时
+     */
+    private BigDecimal additionalmanhour;
+    /**
+     * 总工时
+     */
+    private BigDecimal totalmanhours;
+    /**
+     * 总工时
+     */
+    private String zgs;
+    /**
+     * 已补加工时
+     */
+    private String ybjgs;
+    /**
+     * 厂商
+     */
+    private String mommanufacturer;
+    /**
+     * 报工班组
+     */
+    private String reportingteam;
+    /**
+     * 顺序号
+     */
+    private BigDecimal seqNum;
+    /**
+     * 仓库id
+     */
+    private String momwarehouseid;
+    /**
+     * 焊材牌号
+     */
+    private String weldname;
+    /**
+     * 焊缝id
+     */
+    private String weldSeamID;
+    /**
+     * 焊材规格
+     */
+    private String weldspecifications;
+    /**
+     * 外协外委计划明细id
+     */
+    private String outsouringplandetailid;
+}

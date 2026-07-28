@@ -1,0 +1,112 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYWTQDFKList_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "问题清单反馈_frm_Controller",
+    "FileName" : "DGMOMGLHQYWTQDFKList_frm_Controller.webcmp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "NameLanguage" : null,
+    "ID" : "d2725c03-1ebd-434a-a9fb-f6c98437abf6",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "c047ff97-c659-4062-87dd-2197da058886",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+      "Code" : "DGMOMGLHQYWTQDFKList_frm_Controller.webcmp",
+      "Name" : "DGMOMGLHQYWTQDFKList_frm_Controller.webcmp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de"
+    }
+  } ],
+  "Content" : {
+    "name" : "问题清单反馈_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/DGMOMGLHQYWTQDFKList_frm_Controller.ts",
+      "className" : "DGMOMGLHQYWTQDFKListFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLHQYWTQDFKList_frm_Controller",
+    "Id" : "d2725c03-1ebd-434a-a9fb-f6c98437abf6",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick",
+      "Name" : "同步点击事件",
+      "Description" : "",
+      "Id" : "d8c8d79b-0568-4007-9baf-a45556207a4d",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "963b91d7-4be2-4e0c-b061-24d9542139bf",
+        "IsRetVal" : true
+      } ]
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick3",
+      "Name" : "撤回点击事件3",
+      "Description" : "",
+      "Id" : "429be1ef-7407-4458-9a47-16674e71fe08",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "955326d4-f128-492b-8393-654741c963d5",
+        "IsRetVal" : true
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLHQYWTQDFKListFrmControllerService",
+    "FormCode" : "DGMOMGLHQYWTQDFKList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/DGMOMGLHQYWTQDFKList_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLHQYWTQDFKList\",\"sourceCode\":\"\\nimport { Injectable } from '@angular/core';\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\nimport { of } from 'rxjs';\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\n@Injectable()\\nexport class DGMOMGLHQYWTQDFKListFrmControllerService {\\n  constructor(\\n    private frameContext: FrameContext,\\n    private beActionService: BeActionService,\\n    private commandService: CommandService,\\n    private messageService: FormMessageService,\\n    private appContext: AppContext) { }\\n  /**\\n  * 同步点击事件\\n  * @remarks \\n  * @returns \\n  */\\n  toolBarItemClick(): any {\\n    const datagrid = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']);\\n    const datagridcheckedRows = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).checkedRows;\\n    let statusflag=datagridcheckedRows.every(item=>{\\n      return item.data.synStatus==0\\n    })\\n    const datagridcheckedRowsids = datagridcheckedRows.map(item => {\\n      return item.id\\n    })\\n    console.log(datagrid)\\n    if (datagridcheckedRows.length < 1) {\\n      return this.messageService.error(\\\"请选择数据!\\\")\\n    }else if(!statusflag){\\n      return this.messageService.error(\\\"请同步：同步状态为未同步的数据!\\\")\\n\\n    } else if (datagridcheckedRows.length > 0) {\\n      //只能同步：未同步\\n        const repository = this.frameContext.repository as BefRepository<any>;\\n        const requestInfo = repository.restService.buildRequestInfo();\\n        //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\n        const actionUri = 'batchsyn';\\n        const body = {\\n          ids: datagridcheckedRowsids,\\n          requestInfo: requestInfo\\n        }\\n        const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\n        action$.subscribe(() => {\\n          this.frameContext.repository.updateById('').subscribe(() => {\\n            this.messageService.info(\\\"同步成功!\\\");\\n            this.commandService.execute(\\\"LoadList1\\\")\\n          })\\n        })\\n    }\\n\\n\\n  }\\n\\n\\n\\n\\n\\n  /**\\n   * 撤回点击事件3\\n   * @remarks \\n   * @returns \\n   */\\n  toolBarItemClick3(): any {\\n    //只能撤回 已经同步\\n    const datagrid = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']);\\n    const datagridcheckedRows = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).checkedRows;\\n    let statusflag=datagridcheckedRows.every(item=>{\\n      return item.data.synStatus==1\\n    })\\n    const datagridcheckedRowsids = datagridcheckedRows.map(item => {\\n      return item.data.momProblemNumber\\n    })\\n    console.log(datagrid)\\n    if (datagridcheckedRows.length < 1) {\\n      return this.messageService.error(\\\"请选择数据!\\\")\\n    }else if(!statusflag){\\n      return this.messageService.error(\\\"请撤回：同步状态为已同步的数据!\\\")\\n\\n    } else if (datagridcheckedRows.length > 0) {\\n      //只能同步：未同步\\n        const repository = this.frameContext.repository as BefRepository<any>;\\n        const requestInfo = repository.restService.buildRequestInfo();\\n        //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\n        const actionUri = 'batchrevoke';\\n        const body = {\\n          \\\"MomProblemNumbers\\\": datagridcheckedRowsids,\\n          requestInfo: requestInfo\\n        }\\n        const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\n        action$.subscribe(() => {\\n          this.frameContext.repository.updateById('').subscribe(() => {\\n            this.messageService.info(\\\"撤回成功!\\\");\\n            this.commandService.execute(\\\"LoadList1\\\")\\n          })\\n        })\\n    }\\n\\n  }\\n}\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

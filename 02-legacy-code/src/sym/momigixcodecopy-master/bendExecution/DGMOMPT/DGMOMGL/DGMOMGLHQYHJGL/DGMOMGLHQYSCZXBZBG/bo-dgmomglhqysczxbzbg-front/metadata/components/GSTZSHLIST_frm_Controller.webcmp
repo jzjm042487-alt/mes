@@ -1,0 +1,72 @@
+{
+  "Header" : {
+    "Code" : "GSTZSHLIST_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSCZXBZBG.DGMOMGLHQYSCZXBZBG.Front",
+    "CertId" : null,
+    "Name" : "工时调整审核列表_frm_Controller",
+    "FileName" : "GSTZSHLIST_frm_Controller.webcmp",
+    "BizobjectID" : "ee632341-a8c6-d43d-8963-cf7fe9d53d82",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "1de606f4-545b-493f-b6e8-5aa76ba95077",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "工时调整审核列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/GSTZSHLIST_frm_Controller.ts",
+      "className" : "GSTZSHLISTFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "GSTZSHLIST_frm_Controller",
+    "Id" : "1de606f4-545b-493f-b6e8-5aa76ba95077",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "shenhe",
+      "Name" : "审核",
+      "Description" : "",
+      "Id" : "27c64604-bf4f-4160-8029-27b18dffa740",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "flag",
+        "Name" : "flag",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "b32035a1-de5d-47b1-9d92-0f5c5033d4f8",
+        "IsRetVal" : false
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "GSTZSHLISTFrmControllerService",
+    "FormCode" : "GSTZSHLIST",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/GSTZSHLIST_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"GSTZSHLIST\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\n@Injectable()\\r\\nexport class GSTZSHLISTFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext,\\r\\n    private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n\\r\\n\\r\\n  /**\\r\\n    *审核\\r\\n    * @remarks \\r\\n    * @returns \\r\\n    */\\r\\n  shenhe(flag) {\\r\\n    // console.log(flag)\\r\\n// /主表Id\\r\\n// private String Id;\\r\\n// //派工单Id\\r\\n// private String MomDispatcherOrderId;\\r\\n// //调整后的工时\\r\\n// private String MomActualHour;\\r\\nconst seldata = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid'])[\\\"checkedRows\\\"];\\r\\nconst shenheflag=seldata.some(item=>{return item['data']['momAuditStatus']==1})\\r\\nconst shenheflag2=seldata.some(item=>{return item['data']['momAuditStatus']==2})\\r\\n\\r\\nconsole.log(\\\"shenheflag==1\\\",shenheflag)\\r\\nif(seldata.length<1){\\r\\n  return this.messageService.error(\\\"请先选择数据！\\\")\\r\\n}else if(flag==2 && shenheflag){//驳回\\r\\n  return this.messageService.error(\\\"审核通过的数据不允许驳回！\\\")\\r\\n\\r\\n}else if(flag==2 && shenheflag2){\\r\\n  return this.messageService.error(\\\"已驳回的数据无需重新驳回！\\\")\\r\\n}else{\\r\\nlet data = seldata.map((item, i) => {\\r\\n      return {\\r\\n        \\\"Id\\\": item['id'],\\r\\n        \\\"MomDispatcherOrderId\\\": item['data']['momDispatcherOrderId']['momDispatcherOrderId'],\\r\\n        \\\"MomActualHour\\\": String(item['data']['momActualHour']),\\r\\n      }\\r\\n    })\\r\\n    // console.log(\\\"888\\\",data)\\r\\n  //调用系统保存方法\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const requestInfo = repository.restService.buildRequestInfo();\\r\\n    //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n    const actionUri = 'verify';\\r\\n    const body = {\\r\\n      datas: data,\\r\\n      flag:flag,\\r\\n      requestInfo: requestInfo\\r\\n    }\\r\\n    const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n    action$.subscribe(() => {\\r\\n      this.frameContext.repository.updateById(\\\"\\\").subscribe(() => {\\r\\n        this.messageService.info(flag==1?\\\"已审核!\\\":\\\"已驳回!\\\");\\r\\n        this.commandService.execute(\\\"Filter1\\\",\\\"root-component\\\")\\r\\n      })\\r\\n    })\\r\\n  }\\r\\n}\\r\\n    \\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

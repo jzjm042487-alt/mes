@@ -1,0 +1,38 @@
+package com.yuejun.springboot.lj.entity;
+
+import java.util.List;
+
+/**
+ * @author LJ
+ * @date 2023/9/28$
+ * @see
+ */
+public class Factory {
+    private String ID;
+    private String LABEL;//工厂名称
+    private List<WorkCenter> CHILDREN;
+
+    public String getID() {
+        return ID;
+    }
+
+    public void setID(String ID) {
+        this.ID = ID;
+    }
+
+    public String getLABEL() {
+        return LABEL;
+    }
+
+    public void setLABEL(String LABEL) {
+        this.LABEL = LABEL;
+    }
+
+    public List<WorkCenter> getCHILDREN() {
+        return CHILDREN;
+    }
+
+    public void setCHILDREN(List<WorkCenter> CHILDREN) {
+        this.CHILDREN = CHILDREN;
+    }
+}

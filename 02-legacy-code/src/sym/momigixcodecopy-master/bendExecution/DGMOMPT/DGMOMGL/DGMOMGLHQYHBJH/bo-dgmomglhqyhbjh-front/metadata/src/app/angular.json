@@ -1,0 +1,161 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglhqyhbjh-front": {
+      "root": "projects/bo-dgmomglhqyhbjh-front/",
+      "sourceRoot": "projects/bo-dgmomglhqyhbjh-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglhqyhbjh-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglhqyhbjh-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglhqyhbjh-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1781158615336",
+            "tsConfig": "projects/bo-dgmomglhqyhbjh-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "bakingplan": {
+                "entry": "src/app/bakingplan/bakingplan.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "bakingplan"
+              },
+              "bakingplanwh": {
+                "entry": "src/app/bakingplanwh/bakingplanwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "bakingplanwh"
+              },
+              "dgmomglhqyhbjhmb": {
+                "entry": "src/app/dgmomglhqyhbjhmb/dgmomglhqyhbjhmb.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglhqyhbjhmb"
+              },
+              "dgmomglhqyhbjhmblist": {
+                "entry": "src/app/dgmomglhqyhbjhmblist/dgmomglhqyhbjhmblist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglhqyhbjhmblist"
+              },
+              "dedicatedquantitylist": {
+                "entry": "src/app/dedicatedquantitylist/dedicatedquantitylist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dedicatedquantitylist"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/bendExecution/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/bendExecution/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplan/i18n": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplan/i18n",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplan/expressions": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplan/expressions",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplan/viewrules": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplan/viewrules",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplan/metadata": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplan",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplan/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplan/services",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplanwh/i18n": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplanwh/i18n",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplanwh/expressions": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplanwh/expressions",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplanwh/viewrules": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplanwh/viewrules",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplanwh/metadata": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplanwh",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/bakingplanwh/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhbjh-front/bakingplanwh/services",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmb/i18n": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmb/i18n",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmb/expressions": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmb/expressions",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmb/viewrules": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmb/viewrules",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmb/metadata": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmb",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmb/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmb/services",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmblist/i18n": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmblist/i18n",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmblist/expressions": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmblist/expressions",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmblist/viewrules": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmblist/viewrules",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmblist/metadata": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmblist",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dgmomglhqyhbjhmblist/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhbjh-front/dgmomglhqyhbjhmblist/services",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dedicatedquantitylist/i18n": "dist-rollup/bo-dgmomglhqyhbjh-front/dedicatedquantitylist/i18n",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dedicatedquantitylist/expressions": "dist-rollup/bo-dgmomglhqyhbjh-front/dedicatedquantitylist/expressions",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dedicatedquantitylist/viewrules": "dist-rollup/bo-dgmomglhqyhbjh-front/dedicatedquantitylist/viewrules",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dedicatedquantitylist/metadata": "dist-rollup/bo-dgmomglhqyhbjh-front/dedicatedquantitylist",
+              "projects/bo-dgmomglhqyhbjh-front/src/app/dedicatedquantitylist/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhbjh-front/dedicatedquantitylist/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1781158615336",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglhqyhbjh-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglhqyhbjh-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglhqyhbjh-front"
+}

@@ -1,0 +1,1231 @@
+{
+  "Header" : {
+    "Code" : "GCJMhqyGZZXWHs_frm",
+    "Type" : "GSPViewModel",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front",
+    "CertId" : null,
+    "Name" : "工作中心维护_frm",
+    "FileName" : "GCJMhqyGZZXWHs_frm.vo",
+    "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710",
+    "Language" : "zh-CHS",
+    "Extendable" : false,
+    "NameLanguage" : null,
+    "ID" : "9ab3140d-971c-4489-bc50-2d19d08f9f17",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "e519f94f-fe4b-46fb-8656-022363f61118",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front",
+      "Code" : "GCJMhqyGZZXWHs_frmpushDataVOActionController",
+      "Name" : "GCJMhqyGZZXWHs_frmpushDataVOActionController",
+      "Type" : "VMComponent",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "8f13d1cb-7265-4401-b246-f7038093f328",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front",
+      "Code" : "GCJMSYMGZZXGLLookup",
+      "Name" : "所属区域帮助",
+      "Type" : "HelpMetadata",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back",
+      "Code" : "GCJMHQYGZZXGL",
+      "Name" : "工作中心管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "a0b19650-0101-468f-ae3f-40c76c0f06b0",
+      "CertId" : null,
+      "NameSpace" : "Inspur.Gsp.Common.CommonUdt",
+      "Code" : "BillState",
+      "Name" : "状态",
+      "Type" : "UnifiedDataType",
+      "BizobjectID" : "CommonUdt"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "2e1beb7d-ad8f-4da3-a430-c8a7f2162135",
+      "CertId" : null,
+      "NameSpace" : "Inspur.Gsp.Common.CommonUdt",
+      "Code" : "ProcessInstance",
+      "Name" : "流程实例",
+      "Type" : "UnifiedDataType",
+      "BizobjectID" : "CommonUdt"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "21a5a440-523f-4558-a432-7d71b5e19dfe",
+      "CertId" : null,
+      "NameSpace" : "Inspur.Gsp.Common.CommonUdt",
+      "Code" : "UpdateInformation",
+      "Name" : "更新信息",
+      "Type" : "UnifiedDataType",
+      "BizobjectID" : "CommonUdt"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "0dc73e75-bb12-47e0-866a-389be0b5a46c",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back",
+      "Code" : "GCJMSYMQYGL",
+      "Name" : "区域管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "3858dfbb-cb50-41df-bc14-c3d84d82f4ea",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back",
+      "Code" : "GCJMSYMCQGL",
+      "Name" : "厂区管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "1db7e42b-c6c4-4ea8-8c1d-120f11009e6e",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back",
+      "Code" : "GCJMSYMGCGL",
+      "Name" : "工厂管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "a8276b13-f1bc-4a36-a414-0ed58429717a",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back",
+      "Code" : "GCJMHQYJDGL",
+      "Name" : "基地管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "5e47bf79-fec3-41fd-a648-d3d536e01f4a",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back",
+      "Code" : "GCJMHQYGSGL",
+      "Name" : "公司管理",
+      "Type" : "GSPBusinessEntity",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "ef5e4aa7-c4b4-48fa-9dfe-071274a6575f",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front",
+      "Code" : "GCJMhqyGZZXWHs_frm.vo",
+      "Name" : "GCJMhqyGZZXWHs_frm.vo",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "2e2ccf34-0f08-1439-96bc-32e2296a3710"
+    }
+  } ],
+  "Content" : {
+    "ID" : "9ab3140d-971c-4489-bc50-2d19d08f9f17",
+    "Code" : "GCJMhqyGZZXWHs_frm",
+    "Name" : "工作中心维护_frm",
+    "GeneratingAssembly" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo",
+    "JavaGeneratingAssembly" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqyxtsjgcjm.dgmomglhqyxtsjgcjm.front.vo",
+    "IsUseNamespaceConfig" : true,
+    "IsSimplifyGen" : true,
+    "MainObject" : {
+      "ID" : "16d55b4d-80c0-4ceb-86cf-28908406b7e7",
+      "Code" : "GCJMHQYGZZXGL",
+      "Name" : "工作中心管理",
+      "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL",
+      "ContainElements" : [ {
+        "ID" : "9e9a2c75-ec2c-4ce3-88eb-1b1e9de5fdb9",
+        "LabelID" : "ID",
+        "ChildAssociations" : [ ],
+        "Code" : "ID",
+        "Name" : "主键",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsRequire" : true,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "507e90cf-584e-48b2-a355-3f460da40883",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "507e90cf-584e-48b2-a355-3f460da40883"
+        }
+      }, {
+        "ID" : "d84b4797-6167-4ada-b02a-78eb2caac7d6",
+        "LabelID" : "Version",
+        "ChildAssociations" : [ ],
+        "Code" : "Version",
+        "Name" : "版本",
+        "MDataType" : "DateTime",
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "d2cd512c-c409-4bb3-913f-00176433200d",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "d2cd512c-c409-4bb3-913f-00176433200d"
+        }
+      }, {
+        "ID" : "158e64ff-c91f-4c83-a396-2aa9103c95a7",
+        "LabelID" : "BillStatus",
+        "ChildAssociations" : [ ],
+        "ChildElements" : [ {
+          "ID" : "76ee685c-6d45-49bb-8e2a-0d8336cf2a8c",
+          "LabelID" : "BillStatus_BillStatus",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "BillStatus_BillStatus",
+          "Name" : "状态",
+          "MDataType" : "String",
+          "Length" : 36,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+            "TargetObjId" : "12d5f0f2-233b-47f3-8b0c-bcac829ea48c",
+            "TargetObjectId" : "",
+            "TargetElementId" : "12d5f0f2-233b-47f3-8b0c-bcac829ea48c"
+          }
+        } ],
+        "Code" : "BillStatus",
+        "Name" : "状态",
+        "ObjectType" : "Enum",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsUdt" : true,
+        "EnableRtrim" : true,
+        "UdtID" : "a0b19650-0101-468f-ae3f-40c76c0f06b0",
+        "UdtName" : "状态",
+        "EnumIndexType" : 0,
+        "ContainEnumValues" : [ {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.BillStatus.Billing",
+          "Index" : 0,
+          "IsDefaultEnum" : true,
+          "StringIndex" : "",
+          "Value" : "Billing",
+          "Name" : "制单"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.BillStatus.SubmitApproval",
+          "Index" : 1,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "",
+          "Value" : "SubmitApproval",
+          "Name" : "提交审批"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.BillStatus.Approved",
+          "Index" : 2,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "",
+          "Value" : "Approved",
+          "Name" : "审批通过"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.BillStatus.ApprovalNotPassed",
+          "Index" : 3,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "",
+          "Value" : "ApprovalNotPassed",
+          "Name" : "审批不通过"
+        } ],
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "9868dad3-7fdc-4655-a44b-c8d0cc4b4f7d",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "9868dad3-7fdc-4655-a44b-c8d0cc4b4f7d"
+        }
+      }, {
+        "ID" : "7abde2ab-fa02-4f2a-8d28-809e71d8a1ba",
+        "LabelID" : "ProcessInstance",
+        "ChildAssociations" : [ ],
+        "ChildElements" : [ {
+          "ID" : "74a71182-5346-4a39-be33-9e1ebbf6e92e",
+          "LabelID" : "ProcessInstance_ProcessInstance",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "ProcessInstance_ProcessInstance",
+          "Name" : "",
+          "MDataType" : "String",
+          "Length" : 36,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+            "TargetObjId" : "d52a7127-540a-43aa-b6c1-2083fe3a54fa",
+            "TargetObjectId" : "",
+            "TargetElementId" : "d52a7127-540a-43aa-b6c1-2083fe3a54fa"
+          }
+        } ],
+        "Code" : "ProcessInstance",
+        "Name" : "流程实例",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsUdt" : true,
+        "EnableRtrim" : true,
+        "UdtID" : "2e1beb7d-ad8f-4da3-a430-c8a7f2162135",
+        "UdtName" : "流程实例",
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "d0925c4c-3c24-4009-9652-96dfc8c782b8",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "d0925c4c-3c24-4009-9652-96dfc8c782b8"
+        }
+      }, {
+        "ID" : "f19a80cd-ae32-4c04-b81b-9a3d95297d29",
+        "LabelID" : "MomWorkCenterCode",
+        "ChildAssociations" : [ ],
+        "Code" : "MomWorkCenterCode",
+        "Name" : "工作中心编码",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "381a5ab5-c8f7-438c-83e7-b7e1ea4df5a9",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "381a5ab5-c8f7-438c-83e7-b7e1ea4df5a9"
+        }
+      }, {
+        "ID" : "7c3132bd-c5c3-422d-97f2-af3212972c91",
+        "LabelID" : "MomWorkCenterName",
+        "ChildAssociations" : [ ],
+        "Code" : "MomWorkCenterName",
+        "Name" : "工作中心名称",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "351d7852-b736-427c-9e7c-c541f44c6a88",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "351d7852-b736-427c-9e7c-c541f44c6a88"
+        }
+      }, {
+        "ID" : "acf15b79-09e8-4090-9ae2-4ee251502a05",
+        "LabelID" : "MomWorkCenterType",
+        "ChildAssociations" : [ ],
+        "Code" : "MomWorkCenterType",
+        "Name" : "工作中心类型",
+        "ObjectType" : "Enum",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "EnumIndexType" : 1,
+        "ContainEnumValues" : [ {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.MomWorkCenterType.0",
+          "Index" : 0,
+          "IsDefaultEnum" : true,
+          "StringIndex" : "0",
+          "Value" : "0",
+          "Name" : "机器人工作中心"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.MomWorkCenterType.1",
+          "Index" : 1,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "1",
+          "Value" : "1",
+          "Name" : "人工工作中心"
+        } ],
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "2f1330c0-9937-43cd-b6e2-58a047627613",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "2f1330c0-9937-43cd-b6e2-58a047627613"
+        }
+      }, {
+        "ID" : "dcf8fad6-a75e-4ef4-acbb-224545f33542",
+        "LabelID" : "MomMaterialPreparationCenter",
+        "ChildAssociations" : [ ],
+        "Code" : "MomMaterialPreparationCenter",
+        "Name" : "备料中心",
+        "ObjectType" : "Enum",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "EnumIndexType" : 1,
+        "ContainEnumValues" : [ {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.MomMaterialPreparationCenter.0",
+          "Index" : 0,
+          "IsDefaultEnum" : false,
+          "StringIndex" : "0",
+          "Value" : "0",
+          "Name" : "是"
+        }, {
+          "I18nResourceInfoPrefix" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Front.Vo.GCJMhqyGZZXWHs_frm.GCJMHQYGZZXGL.MomMaterialPreparationCenter.1",
+          "Index" : 1,
+          "IsDefaultEnum" : true,
+          "StringIndex" : "1",
+          "Value" : "1",
+          "Name" : "否"
+        } ],
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "e97f2c2a-d1af-44f6-8e78-c624d0932999",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "e97f2c2a-d1af-44f6-8e78-c624d0932999"
+        }
+      }, {
+        "ID" : "f4b0cf31-eca2-43fa-be77-20424f9aaf82",
+        "LabelID" : "MomRegion",
+        "ChildAssociations" : [ ],
+        "Code" : "MomRegion",
+        "Name" : "所属区域",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "352a4067-5615-4464-8f51-90030d366d28",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "352a4067-5615-4464-8f51-90030d366d28"
+        }
+      }, {
+        "ID" : "25c8c90a-dd00-4a7b-9b63-65ba2ce8a2bf",
+        "LabelID" : "MomDataType",
+        "ChildAssociations" : [ ],
+        "Code" : "MomDataType",
+        "Name" : "数据类型(备用)",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "69e278e8-da34-4305-9bae-6da252c6e96f",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "69e278e8-da34-4305-9bae-6da252c6e96f"
+        }
+      }, {
+        "ID" : "9ef6532a-9dd9-4cd4-a812-fd88b72bbbf3",
+        "LabelID" : "Momremarks",
+        "ChildAssociations" : [ ],
+        "Code" : "Momremarks",
+        "Name" : "备注",
+        "MDataType" : "String",
+        "Length" : 5000,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "c3455ebd-84d2-4ca5-90c7-7746597964cc",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "c3455ebd-84d2-4ca5-90c7-7746597964cc"
+        }
+      }, {
+        "ID" : "071c8623-c460-478a-868f-f7f98e4d3971",
+        "LabelID" : "MomBy1",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy1",
+        "Name" : "备用字段1",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "d786aff9-1626-48dc-8eee-df2e702e2c34",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "d786aff9-1626-48dc-8eee-df2e702e2c34"
+        }
+      }, {
+        "ID" : "65f09cda-11bd-48e5-93c6-dd2bb0bc9637",
+        "LabelID" : "MomBy2",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy2",
+        "Name" : "备用字段2",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "2c32bdf4-0957-4517-9434-cc2f849470a7",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "2c32bdf4-0957-4517-9434-cc2f849470a7"
+        }
+      }, {
+        "ID" : "ef058631-b5a1-448e-880e-cdbb4dfefaf8",
+        "LabelID" : "MomBy3",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy3",
+        "Name" : "备用字段3",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "928eee91-a309-4e7c-a679-93946fb3ed98",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "928eee91-a309-4e7c-a679-93946fb3ed98"
+        }
+      }, {
+        "ID" : "701a31fd-8fcf-47ac-a625-1c229c5a7bae",
+        "LabelID" : "MomBy4",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy4",
+        "Name" : "备用字段4",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "828beb19-588b-4c19-8abf-3ccd0db4eeba",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "828beb19-588b-4c19-8abf-3ccd0db4eeba"
+        }
+      }, {
+        "ID" : "3a335ec3-96f4-42c4-b2c8-49b00935b15f",
+        "LabelID" : "MomBy5",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy5",
+        "Name" : "备用字段5",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "a134917e-fcb5-4df6-877a-35e280f9aa1b",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "a134917e-fcb5-4df6-877a-35e280f9aa1b"
+        }
+      }, {
+        "ID" : "e6f3fa61-2cc7-4c3f-94ee-a5f2fb1ab00b",
+        "LabelID" : "MomBy6",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy6",
+        "Name" : "备用字段6",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "a2e0ffd8-af82-4149-a968-b39d108303fb",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "a2e0ffd8-af82-4149-a968-b39d108303fb"
+        }
+      }, {
+        "ID" : "74c80bc5-47a5-4c2a-b74f-3e1f3c94618b",
+        "LabelID" : "MomBy7",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy7",
+        "Name" : "备用字段7",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "ae42f218-a885-419b-88a9-506d1f438614",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "ae42f218-a885-419b-88a9-506d1f438614"
+        }
+      }, {
+        "ID" : "2011b104-487f-4ba0-bdc9-83efe7702466",
+        "LabelID" : "MomBy8",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy8",
+        "Name" : "备用字段8",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "8536e320-359f-4abb-91b0-ef14ca49df69",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "8536e320-359f-4abb-91b0-ef14ca49df69"
+        }
+      }, {
+        "ID" : "910cf847-97eb-4f55-99fa-4894c68f00f2",
+        "LabelID" : "MomBy9",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy9",
+        "Name" : "备用字段9",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "31e7543a-bc07-4813-9c33-d93d8fa9dc9d",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "31e7543a-bc07-4813-9c33-d93d8fa9dc9d"
+        }
+      }, {
+        "ID" : "e266fd31-56d1-4dd5-985e-393e17b59682",
+        "LabelID" : "MomBy10",
+        "ChildAssociations" : [ ],
+        "Code" : "MomBy10",
+        "Name" : "备用字段10",
+        "MDataType" : "String",
+        "Length" : 255,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "2edbc7d7-5e3d-4975-9ea0-2af9cb53ded8",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "2edbc7d7-5e3d-4975-9ea0-2af9cb53ded8"
+        }
+      }, {
+        "ID" : "a7de03a7-e2a3-4128-8dcb-b186d3e96aa0",
+        "LabelID" : "MomCreateEdit",
+        "ChildAssociations" : [ ],
+        "ChildElements" : [ {
+          "ID" : "c4d5bea4-0943-4089-b87b-ca4cc9e1f3a5",
+          "LabelID" : "MomCreateEdit_CreatedBy",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_CreatedBy",
+          "Name" : "创建人",
+          "MDataType" : "String",
+          "Length" : 256,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+            "TargetObjId" : "d86d598c-dc7c-4e4d-b446-15ef663e0a84",
+            "TargetObjectId" : "",
+            "TargetElementId" : "d86d598c-dc7c-4e4d-b446-15ef663e0a84"
+          }
+        }, {
+          "ID" : "c867f319-99c0-4676-831b-19451c8f9689",
+          "LabelID" : "MomCreateEdit_CreatedOn",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_CreatedOn",
+          "Name" : "创建时间",
+          "MDataType" : "DateTime",
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+            "TargetObjId" : "9b476910-0038-4b1d-a346-c7ccc7ad5c36",
+            "TargetObjectId" : "",
+            "TargetElementId" : "9b476910-0038-4b1d-a346-c7ccc7ad5c36"
+          }
+        }, {
+          "ID" : "f9fc36ec-696c-45d1-ac93-2c12376dc24b",
+          "LabelID" : "MomCreateEdit_LastChangedBy",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_LastChangedBy",
+          "Name" : "最后修改人",
+          "MDataType" : "String",
+          "Length" : 256,
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+            "TargetObjId" : "cf2873c9-f362-45f7-9da2-f6ae7fd15616",
+            "TargetObjectId" : "",
+            "TargetElementId" : "cf2873c9-f362-45f7-9da2-f6ae7fd15616"
+          }
+        }, {
+          "ID" : "1c820f3e-3876-4345-b916-bd821b1eb561",
+          "LabelID" : "MomCreateEdit_LastChangedOn",
+          "I18nResourceInfoPrefix" : "",
+          "ChildAssociations" : [ ],
+          "Code" : "MomCreateEdit_LastChangedOn",
+          "Name" : "最后修改时间",
+          "MDataType" : "DateTime",
+          "EnableRtrim" : true,
+          "Mapping" : {
+            "MapType" : "Element",
+            "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+            "TargetObjId" : "4a67f943-dafd-4c8c-82a9-5fe618ceef38",
+            "TargetObjectId" : "",
+            "TargetElementId" : "4a67f943-dafd-4c8c-82a9-5fe618ceef38"
+          }
+        } ],
+        "Code" : "MomCreateEdit",
+        "Name" : "数据新增和更新的人和时间",
+        "MDataType" : "String",
+        "Length" : 36,
+        "IsUdt" : true,
+        "EnableRtrim" : true,
+        "UdtID" : "21a5a440-523f-4558-a432-7d71b5e19dfe",
+        "UdtName" : "更新信息",
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "e1a586a1-9df3-4dfa-a44a-59a223541cba",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "e1a586a1-9df3-4dfa-a44a-59a223541cba"
+        }
+      }, {
+        "ID" : "95172764-b06e-44f0-b8ca-5a8e0ea27e96",
+        "LabelID" : "MomlsAbandon",
+        "ChildAssociations" : [ ],
+        "Code" : "MomlsAbandon",
+        "Name" : "是否弃用(0:否，1: 是)",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "e7160efe-5b04-46a2-a699-15cc94590bda",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "e7160efe-5b04-46a2-a699-15cc94590bda"
+        }
+      }, {
+        "ID" : "6288891b-a578-4a9e-b7d2-34582743e0ea",
+        "LabelID" : "MomDataState",
+        "ChildAssociations" : [ ],
+        "Code" : "MomDataState",
+        "Name" : "数据状态(0:有效，1:无效)",
+        "MDataType" : "Integer",
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "1c576ddd-3f0e-4e88-aa2b-ffc2e121a71a",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "1c576ddd-3f0e-4e88-aa2b-ffc2e121a71a"
+        }
+      }, {
+        "ID" : "73efc5c5-fcbe-4c27-a303-5a9d337575c3",
+        "LabelID" : "MomDataStatus",
+        "ChildAssociations" : [ ],
+        "Code" : "MomDataStatus",
+        "Name" : "数据状态布尔类型",
+        "MDataType" : "Boolean",
+        "Length" : 1,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "502c1123-7c61-49b4-87f0-c66de1399bde",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "502c1123-7c61-49b4-87f0-c66de1399bde"
+        }
+      }, {
+        "ID" : "6c8ac3cc-3ccb-4c62-9445-367202e9c694",
+        "LabelID" : "MomMomAssociatedArea",
+        "ChildAssociations" : [ {
+          "ID" : "37785a43-dc6c-4205-8f6c-5f784790ac89",
+          "RefElementCollection" : [ {
+            "ID" : "5048952e-294e-4c63-b70c-6106cd24f09d",
+            "LabelID" : "MomMomAssociatedArea_ID",
+            "ChildAssociations" : [ ],
+            "Code" : "ID",
+            "Name" : "主键",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "88492975-a222-4906-b091-18a108af772a",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "8a2dd883-b49a-4a92-81be-01e489f69cd4",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "8a2dd883-b49a-4a92-81be-01e489f69cd4"
+            }
+          }, {
+            "ID" : "99ca0e82-790a-4cf9-8b88-a6ce99f66235",
+            "LabelID" : "MomMomAssociatedArea_MomAreaName",
+            "ChildAssociations" : [ ],
+            "Code" : "MomAreaName",
+            "Name" : "区域名称",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "a85cead2-5f38-4200-853c-5eaadd5638d0",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "43489958-13b0-47d4-9281-3651a5aba140",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "43489958-13b0-47d4-9281-3651a5aba140"
+            }
+          } ],
+          "RefModelID" : "0dc73e75-bb12-47e0-866a-389be0b5a46c",
+          "RefModelName" : "区域管理",
+          "RefModelCode" : "GCJMSYMQYGL",
+          "RefObjectID" : "00eaf730-206f-469b-9e59-15e7dd0f39b0",
+          "RefObjectCode" : "GCJMSYMQYGL",
+          "RefObjectName" : "区域管理",
+          "KeyCollection" : [ {
+            "RefDataModelName" : "",
+            "SourceElement" : "88492975-a222-4906-b091-18a108af772a",
+            "SourceElementDisplay" : "主键",
+            "TargetElement" : "6c8ac3cc-3ccb-4c62-9445-367202e9c694",
+            "TargetElementDisplay" : ""
+          } ],
+          "AssoModelInfo" : {
+            "MainObjCode" : "GCJMSYMQYGL",
+            "ModelConfigId" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back.GCJMSYMQYGL"
+          }
+        } ],
+        "Code" : "MomMomAssociatedArea",
+        "Name" : "关联区域",
+        "ObjectType" : "Association",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "838fdbdc-789d-4332-b13e-e732005eaf49",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "838fdbdc-789d-4332-b13e-e732005eaf49"
+        }
+      }, {
+        "ID" : "5e19387e-d4ed-40f3-bb65-e4b5b452e1f5",
+        "LabelID" : "MomAssociatedPlant",
+        "ChildAssociations" : [ {
+          "ID" : "c0926954-25e6-43be-bf9e-390b7370ce11",
+          "RefElementCollection" : [ {
+            "ID" : "36e721a3-000c-4e91-8664-cae22a46c0c9",
+            "LabelID" : "MomAssociatedPlant_ID",
+            "ChildAssociations" : [ ],
+            "Code" : "ID",
+            "Name" : "主键",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "079c44ad-ef03-486d-9b34-8741f8895ce2",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "43f5f388-d6a2-44aa-9c92-6f8b4ee82191",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "43f5f388-d6a2-44aa-9c92-6f8b4ee82191"
+            }
+          }, {
+            "ID" : "f6ff06f3-6aa2-487d-b0d3-fa0ef59eee07",
+            "LabelID" : "MomAssociatedPlant_MomPlantName",
+            "ChildAssociations" : [ ],
+            "Code" : "MomPlantName",
+            "Name" : "厂区名称",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "aff47699-e950-4e7a-97d7-cf731371a616",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "aaf0c9b6-d82c-4b82-9dfe-4632d867b325",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "aaf0c9b6-d82c-4b82-9dfe-4632d867b325"
+            }
+          } ],
+          "RefModelID" : "3858dfbb-cb50-41df-bc14-c3d84d82f4ea",
+          "RefModelName" : "厂区管理",
+          "RefModelCode" : "GCJMSYMCQGL",
+          "RefObjectID" : "029022f5-a6eb-45e5-a6c8-3d824355fd1f",
+          "RefObjectCode" : "GCJMSYMCQGL",
+          "RefObjectName" : "厂区管理",
+          "KeyCollection" : [ {
+            "RefDataModelName" : "",
+            "SourceElement" : "079c44ad-ef03-486d-9b34-8741f8895ce2",
+            "SourceElementDisplay" : "主键",
+            "TargetElement" : "5e19387e-d4ed-40f3-bb65-e4b5b452e1f5",
+            "TargetElementDisplay" : "关联工厂"
+          } ],
+          "AssoModelInfo" : {
+            "MainObjCode" : "GCJMSYMCQGL",
+            "ModelConfigId" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back.GCJMSYMCQGL"
+          }
+        } ],
+        "Code" : "MomAssociatedPlant",
+        "Name" : "关联厂区",
+        "ObjectType" : "Association",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "ce47b729-697d-4397-87cb-9321a8ae191c",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "ce47b729-697d-4397-87cb-9321a8ae191c"
+        }
+      }, {
+        "ID" : "231b179c-8fb4-4699-94b5-ffe76d29c9ab",
+        "LabelID" : "MomAssociatedFactory",
+        "ChildAssociations" : [ {
+          "ID" : "06bd6f06-fb86-4a14-aba8-b7a5c66d3e40",
+          "RefElementCollection" : [ {
+            "ID" : "96638099-70d3-42a8-955a-4349440e1d4d",
+            "LabelID" : "MomAssociatedFactory_ID",
+            "ChildAssociations" : [ ],
+            "Code" : "ID",
+            "Name" : "主键",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "55d5d440-a95e-4878-88e9-8f43e5f85280",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "b57c7ac8-8557-4918-92bf-955370a4a286",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "b57c7ac8-8557-4918-92bf-955370a4a286"
+            }
+          }, {
+            "ID" : "3fdd1fa5-f782-49b4-a46e-52db81a24310",
+            "LabelID" : "MomAssociatedFactory_MomFactoryName",
+            "ChildAssociations" : [ ],
+            "Code" : "MomFactoryName",
+            "Name" : "工厂名称",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsMultiLanguage" : true,
+            "IsRefElement" : true,
+            "RefElementID" : "535bc732-8cbd-499c-8e1c-1d2cb443c02b",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "b1d2317f-5c40-4c6f-aa9b-5d0f806f54ab",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "b1d2317f-5c40-4c6f-aa9b-5d0f806f54ab"
+            }
+          } ],
+          "RefModelID" : "1db7e42b-c6c4-4ea8-8c1d-120f11009e6e",
+          "RefModelName" : "工厂管理",
+          "RefModelCode" : "GCJMSYMGCGL",
+          "RefObjectID" : "add5bdfa-28a1-48a9-b1f5-71ca2b98d325",
+          "RefObjectCode" : "GCJMSYMGCGL",
+          "RefObjectName" : "工厂管理",
+          "KeyCollection" : [ {
+            "RefDataModelName" : "",
+            "SourceElement" : "55d5d440-a95e-4878-88e9-8f43e5f85280",
+            "SourceElementDisplay" : "主键",
+            "TargetElement" : "231b179c-8fb4-4699-94b5-ffe76d29c9ab",
+            "TargetElementDisplay" : "关联工厂"
+          } ],
+          "AssoModelInfo" : {
+            "MainObjCode" : "GCJMSYMGCGL",
+            "ModelConfigId" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back.GCJMSYMGCGL"
+          }
+        } ],
+        "Code" : "MomAssociatedFactory",
+        "Name" : "关联工厂",
+        "ObjectType" : "Association",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "37341333-a634-4a16-9290-d9c060a83c68",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "37341333-a634-4a16-9290-d9c060a83c68"
+        }
+      }, {
+        "ID" : "8cec8d47-f4de-41ad-89e2-e44cb9953202",
+        "LabelID" : "AssociatedArea",
+        "ChildAssociations" : [ {
+          "ID" : "22fc6533-33a5-402f-bcd9-899a358eef98",
+          "RefElementCollection" : [ {
+            "ID" : "4abfef01-9ee8-45da-9064-78dd3c08217b",
+            "LabelID" : "AssociatedArea_ID",
+            "ChildAssociations" : [ ],
+            "Code" : "ID",
+            "Name" : "主键",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "6cd20320-3b0d-4611-b9c9-d2e0f4077f0d",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "7478d7fd-6f76-4938-9785-c81bd15fcd76",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "7478d7fd-6f76-4938-9785-c81bd15fcd76"
+            }
+          }, {
+            "ID" : "e8ce2f5e-11a6-4634-be55-b9b17905b9dd",
+            "LabelID" : "AssociatedArea_MomBaseName",
+            "ChildAssociations" : [ ],
+            "Code" : "MomBaseName",
+            "Name" : "基地名称",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "7110e077-f5f5-49a1-ad0e-b4f1d37c4ab3",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "ea9aa5c6-a1fd-4261-9d59-aa8da5deb2d6",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "ea9aa5c6-a1fd-4261-9d59-aa8da5deb2d6"
+            }
+          } ],
+          "RefModelID" : "a8276b13-f1bc-4a36-a414-0ed58429717a",
+          "RefModelName" : "基地管理",
+          "RefModelCode" : "GCJMHQYJDGL",
+          "RefObjectID" : "89cd2287-f73a-4d58-ac95-f60d93b38fd4",
+          "RefObjectCode" : "GCJMHQYJDGL",
+          "RefObjectName" : "基地管理",
+          "KeyCollection" : [ {
+            "RefDataModelName" : "",
+            "SourceElement" : "6cd20320-3b0d-4611-b9c9-d2e0f4077f0d",
+            "SourceElementDisplay" : "主键",
+            "TargetElement" : "8cec8d47-f4de-41ad-89e2-e44cb9953202",
+            "TargetElementDisplay" : "关联基地"
+          } ],
+          "AssoModelInfo" : {
+            "MainObjCode" : "GCJMHQYJDGL",
+            "ModelConfigId" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back.GCJMHQYJDGL"
+          }
+        } ],
+        "Code" : "AssociatedArea",
+        "Name" : "关联基地",
+        "ObjectType" : "Association",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "35461538-2642-4944-9e80-cf39d907cf23",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "35461538-2642-4944-9e80-cf39d907cf23"
+        }
+      }, {
+        "ID" : "9deb5999-9edf-4098-9f20-2718f4dfdbd3",
+        "LabelID" : "AssociatedCompany",
+        "ChildAssociations" : [ {
+          "ID" : "6bca35f7-2b9c-41b5-a511-86166a64e602",
+          "RefElementCollection" : [ {
+            "ID" : "1c173209-783a-459e-a09e-0b0f8415beb7",
+            "LabelID" : "AssociatedCompany_ID",
+            "ChildAssociations" : [ ],
+            "Code" : "ID",
+            "Name" : "主键",
+            "MDataType" : "String",
+            "Length" : 36,
+            "IsRefElement" : true,
+            "RefElementID" : "b0207d1d-650c-451e-ac0d-748ddce70ade",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "fbc37a34-c980-4570-b6f3-707f69134ec8",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "fbc37a34-c980-4570-b6f3-707f69134ec8"
+            }
+          }, {
+            "ID" : "0c621124-f617-439a-b344-6e472a30f6f1",
+            "LabelID" : "AssociatedCompany_MomCompanyName",
+            "ChildAssociations" : [ ],
+            "Code" : "MomCompanyName",
+            "Name" : "公司名称",
+            "MDataType" : "String",
+            "Length" : 255,
+            "IsRefElement" : true,
+            "RefElementID" : "a463d78d-593d-4daf-b828-3ae2cb8c26d6",
+            "EnableRtrim" : true,
+            "Mapping" : {
+              "MapType" : "Element",
+              "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+              "TargetObjId" : "f0d25dd7-e2e6-4d65-a2f8-968704043ea9",
+              "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+              "TargetElementId" : "f0d25dd7-e2e6-4d65-a2f8-968704043ea9"
+            }
+          } ],
+          "RefModelID" : "5e47bf79-fec3-41fd-a648-d3d536e01f4a",
+          "RefModelName" : "公司管理",
+          "RefModelCode" : "GCJMHQYGSGL",
+          "RefObjectID" : "107d3b92-3942-45ef-b81b-af84b72d9958",
+          "RefObjectCode" : "GCJMHQYGSGL",
+          "RefObjectName" : "公司管理",
+          "KeyCollection" : [ {
+            "RefDataModelName" : "",
+            "SourceElement" : "b0207d1d-650c-451e-ac0d-748ddce70ade",
+            "SourceElementDisplay" : "主键",
+            "TargetElement" : "9deb5999-9edf-4098-9f20-2718f4dfdbd3",
+            "TargetElementDisplay" : "关联公司"
+          } ],
+          "AssoModelInfo" : {
+            "MainObjCode" : "GCJMHQYGSGL",
+            "ModelConfigId" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYXTSJGCJM.DGMOMGLHQYXTSJGCJM.Back.GCJMHQYGSGL"
+          }
+        } ],
+        "Code" : "AssociatedCompany",
+        "Name" : "关联公司",
+        "ObjectType" : "Association",
+        "MDataType" : "String",
+        "Length" : 36,
+        "EnableRtrim" : true,
+        "Mapping" : {
+          "MapType" : "Element",
+          "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+          "TargetObjId" : "dff6d270-70af-4bad-94fc-7d44c31a6cd0",
+          "TargetObjectId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb",
+          "TargetElementId" : "dff6d270-70af-4bad-94fc-7d44c31a6cd0"
+        }
+      } ],
+      "RefObjectName" : "22b91cf4-d26f-4657-ab5d-faa768847218",
+      "ColumnGenerateID" : {
+        "ColumnParameters" : [ ],
+        "ElementID" : "9e9a2c75-ec2c-4ce3-88eb-1b1e9de5fdb9",
+        "GenerateType" : "Guid"
+      },
+      "BelongModelID" : "9ab3140d-971c-4489-bc50-2d19d08f9f17",
+      "Mapping" : {
+        "MapType" : "BEObject",
+        "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+        "TargetObjId" : "b2f0d614-3a4d-48cb-be90-930d7df96edb"
+      }
+    },
+    "Variables" : {
+      "ID" : "63025fb3-09af-45ac-aed2-4e83c079f5ba",
+      "Code" : "GCJMhqyGZZXWHs_frmVariable",
+      "Name" : "工作中心维护_frm变量",
+      "I18nResourceInfoPrefix" : ""
+    },
+    "ConvertMsg" : false,
+    "Actions" : [ {
+      "ID" : "6ea08df6-7439-467a-88e0-e81ebdfb9b69",
+      "Code" : "IsDelete",
+      "Name" : "逻辑删除",
+      "ComponentName" : "GCJMHQYGZZXGLIsDeleteMgrActionController",
+      "Type" : "BEAction",
+      "ParameterCollection" : [ {
+        "ID" : "b69ef3a5-773a-4d4c-b84d-52920e0a6220",
+        "ParamCode" : "id",
+        "ParamName" : "删除数据ids",
+        "ParameterType" : "String",
+        "Assembly" : "mscorlib.dll",
+        "JavaClassName" : "java.lang.String",
+        "ClassName" : "System.String",
+        "CollectionParameterType" : "Array",
+        "ParamActualValue" : {
+          "Enable" : false,
+          "HasValue" : false,
+          "Value" : "",
+          "ValueType" : "Constant"
+        }
+      }, {
+        "ID" : "e404a22e-72a2-48b6-a0aa-74377ea3660c",
+        "ParamCode" : "flag",
+        "ParamName" : "删除数据标识",
+        "ParameterType" : "String",
+        "Assembly" : "mscorlib.dll",
+        "JavaClassName" : "java.lang.String",
+        "ClassName" : "System.String",
+        "ParamActualValue" : {
+          "Enable" : false,
+          "HasValue" : false,
+          "Value" : "",
+          "ValueType" : "Constant"
+        }
+      } ],
+      "ReturnValue" : {
+        "ID" : "",
+        "ParameterType" : "Custom",
+        "Assembly" : "mscorlib.dll",
+        "JavaClassName" : "void",
+        "ClassName" : "Void",
+        "Mode" : "OUT",
+        "ParamActualValue" : {
+          "Enable" : false,
+          "HasValue" : false,
+          "Value" : "",
+          "ValueType" : "Constant"
+        },
+        "IsVoidReturnType" : true
+      },
+      "Mapping" : {
+        "MapType" : "BizOperation",
+        "TargetMetadataId" : "9ab3140d-971c-4489-bc50-2d19d08f9f17",
+        "TargetObjId" : "e30fec4d-0cb8-497d-9009-69c170275de9"
+      }
+    }, {
+      "ID" : "49c2c9f8-e719-4172-aee1-bbb04a2fbbb8",
+      "Code" : "pushData",
+      "Name" : "推送数据给scada",
+      "ComponentName" : "GCJMhqyGZZXWHs_frmpushDataVOActionController",
+      "Type" : "VMAction",
+      "ParameterCollection" : [ {
+        "ID" : "77b69356-10bb-460a-9731-aa844f7e33fe",
+        "ParamCode" : "mainId",
+        "ParamName" : "主表id",
+        "ParameterType" : "String",
+        "Assembly" : "mscorlib.dll",
+        "JavaClassName" : "java.lang.String",
+        "ClassName" : "System.String",
+        "ParamActualValue" : {
+          "Enable" : false,
+          "HasValue" : false,
+          "Value" : "",
+          "ValueType" : "Constant"
+        }
+      } ],
+      "ReturnValue" : {
+        "ID" : "",
+        "ParameterType" : "Custom",
+        "Assembly" : "mscorlib.dll",
+        "JavaClassName" : "void",
+        "ClassName" : "Void",
+        "Mode" : "OUT",
+        "ParamActualValue" : {
+          "Enable" : false,
+          "HasValue" : false,
+          "Value" : "",
+          "ValueType" : "Constant"
+        },
+        "IsVoidReturnType" : true
+      },
+      "ComponentEntityId" : "e519f94f-fe4b-46fb-8656-022363f61118"
+    } ],
+    "Mapping" : {
+      "MapType" : "BizEntity",
+      "TargetMetadataId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768",
+      "TargetObjId" : "44ba1714-b5c2-4218-8f5c-c875f4ac0768"
+    },
+    "ValueHelpConfigs" : [ {
+      "ElementID" : "GCJMHQYGZZXGL/momMomAssociatedArea_MomMomAssociatedArea_MomAreaName",
+      "HelperID" : "8f13d1cb-7265-4401-b246-f7038093f328",
+      "FilterExpression" : "",
+      "CustomizationInfo" : null,
+      "EnableCustomHelpAuth" : false,
+      "HelpExtend" : {
+        "BeforeHelp" : [ ]
+      }
+    } ],
+    "ExtendProperties" : { }
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYXTSJGCJM/bo-dgmomglhqyxtsjgcjm-front/metadata/components",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

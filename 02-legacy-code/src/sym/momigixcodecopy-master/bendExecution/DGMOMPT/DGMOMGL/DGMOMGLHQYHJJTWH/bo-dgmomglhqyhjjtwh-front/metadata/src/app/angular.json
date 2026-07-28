@@ -1,0 +1,165 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglhqyhjjtwh-front": {
+      "root": "projects/bo-dgmomglhqyhjjtwh-front/",
+      "sourceRoot": "projects/bo-dgmomglhqyhjjtwh-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglhqyhjjtwh-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglhqyhjjtwh-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglhqyhjjtwh-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1721615390486",
+            "tsConfig": "projects/bo-dgmomglhqyhjjtwh-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "welddiagramparam": {
+                "entry": "src/app/welddiagramparam/welddiagramparam.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "welddiagramparam"
+              },
+              "welddiagramparamwh": {
+                "entry": "src/app/welddiagramparamwh/welddiagramparamwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "welddiagramparamwh"
+              },
+              "sketchlibrary": {
+                "entry": "src/app/sketchlibrary/sketchlibrary.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "sketchlibrary"
+              },
+              "sketchlibrarywh": {
+                "entry": "src/app/sketchlibrarywh/sketchlibrarywh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "sketchlibrarywh"
+              },
+              "dgmomglhqyzpjttk": {
+                "entry": "src/app/dgmomglhqyzpjttk/dgmomglhqyzpjttk.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglhqyzpjttk"
+              },
+              "dgmomglhqyzpjtwh": {
+                "entry": "src/app/dgmomglhqyzpjtwh/dgmomglhqyzpjtwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglhqyzpjtwh"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/weldingCylinderDiagramMaintena/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/weldingCylinderDiagramMaintena/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparam/i18n": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparam/i18n",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparam/expressions": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparam/expressions",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparam/metadata": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparam",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparam/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparam/services",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparamwh/i18n": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparamwh/i18n",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparamwh/expressions": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparamwh/expressions",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparamwh/metadata": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparamwh",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/welddiagramparamwh/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhjjtwh-front/welddiagramparamwh/services",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrary/i18n": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrary/i18n",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrary/expressions": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrary/expressions",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrary/metadata": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrary",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrary/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrary/services",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrarywh/i18n": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrarywh/i18n",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrarywh/expressions": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrarywh/expressions",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrarywh/metadata": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrarywh",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/sketchlibrarywh/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhjjtwh-front/sketchlibrarywh/services",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjttk/i18n": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjttk/i18n",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjttk/expressions": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjttk/expressions",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjttk/metadata": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjttk",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjttk/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjttk/services",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjtwh/i18n": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjtwh/i18n",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjtwh/expressions": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjtwh/expressions",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjtwh/metadata": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjtwh",
+              "projects/bo-dgmomglhqyhjjtwh-front/src/app/dgmomglhqyzpjtwh/services/dist-rollup": "dist-rollup/bo-dgmomglhqyhjjtwh-front/dgmomglhqyzpjtwh/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1721615390486",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglhqyhjjtwh-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglhqyhjjtwh-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglhqyhjjtwh-front"
+}

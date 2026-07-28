@@ -1,0 +1,242 @@
+{
+  "Header" : {
+    "Code" : "gxtqqcz",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front",
+    "CertId" : null,
+    "Name" : "备料工序提前期材质",
+    "FileName" : "gxtqqcz.hlp",
+    "BizobjectID" : "67ea7515-dd9d-6934-9d9f-fa30c4fa4694",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "4fe53799-da58-4d93-adaf-f2eb96bc62a7",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "2e046c14-a7aa-481a-ac51-86504925f247",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front",
+      "Code" : "gxtqqcz_hlp",
+      "Name" : "备料工序提前期材质_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "67ea7515-dd9d-6934-9d9f-fa30c4fa4694"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "edb8910a-2b40-40b3-b075-36b825d014b1",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front",
+      "Code" : "gxtqqcz.hlp",
+      "Name" : "gxtqqcz.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "67ea7515-dd9d-6934-9d9f-fa30c4fa4694"
+    }
+  } ],
+  "Content" : {
+    "code" : "gxtqqcz",
+    "name" : "备料工序提前期材质",
+    "version" : "0.0.2",
+    "id" : "4fe53799-da58-4d93-adaf-f2eb96bc62a7",
+    "title" : "备料工序提前期材质",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momMaterialQuality",
+    "textFieldName" : "材质",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momMaterialQuality",
+        "title" : "材质",
+        "width" : 100,
+        "fieldPath" : "MomMaterialQuality",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momMaterialType",
+        "title" : "材料类型",
+        "width" : 100,
+        "fieldPath" : "MomMaterialType",
+        "fieldType" : "EnumType",
+        "supportSearch" : false,
+        "align" : "left",
+        "formatter" : {
+          "type" : "enum",
+          "options" : {
+            "data" : [ {
+              "name" : "合金钢",
+              "value" : "0"
+            }, {
+              "name" : "非合金钢",
+              "value" : "1"
+            } ],
+            "valueField" : "value",
+            "textField" : "name"
+          }
+        },
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momMaterialPage",
+        "title" : "材料分类",
+        "width" : 100,
+        "fieldPath" : "MomMaterialPage",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-back/metadata/be/DGMOMGLHQYCZGL.be",
+      "sourceName" : "材质管理",
+      "sourceId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLSYMGXTQQ/bo-dgmomglsymgxtqq-front/metadata/lookups/gxtqqcz_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMGXTQQ.DGMOMGLSYMGXTQQ.Front.Vo.gxtqqcz_hlp",
+      "voSourceId" : "2e046c14-a7aa-481a-ac51-86504925f247",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "entities" : [ {
+          "type" : {
+            "$type" : "EntityType",
+            "entities" : [ ],
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "id" : "d03e4c52-513a-4a6b-b1cf-b8d13e7d2dcb_ID",
+              "code" : "ID",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "label" : "id",
+              "originalId" : "d03e4c52-513a-4a6b-b1cf-b8d13e7d2dcb",
+              "name" : "主键",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialPage",
+              "id" : "9eb46137-cc39-4f81-ae41-7fae027a1661_MomMaterialPage",
+              "code" : "MomMaterialPage",
+              "bindingField" : "momMaterialPage",
+              "bindingPath" : "momMaterialPage",
+              "label" : "momMaterialPage",
+              "originalId" : "9eb46137-cc39-4f81-ae41-7fae027a1661",
+              "name" : "材料分类",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "type" : {
+                "$type" : "EnumType",
+                "enumValues" : [ {
+                  "name" : "合金钢",
+                  "value" : "0"
+                }, {
+                  "name" : "非合金钢",
+                  "value" : "1"
+                } ],
+                "valueType" : {
+                  "$type" : "StringType",
+                  "displayName" : "字符串",
+                  "length" : 255,
+                  "name" : "String"
+                }
+              },
+              "path" : "MomMaterialType",
+              "id" : "bb65f878-4538-4cf3-a923-9b51cb027362_MomMaterialType",
+              "code" : "MomMaterialType",
+              "bindingField" : "momMaterialType",
+              "bindingPath" : "momMaterialType",
+              "label" : "momMaterialType",
+              "originalId" : "bb65f878-4538-4cf3-a923-9b51cb027362",
+              "name" : "材料类型",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialQuality",
+              "id" : "21a6821d-0de5-4fad-95f8-8eca4ba079bc_MomMaterialQuality",
+              "code" : "MomMaterialQuality",
+              "bindingField" : "momMaterialQuality",
+              "bindingPath" : "momMaterialQuality",
+              "label" : "momMaterialQuality",
+              "originalId" : "21a6821d-0de5-4fad-95f8-8eca4ba079bc",
+              "name" : "材质",
+              "parentPath" : ""
+            } ],
+            "primary" : "id",
+            "displayName" : "材质管理",
+            "name" : "DGMOMGLHQYCZGL"
+          },
+          "id" : "b8cc5dd4-1f79-498f-bce5-8b9f1523b994",
+          "code" : "DGMOMGLHQYCZGL",
+          "label" : "dgmomglhqyczgls",
+          "name" : "材质管理"
+        } ],
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "sourceType" : "vo",
+        "id" : "2e046c14-a7aa-481a-ac51-86504925f247",
+        "code" : "gxtqqcz_hlp",
+        "variables" : [ ],
+        "sourceUri" : null,
+        "name" : "备料工序提前期材质_ViewObject"
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2024-01-31 17:34:41"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMGXTQQ/bo-dgmomglsymgxtqq-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

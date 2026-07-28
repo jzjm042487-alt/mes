@@ -1,0 +1,65 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYZPCNList_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYZPCN.DGMOMGLHQYZPCN.Front",
+    "CertId" : null,
+    "Name" : "装配产能列表_frm_Controller",
+    "FileName" : "DGMOMGLHQYZPCNList_frm_Controller.webcmp",
+    "BizobjectID" : "5102982f-8d62-d7ff-9bdf-d919f2b58263",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "02f291f6-ee65-4d0d-b27a-5b522f89fa0e",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "装配产能列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYZPCN/bo-dgmomglhqyzpcn-front/metadata/components/DGMOMGLHQYZPCNList_frm_Controller.ts",
+      "className" : "DGMOMGLHQYZPCNListFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLHQYZPCNList_frm_Controller",
+    "Id" : "02f291f6-ee65-4d0d-b27a-5b522f89fa0e",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "openEdit",
+      "Name" : "自定义编辑",
+      "Description" : "",
+      "Id" : "e87b7afe-abff-474e-9813-d6796f34eb2f",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "myedit",
+      "Name" : "自定义删除",
+      "Description" : "",
+      "Id" : "32adac17-c1af-4980-8707-4e6cdb3329bb",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLHQYZPCNListFrmControllerService",
+    "FormCode" : "DGMOMGLHQYZPCNList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYZPCN/bo-dgmomglhqyzpcn-front/metadata/components/DGMOMGLHQYZPCNList_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYZPCN/bo-dgmomglhqyzpcn-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLHQYZPCNList\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\n\\r\\n@Injectable()\\r\\nexport class DGMOMGLHQYZPCNListFrmControllerService {\\r\\n  constructor(\\r\\n    private commandService: CommandService,\\r\\n    private beActionService: BeActionService,\\r\\n    private messageService: FormMessageService,\\r\\n    private frameContext: FrameContext\\r\\n  ) { }\\r\\n  /**\\r\\n   * 自定义编辑\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  openEdit() {\\r\\n    let data = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).checkedRows;\\r\\n    if (data.length < 1) {\\r\\n      this.messageService.info(\\\"请选择数据后进行编辑!\\\")\\r\\n    } else {\\r\\n      let ids = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"data-grid-component\\\").viewModel.uiState['ids']//默认选中的ids\\r\\n      this.frameContext.viewModel.uiState['dgids'] = ids.join(\\\"','\\\");\\r\\n      this.commandService.execute(\\\"rootviewmodelopenDialog2\\\")\\r\\n    }\\r\\n  }\\r\\n\\r\\n  /**\\r\\n*自定义删除\\r\\n* @remarks \\r\\n* @returns \\r\\n*/\\r\\n  myedit() {\\r\\n    // console.log(66)\\r\\n    //调用系统保存方法\\r\\n    this.commandService.execute(\\\"RemoveRows1\\\").subscribe(() => {\\r\\n      const repository = this.frameContext.repository as BefRepository<any>;\\r\\n      const requestInfo = repository.restService.buildRequestInfo();\\r\\n      //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n      const actionUri = 'pushingdata';//推送数据\\r\\n      const body = {\\r\\n        requestInfo: requestInfo\\r\\n      }\\r\\n      const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n      action$.subscribe(() => {\\r\\n        this.frameContext.repository.updateById('').subscribe(() => {\\r\\n            this.commandService.execute(\\\"Load1\\\")\\r\\n        })\\r\\n      })\\r\\n    });\\r\\n  }\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

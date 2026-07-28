@@ -1,0 +1,363 @@
+{
+  "Header" : {
+    "Code" : "CZGLHelp",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front",
+    "CertId" : null,
+    "Name" : "材质管理帮助",
+    "FileName" : "CZGLHelp.hlp",
+    "BizobjectID" : "7537d44a-c3b7-86bb-8dbe-7d812c3a728b",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "19552d86-845d-41b7-8805-8e15a1d55f1e",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "f986acc2-70dd-4e9f-b647-ee2d1ad9a868",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front",
+      "Code" : "CZGLHelp_hlp",
+      "Name" : "材质管理帮助_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "7537d44a-c3b7-86bb-8dbe-7d812c3a728b"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "2e9c98e3-9100-4889-ba98-84d5fc5f9eee",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front",
+      "Code" : "CZGLHelp.hlp",
+      "Name" : "CZGLHelp.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "7537d44a-c3b7-86bb-8dbe-7d812c3a728b"
+    }
+  } ],
+  "Content" : {
+    "code" : "CZGLHelp",
+    "name" : "材质管理帮助",
+    "version" : "0.0.2",
+    "id" : "19552d86-845d-41b7-8805-8e15a1d55f1e",
+    "title" : "材质管理帮助",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momMaterialQuality",
+    "textFieldName" : "材质",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momMaterialQuality",
+        "title" : "材质",
+        "width" : 100,
+        "fieldPath" : "MomMaterialQuality",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-back/metadata/be/DGMOMGLHQYCZGL.be",
+      "sourceName" : "材质管理",
+      "sourceId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-front/metadata/lookups/CZGLHelp_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front.Vo.CZGLHelp_hlp",
+      "voSourceId" : "f986acc2-70dd-4e9f-b647-ee2d1ad9a868",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "name" : "材质管理帮助_ViewObject",
+        "id" : "00369de5-80a3-4cc2-ba4b-27a6c6109438",
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "sourceType" : "vo",
+        "code" : "CZGLHelp_hlp",
+        "sourceUri" : null,
+        "variables" : [ ],
+        "entities" : [ {
+          "name" : "材质管理",
+          "id" : "605e8395-e807-4ceb-9ba4-c4e2a92e2d73",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "e60370a3-0d4f-4d8a-93c6-05a508122ad5",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "code" : "ID",
+              "label" : "id",
+              "bindingPath" : "id",
+              "bindingField" : "id",
+              "originalId" : "e60370a3-0d4f-4d8a-93c6-05a508122ad5"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "材料分类",
+              "id" : "3d171275-2393-4494-b738-bee7a03593f2",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialPage",
+              "code" : "MomMaterialPage",
+              "label" : "momMaterialPage",
+              "bindingPath" : "momMaterialPage",
+              "bindingField" : "momMaterialPage",
+              "originalId" : "3d171275-2393-4494-b738-bee7a03593f2"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "材料类型",
+              "id" : "f8a8ed71-08f8-4f6e-adc0-2b775ac4c58b",
+              "type" : {
+                "$type" : "EnumType",
+                "enumValues" : [ {
+                  "name" : "合金钢",
+                  "value" : "0"
+                }, {
+                  "name" : "非合金钢",
+                  "value" : "1"
+                } ],
+                "valueType" : {
+                  "$type" : "StringType",
+                  "displayName" : "字符串",
+                  "length" : 255,
+                  "name" : "String"
+                }
+              },
+              "path" : "MomMaterialType",
+              "code" : "MomMaterialType",
+              "label" : "momMaterialType",
+              "bindingPath" : "momMaterialType",
+              "bindingField" : "momMaterialType",
+              "originalId" : "f8a8ed71-08f8-4f6e-adc0-2b775ac4c58b"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "材质",
+              "id" : "0ad3aeea-fedf-4ef2-8d46-0e153beb7af2",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialQuality",
+              "code" : "MomMaterialQuality",
+              "label" : "momMaterialQuality",
+              "bindingPath" : "momMaterialQuality",
+              "bindingField" : "momMaterialQuality",
+              "originalId" : "0ad3aeea-fedf-4ef2-8d46-0e153beb7af2"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "所属车间",
+              "id" : "502f37c3-7635-4a72-a9a3-9fceb5b8f141",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "所属车间",
+                  "id" : "96bf998a-63b6-46c9-b699-100fe258d61e",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWorkshop.MomWorkshop",
+                  "code" : "MomWorkshop",
+                  "label" : "momWorkshop",
+                  "bindingPath" : "momWorkshop.momWorkshop",
+                  "bindingField" : "momWorkshop",
+                  "originalId" : "96bf998a-63b6-46c9-b699-100fe258d61e"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "1a0d9614-e776-4ae5-b62f-e9cbe412e4ed",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWorkshop.MomWorkshop_ID",
+                  "code" : "ID",
+                  "label" : "momWorkshop_ID",
+                  "bindingPath" : "momWorkshop.momWorkshop_ID",
+                  "bindingField" : "momWorkshop_MomWorkshop_ID",
+                  "originalId" : "1a0d9614-e776-4ae5-b62f-e9cbe412e4ed"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "工厂名称",
+                  "id" : "9f231205-a020-4af3-b166-f6ed871fae93",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWorkshop.MomWorkshop_MomFactoryName",
+                  "code" : "MomFactoryName",
+                  "label" : "momWorkshop_MomFactoryName",
+                  "bindingPath" : "momWorkshop.momWorkshop_MomFactoryName",
+                  "bindingField" : "momWorkshop_MomWorkshop_MomFactoryName",
+                  "originalId" : "9f231205-a020-4af3-b166-f6ed871fae93"
+                } ],
+                "entities" : [ ],
+                "primary" : "momWorkshop"
+              },
+              "path" : "MomWorkshop",
+              "code" : "MomWorkshop",
+              "label" : "momWorkshop",
+              "bindingPath" : "momWorkshop",
+              "bindingField" : "momWorkshop",
+              "originalId" : "502f37c3-7635-4a72-a9a3-9fceb5b8f141"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "牌号",
+              "id" : "a3b90911-5023-46a1-83d4-0d43d02d0062",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMark",
+              "code" : "MomMark",
+              "label" : "momMark",
+              "bindingPath" : "momMark",
+              "bindingField" : "momMark",
+              "originalId" : "a3b90911-5023-46a1-83d4-0d43d02d0062"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "规格",
+              "id" : "58446633-8697-400b-a8ec-39b86041b3bb",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomSpecifiCations",
+              "code" : "MomSpecifiCations",
+              "label" : "momSpecifiCations",
+              "bindingPath" : "momSpecifiCations",
+              "bindingField" : "momSpecifiCations",
+              "originalId" : "58446633-8697-400b-a8ec-39b86041b3bb"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "坡口",
+              "id" : "3cef939d-5032-4bcc-b149-1032904f9e76",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomGroove",
+              "code" : "MomGroove",
+              "label" : "momGroove",
+              "bindingPath" : "momGroove",
+              "bindingField" : "momGroove",
+              "originalId" : "3cef939d-5032-4bcc-b149-1032904f9e76"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "是否硬度检测",
+              "id" : "6bccd040-4130-432b-bf43-4e7885bb6690",
+              "type" : {
+                "$type" : "EnumType",
+                "enumValues" : [ {
+                  "name" : "否",
+                  "value" : "0"
+                }, {
+                  "name" : "是",
+                  "value" : "1"
+                } ],
+                "valueType" : {
+                  "$type" : "StringType",
+                  "displayName" : "字符串",
+                  "length" : 36,
+                  "name" : "String"
+                }
+              },
+              "path" : "MomIsYDCheck",
+              "code" : "MomIsYDCheck",
+              "label" : "momIsYDCheck",
+              "bindingPath" : "momIsYDCheck",
+              "bindingField" : "momIsYDCheck",
+              "originalId" : "6bccd040-4130-432b-bf43-4e7885bb6690"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "硬度值上限",
+              "id" : "ff5b5fe8-bc0d-477d-a46f-02cac8e40b72",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 2
+              },
+              "path" : "MomHardnessTop",
+              "code" : "MomHardnessTop",
+              "label" : "momHardnessTop",
+              "bindingPath" : "momHardnessTop",
+              "bindingField" : "momHardnessTop",
+              "originalId" : "ff5b5fe8-bc0d-477d-a46f-02cac8e40b72"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "硬度值下限",
+              "id" : "678b658e-ba50-4b0a-935c-720098d2ea6f",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 2
+              },
+              "path" : "MomHardnessBot",
+              "code" : "MomHardnessBot",
+              "label" : "momHardnessBot",
+              "bindingPath" : "momHardnessBot",
+              "bindingField" : "momHardnessBot",
+              "originalId" : "678b658e-ba50-4b0a-935c-720098d2ea6f"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "硬度补偿值",
+              "id" : "14ae5f47-8de3-4272-8b9a-1d81944039f5",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 2
+              },
+              "path" : "MomHardnessBc",
+              "code" : "MomHardnessBc",
+              "label" : "momHardnessBc",
+              "bindingPath" : "momHardnessBc",
+              "bindingField" : "momHardnessBc",
+              "originalId" : "14ae5f47-8de3-4272-8b9a-1d81944039f5"
+            } ],
+            "entities" : [ ],
+            "primary" : "id",
+            "displayName" : "材质管理",
+            "name" : "DGMOMGLHQYCZGL"
+          },
+          "code" : "DGMOMGLHQYCZGL",
+          "label" : "dgmomglhqyczgls"
+        } ]
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2025-02-11 16:21:29"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

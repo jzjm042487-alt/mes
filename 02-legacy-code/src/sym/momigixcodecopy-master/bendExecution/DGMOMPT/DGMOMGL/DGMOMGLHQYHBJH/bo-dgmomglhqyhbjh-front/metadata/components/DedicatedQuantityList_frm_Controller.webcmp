@@ -1,0 +1,83 @@
+{
+  "Header" : {
+    "Code" : "DedicatedQuantityList_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYHBJH.DGMOMGLHQYHBJH.Front",
+    "CertId" : null,
+    "Name" : "专用数量列表_frm_Controller",
+    "FileName" : "DedicatedQuantityList_frm_Controller.webcmp",
+    "BizobjectID" : "729a2816-3d1f-6da3-8177-869f7b92cb05",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "333d056b-905d-4da0-9b1b-63e313a4e5ca",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "专用数量列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHBJH/bo-dgmomglhqyhbjh-front/metadata/components/DedicatedQuantityList_frm_Controller.ts",
+      "className" : "DedicatedQuantityListFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DedicatedQuantityList_frm_Controller",
+    "Id" : "333d056b-905d-4da0-9b1b-63e313a4e5ca",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "init",
+      "Name" : "init",
+      "Description" : "",
+      "Id" : "fa2f2de1-b248-40d3-b129-0d69cb9b5bb5",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "method1",
+      "Name" : "验证是否多选",
+      "Description" : "",
+      "Id" : "14b1d753-8b9a-47a3-b2ba-d513805cda93",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "5370637a-26ef-45ab-a10d-17126bdb6c27",
+        "IsRetVal" : true
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DedicatedQuantityListFrmControllerService",
+    "FormCode" : "DedicatedQuantityList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHBJH/bo-dgmomglhqyhbjh-front/metadata/components/DedicatedQuantityList_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYHBJH/bo-dgmomglhqyhbjh-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DedicatedQuantityList\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService, ListDataService } from '@farris/command-services';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\n// import { filter } from '@progress/kendo-data-query/dist/npm/transducers';\\r\\n@Injectable()\\r\\nexport class DedicatedQuantityListFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext,\\r\\n    private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private listDataService: ListDataService,\\r\\n    private appContext: AppContext) { }\\r\\n  /**\\r\\n  *init\\r\\n  * @remarks \\r\\n  * @returns \\r\\n  */\\r\\n  init() {\\r\\n    // this.commandService.execute(\\\"Filter1\\\")\\r\\n    let gh = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\").viewModel.uiState[\\\"gh\\\"];\\r\\n    let bjth = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\").viewModel.uiState[\\\"bjth\\\"];\\r\\n    let ckId = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\").viewModel.uiState[\\\"ckid\\\"];\\r\\n    let wlId = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\").viewModel.uiState[\\\"wlid\\\"];\\r\\n    const uiState = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\")['uiState'];\\r\\n    // var originalFilter = uiState['originalFilterConditionList']; //页面有筛选条件时\\r\\n    var originalFilter = \\\"[]\\\"; //页面没有筛选条件时\\r\\n    // console.log(\\\"初始化\\\", gh,bjth,ckId, wlId, uiState, originalFilter)\\r\\n\\r\\n    let filter:any,filter2:any,filter3:any, filter4:any;\\r\\n    var finalFilters = \\\"\\\";//json格式\\r\\n    var sort = \\\"\\\";\\r\\n    //根据上一个页面的部件图号自己组织过滤条件\\r\\n    if (ckId !== \\\"\\\" && wlId != \\\"\\\") {\\r\\n      filter = { \\\"filterField\\\": \\\"CkId\\\", \\\"value\\\": ckId, \\\"lbracket\\\": \\\"\\\", \\\"rbracket\\\": \\\"\\\", \\\"expresstype\\\": 0, \\\"compare\\\": 0, \\\"relation\\\": 0 },\\r\\n        filter2 = { \\\"filterField\\\": \\\"WlId\\\", \\\"value\\\": wlId, \\\"lbracket\\\": \\\"\\\", \\\"rbracket\\\": \\\"\\\", \\\"expresstype\\\": 0, \\\"compare\\\": 0, \\\"relation\\\": 0 },\\r\\n        filter3 = { \\\"filterField\\\": \\\"Gh\\\", \\\"value\\\": gh, \\\"lbracket\\\": \\\"\\\", \\\"rbracket\\\": \\\"\\\", \\\"expresstype\\\": 0, \\\"compare\\\": 0, \\\"relation\\\": 0 },\\r\\n        filter4 = { \\\"filterField\\\": \\\"Bjth\\\", \\\"value\\\": bjth, \\\"lbracket\\\": \\\"\\\", \\\"rbracket\\\": \\\"\\\", \\\"expresstype\\\": 0, \\\"compare\\\": 0, \\\"relation\\\": 0 }\\r\\n    }\\r\\n    //组织筛选方案过滤条件\\r\\n    if (originalFilter !== \\\"\\\" && originalFilter !== \\\"[]\\\") {\\r\\n      var queryString = JSON.parse(originalFilter);\\r\\n      queryString.push(filter, filter2,filter3,filter4);\\r\\n      finalFilters = JSON.stringify(queryString);\\r\\n      // console.log(\\\"111\\\",finalFilters)\\r\\n\\r\\n    }\\r\\n    else {\\r\\n      finalFilters = '[' + JSON.stringify(filter) + ',' + JSON.stringify(filter2)+',' + JSON.stringify(filter3) + ',' + JSON.stringify(filter4)  +']';\\r\\n      // console.log(\\\"222\\\",finalFilters)\\r\\n\\r\\n    }\\r\\n    // return this.listDataService.filter(finalFilters, sort);\\r\\n    // #将分页参数加上\\r\\n    let pagesize = this.frameContext.bindingData.pagingInfo.pageSize;\\r\\n    let pageIndex = this.frameContext.bindingData.pagingInfo.pageIndex;\\r\\n    // console.log(\\\"pagesize\\\",pagesize,\\\"pageIndex\\\",pageIndex)\\r\\n\\r\\n    return this.listDataService.query(finalFilters, sort, pagesize, pageIndex);\\r\\n  }\\r\\n  /**\\r\\n    * 验证是否多选\\r\\n    * @remarks \\r\\n    * @returns \\r\\n    */\\r\\n  method1(): any {\\r\\n    //获取主表的选中状态\\r\\n\\r\\n\\r\\n    const datagrids = this.frameContext.appContext.componentManager.get(['DedicatedQuantityList-wl7b-component_dedicatedquantitylist_data-grid-component', 'dataGrid']);\\r\\n    // console.log(\\\"所有选中的数据\\\", datagrids[\\\"checkeds\\\"])\\r\\n    if (datagrids[\\\"checkeds\\\"].length < 1) {\\r\\n      return this.messageService.error(\\\"请选择数据!\\\")\\r\\n    } else if (datagrids[\\\"checkeds\\\"].length > 1) {\\r\\n      return this.messageService.error(\\\"一次只能操作一条数据\\\")\\r\\n    } else {\\r\\n      //赋值页面的变量\\r\\n      this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\")['uiState']['seldata']=datagrids[\\\"checkeds\\\"];\\r\\n    // console.log(\\\"选中的数据\\\",this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\")['uiState']['seldata'])\\r\\n\\r\\n      //调用对应的方法\\r\\n      this.commandService.execute(\\\"rootviewmodelClose1\\\")//,\\\"DedicatedQuantityList-wl7b-component_dedicatedquantitylist_root-component\\\"\\r\\n    }\\r\\n  }\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

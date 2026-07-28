@@ -1,0 +1,193 @@
+/* 弹性布局 */
+.fx {
+  display: flex;
+}
+
+.fx-c-c {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fx-e-c {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.fx-a-c {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.fx-b-c {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fx-s-c {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+
+.fx-c-s {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+
+.fx-e-s {
+  display: flex;
+  justify-content: flex-end;
+  align-items: start;
+}
+
+.fx-b-s {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.fx-b-e {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.fx-s-s {
+  display: flex;
+  justify-content: start;
+  align-items: start;
+}
+
+.fx-warp {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.fx-evenly {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.fx-around {
+  display: flex;
+  justify-content: space-around;
+}
+
+.fx-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.fx-fill {
+  flex: 1 1 0;
+}
+
+.red {
+  color: #ff7070 !important;
+}
+
+
+.blue {
+  color: #409eff !important;
+}
+
+.grey {
+  color: #8f8f8f !important;
+  background-color: #ededed !important;
+}
+
+/* 背景色 #67c23a1f ,'#409eff1f', '#ab22ca1f', */
+.bg-green {
+  background-color: #67c23a1f !important;
+}
+.bg-blue {
+  background-color: #409eff1f !important;
+}
+
+.bg-red {
+  background-color: #ee3f4d1f !important;
+}
+.bg-orange {
+  background-color: #f7ca88ef !important;
+}
+
+/* vue自带样式 */
+:root {
+  line-height: 1.5;
+  font-weight: 400;
+
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  width: 100% !important;/* 防止弹窗出现后挤压body */
+  min-width: 320px;
+  min-height: 100vh;  
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Helvetica Neue",Helvetica,Arial,sans-serif;
+  font-weight: 400;
+  line-height: 1.4286;
+  color: rgba(0,0,0,.85);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+ul,li{
+  list-style-type: none;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.card {
+  padding: 2em;
+}
+
+#VueApp{
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  transition-duration: .6s;
+  transition-timing-function: ease;
+  transition-property: height;
+}

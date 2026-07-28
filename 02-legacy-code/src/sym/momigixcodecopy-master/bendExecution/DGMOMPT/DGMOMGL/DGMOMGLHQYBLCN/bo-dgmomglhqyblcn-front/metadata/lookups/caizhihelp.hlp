@@ -1,0 +1,164 @@
+{
+  "Header" : {
+    "Code" : "caizhihelp",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBLCN.DGMOMGLHQYBLCN.Front",
+    "CertId" : null,
+    "Name" : "材质帮助备料产能用",
+    "FileName" : "caizhihelp.hlp",
+    "BizobjectID" : "3d49f822-2753-2804-9f51-8ed4389c26cd",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "93ac746c-2469-44e4-bd13-f0bab51814be",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "d0e528f6-476c-4fca-8436-8e49d5e76800",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBLCN.DGMOMGLHQYBLCN.Front",
+      "Code" : "caizhihelp_hlp",
+      "Name" : "材质帮助备料产能用_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "3d49f822-2753-2804-9f51-8ed4389c26cd"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "08a42918-4224-4b26-8525-1ac0b3e7198f",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBLCN.DGMOMGLHQYBLCN.Front",
+      "Code" : "caizhihelp.hlp",
+      "Name" : "caizhihelp.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "3d49f822-2753-2804-9f51-8ed4389c26cd"
+    }
+  } ],
+  "Content" : {
+    "code" : "caizhihelp",
+    "name" : "材质帮助备料产能用",
+    "version" : "0.0.2",
+    "id" : "93ac746c-2469-44e4-bd13-f0bab51814be",
+    "title" : "材质帮助备料产能用",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momMaterialQuality",
+    "textFieldName" : "材质",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momMaterialQuality",
+        "title" : "材质",
+        "width" : 100,
+        "fieldPath" : "MomMaterialQuality",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-back/metadata/be/DGMOMGLHQYCZGL.be",
+      "sourceName" : "材质管理",
+      "sourceId" : "fffe22d5-f1ce-43d5-be98-e8fb5d4164d5",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYBLCN/bo-dgmomglhqyblcn-front/metadata/lookups/caizhihelp_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYBLCN.DGMOMGLHQYBLCN.Front.Vo.caizhihelp_hlp",
+      "voSourceId" : "d0e528f6-476c-4fca-8436-8e49d5e76800",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "name" : "材质帮助备料产能用_ViewObject",
+        "id" : "d0e528f6-476c-4fca-8436-8e49d5e76800",
+        "variables" : [ ],
+        "entities" : [ {
+          "name" : "材质管理",
+          "id" : "bf0e107e-cd28-4968-a568-5e90908d58e1",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "fcb5fdf1-3637-4240-98c8-388f0aa6f66b_ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "code" : "ID",
+              "label" : "id",
+              "originalId" : "fcb5fdf1-3637-4240-98c8-388f0aa6f66b",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "材质",
+              "id" : "3896b6f1-345a-42df-92cd-4227e6cabf9c_MomMaterialQuality",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialQuality",
+              "code" : "MomMaterialQuality",
+              "label" : "momMaterialQuality",
+              "originalId" : "3896b6f1-345a-42df-92cd-4227e6cabf9c",
+              "bindingField" : "momMaterialQuality",
+              "bindingPath" : "momMaterialQuality",
+              "parentPath" : ""
+            } ],
+            "entities" : [ ],
+            "primary" : "id",
+            "name" : "DGMOMGLHQYCZGL",
+            "displayName" : "材质管理"
+          },
+          "code" : "DGMOMGLHQYCZGL",
+          "label" : "dgmomglhqyczgls"
+        } ],
+        "code" : "caizhihelp_hlp",
+        "sourceType" : "vo",
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "sourceUri" : null
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2024-01-11 18:01:08"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYBLCN/bo-dgmomglhqyblcn-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

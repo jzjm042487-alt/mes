@@ -1,0 +1,54 @@
+{
+  "Header" : {
+    "Code" : "ybcnjcsjlist_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGCN.DGMOMGLHQYWGCN.Front",
+    "CertId" : null,
+    "Name" : "油包产能列表_frm_Controller",
+    "FileName" : "ybcnjcsjlist_frm_Controller.webcmp",
+    "BizobjectID" : "65859c32-879c-69c2-aecc-6333311d58f8",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "f47eb986-fd93-4cd1-8ea5-2fec470dfa40",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "油包产能列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGCN/bo-dgmomglhqywgcn-front/metadata/components/ybcnjcsjlist_frm_Controller.ts",
+      "className" : "YbcnjcsjlistFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "ybcnjcsjlist_frm_Controller",
+    "Id" : "f47eb986-fd93-4cd1-8ea5-2fec470dfa40",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "openEdit",
+      "Name" : "自定义编辑",
+      "Description" : "",
+      "Id" : "4f5863a6-395e-4abd-b0e1-e6c1260b4a29",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "YbcnjcsjlistFrmControllerService",
+    "FormCode" : "ybcnjcsjlist",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGCN/bo-dgmomglhqywgcn-front/metadata/components/ybcnjcsjlist_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGCN/bo-dgmomglhqywgcn-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"ybcnjcsjlist\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\n\\r\\n@Injectable()\\r\\nexport class YbcnjcsjlistFrmControllerService {\\r\\n  constructor(\\r\\n    private commandService: CommandService,\\r\\n    private beActionService: BeActionService,\\r\\n    private messageService: FormMessageService,\\r\\n    private frameContext: FrameContext\\r\\n  ) { }\\r\\n  /**\\r\\n   * 自定义编辑\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  openEdit() {\\r\\n    let data = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).checkedRows;\\r\\n    if (data.length < 1) {\\r\\n      this.messageService.info(\\\"请选择数据后进行编辑!\\\")\\r\\n    } else {\\r\\n      let ids = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"data-grid-component\\\").viewModel.uiState['ids']//默认选中的ids\\r\\n      this.frameContext.viewModel.uiState['dgids'] = ids.join(\\\"','\\\");\\r\\n      this.commandService.execute(\\\"rootviewmodelopenDialog2\\\")\\r\\n    }\\r\\n  }\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

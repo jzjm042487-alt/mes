@@ -1,0 +1,221 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglhqysczxbzbg-front": {
+      "root": "projects/bo-dgmomglhqysczxbzbg-front/",
+      "sourceRoot": "projects/bo-dgmomglhqysczxbzbg-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglhqysczxbzbg-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglhqysczxbzbg-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglhqysczxbzbg-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1760595686269",
+            "tsConfig": "projects/bo-dgmomglhqysczxbzbg-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "hqyreportwindow": {
+                "entry": "src/app/hqyreportwindow/hqyreportwindow.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "hqyreportwindow"
+              },
+              "hqyreportwork": {
+                "entry": "src/app/hqyreportwork/hqyreportwork.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "hqyreportwork"
+              },
+              "momreportingequipment": {
+                "entry": "src/app/momreportingequipment/momreportingequipment.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "momreportingequipment"
+              },
+              "reportdevicecon": {
+                "entry": "src/app/reportdevicecon/reportdevicecon.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "reportdevicecon"
+              },
+              "reportdevicewin": {
+                "entry": "src/app/reportdevicewin/reportdevicewin.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "reportdevicewin"
+              },
+              "selectreportuser": {
+                "entry": "src/app/selectreportuser/selectreportuser.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "selectreportuser"
+              },
+              "majorprocessmanagementlist": {
+                "entry": "src/app/majorprocessmanagementlist/majorprocessmanagementlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "majorprocessmanagementlist"
+              },
+              "gstzlist": {
+                "entry": "src/app/gstzlist/gstzlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gstzlist"
+              },
+              "gstzwh": {
+                "entry": "src/app/gstzwh/gstzwh.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gstzwh"
+              },
+              "gstzshlist": {
+                "entry": "src/app/gstzshlist/gstzshlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gstzshlist"
+              },
+              "gsshlist": {
+                "entry": "src/app/gsshlist/gsshlist.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "gsshlist"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/reportingWork/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/reportingWork/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwindow/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwindow/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwindow/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwindow/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwindow/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwindow/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwindow/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwindow",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwindow/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwindow/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwork/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwork/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwork/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwork/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwork/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwork/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwork/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwork",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/hqyreportwork/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/hqyreportwork/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/momreportingequipment/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/momreportingequipment/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/momreportingequipment/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/momreportingequipment/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/momreportingequipment/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/momreportingequipment/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/momreportingequipment/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/momreportingequipment",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/momreportingequipment/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/momreportingequipment/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicecon/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicecon/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicecon/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicecon/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicecon/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicecon/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicecon/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicecon",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicecon/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicecon/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicewin/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicewin/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicewin/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicewin/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicewin/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicewin/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicewin/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicewin",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/reportdevicewin/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/reportdevicewin/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/selectreportuser/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/selectreportuser/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/selectreportuser/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/selectreportuser/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/selectreportuser/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/selectreportuser/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/selectreportuser/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/selectreportuser",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/selectreportuser/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/selectreportuser/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/majorprocessmanagementlist/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/majorprocessmanagementlist/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/majorprocessmanagementlist/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/majorprocessmanagementlist/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/majorprocessmanagementlist/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/majorprocessmanagementlist/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/majorprocessmanagementlist/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/majorprocessmanagementlist",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/majorprocessmanagementlist/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/majorprocessmanagementlist/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzlist/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzlist/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzlist/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzlist/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzlist/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzlist/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzlist/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzlist",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzlist/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzlist/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzwh/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzwh/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzwh/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzwh/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzwh/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzwh/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzwh/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzwh",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzwh/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzwh/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzshlist/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzshlist/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzshlist/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzshlist/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzshlist/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzshlist/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzshlist/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzshlist",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gstzshlist/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gstzshlist/services",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gsshlist/i18n": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gsshlist/i18n",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gsshlist/expressions": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gsshlist/expressions",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gsshlist/viewrules": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gsshlist/viewrules",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gsshlist/metadata": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gsshlist",
+              "projects/bo-dgmomglhqysczxbzbg-front/src/app/gsshlist/services/dist-rollup": "dist-rollup/bo-dgmomglhqysczxbzbg-front/gsshlist/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1760595686270",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglhqysczxbzbg-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglhqysczxbzbg-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglhqysczxbzbg-front"
+}

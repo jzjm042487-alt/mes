@@ -1,0 +1,222 @@
+/* 由于框架生成的HTML不受局部（scoped）样式控制，所以写在单独的CSS文件中 */
+/* 1.Web端 =================================================================================*/
+/* 图标按钮 */
+.btn-icon {
+  border: 1px solid #EFEFEF;
+  border-radius: 3px;
+  width: calc(1.5rem + .125rem);
+  height: calc(1.5rem + .125rem);
+  text-align: center;
+  line-height: 20px;
+  box-shadow: 0 2px 6px 0 rgba(31, 35, 41, .06);
+}
+
+.fx-group .btn {
+  margin-left: 8px;
+}
+
+/* 搜索栏 */
+.header-search {
+  margin: 0;
+  border-radius: 2px;
+  background: #fff;
+  padding: 1.025rem .875rem .125rem;
+  padding-bottom: 10px;
+  border: 1px solid rgba(57, 66, 100, .08);
+}
+
+/* 表头图标 */
+.f-title-icon {
+  padding: 3px 6px;
+  border-radius: 5px;
+  margin-right: 8px;
+}
+
+/* 表格 */
+.main-table {
+  background: #fff;
+  box-shadow: 2px 2px 6px 4px rgba(57, 66, 100, .08);
+  border-radius: 10px;
+  margin: .5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 鼠标悬浮 */
+.hover-row>td{
+  cursor: pointer;
+  background-color: #ECFAFD !important;
+  transition: background-color .1s ease-in;
+}
+/* 行选中 */
+.el-table tr.select-bg >td {
+  background-color:#D8F3F7 !important;
+}
+.el-scrollbar__view{
+  width: 100%;
+}
+
+.table-header {
+  padding: 12px 14px;
+}
+
+.table-body {
+  padding: 12px 14px 14px 14px;
+  overflow: hidden;
+}
+
+.table-row {
+  line-height: 1.25;
+}
+
+/* 行内边距 */
+.el-table .el-table__cell {
+  padding: 3px 0;
+  color: rgba(0,0,0,.75);
+  font-size: .8125rem;
+}
+
+.cell {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* 表头 */
+th .cell::after {
+  content: '';
+  height: 77%;
+  position: absolute;
+  top: 13%;
+  right: 0;
+  border-right: 1px solid #cecece;
+}
+
+.el-table__header-wrapper {
+  background-color: var(--el-color-info-light-9);
+}
+
+/* 分页器 */
+.el-pagination {
+  justify-content: end;
+}
+
+
+/* 空状态 */
+.el-table__empty-text {
+  /* padding-top: 100px;
+  min-height: 120px;
+  background-image: url(@/assets/imgs/table-norecords.png); */
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: center;
+}
+
+#page-main {
+  border-radius: 10px;
+}
+
+/* body容器高度 */
+.body-bg{
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+}
+.web-body-bg{
+  width: 100%;
+  height: 100vh;
+  background-color: #fff;
+}
+/* 弹窗按钮组 */
+.dialog-btns{
+  padding-top: 13px;
+}
+/* 表单项 */
+.v-form .el-form-item>.el-form-item__label{
+  color: #000000D9;
+  font-size: 13px;
+}
+
+/* 2.app端 =================================================================================*/
+/* 列表只滚动列表栏 */
+.fill-tabs{
+  height: 100%;
+}
+.fill-tabs .el-tabs__content{
+  height: 100%;
+}
+.fill-tabs .el-tab-pane{
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+}
+/* 搜索栏 */
+.aside-search {
+  width: 100%;
+  padding-left: 5px;
+  padding-right: 5px;
+
+  background-color: #fff;
+  padding-bottom: 10px;
+  box-shadow: 2px 2px 4px 0 rgba(57, 66, 100, .08);
+}
+.fill-tabs .el-tab-pane.no-search{
+  padding: 0;/*无搜索框*/
+}
+.fill-tabs .el-tab-pane.dbl-search{
+  padding-top: 82px;/*两行搜索框*/
+}
+.fill-tabs .el-tab-pane.dbl-search .aside-search{
+  height: 82px;
+}
+.fill-tabs .el-tab-pane.dbl-search{
+  padding-top: 82px;/*两行搜索框*/
+}
+/* 卡片样式设置 */
+.card-box .el-descriptions .el-descriptions__body {
+  background-color: transparent;
+  padding: 20px;
+  padding-bottom: 0;
+}
+/* green */
+.card-box .el-card.green .el-card__body{
+  background-color: #fff;
+}
+
+/* 抽屉弹窗 */
+.select-drawer .el-drawer__header{
+  display: none;
+}
+/* 头部 */
+.small-modal .el-drawer__header{
+  margin-bottom: 0;
+  border: 1px solid rgba(57, 66, 100, .1);
+  padding:10px 0 10px 68px;
+  color: #333;
+  box-shadow: var(--el-box-shadow-light);
+}
+/* 底部 */
+.small-modal .el-drawer__footer{
+  box-shadow: var(--el-box-shadow-light);
+  border-top: 1px solid rgba(57, 66, 100, .1);
+  padding-top: 0;
+}
+.bgcolor{
+background-color: #007bffec;
+color: #fff;
+}
+/* 悬浮球 这些样式加到全局css*/
+
+.van-floating-bubble{
+  width: 40px;
+  height: 40px;
+  background-color: rgba(214, 217, 221,0.8);
+  opacity: 0.8;
+  overflow: visible;
+}
+.van-floating-bubble-act{
+  background-color: rgba(64, 158, 255,1);
+  opacity: 0.8;
+}
+.close-anima{display:none}

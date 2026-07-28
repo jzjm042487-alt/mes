@@ -1,0 +1,54 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLSYMBZGLGLYHForm_frm_ActEmployeeCmp",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSYMBZGL.DGMOMGLHQYSYMBZGL.Front",
+    "CertId" : null,
+    "Name" : "班组管理关联用户表单_frm_已选择项用户的显示在穿梭框的右侧",
+    "FileName" : "DGMOMGLSYMBZGLGLYHForm_frm_ActEmployeeCmp.webcmp",
+    "BizobjectID" : "48ad40ac-bad5-bfdc-b9aa-a8bc0864dc39",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "31179644-9226-4cd4-911c-cb3b16811e8b",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "班组管理关联用户表单_frm_已选择项用户的显示在穿梭框的右侧",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components/DGMOMGLSYMBZGLGLYHForm_frm_ActEmployeeCmp.ts",
+      "className" : "DGMOMGLSYMBZGLGLYHFormFrmActEmployeeCmpService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLSYMBZGLGLYHForm_frm_ActEmployeeCmp",
+    "Id" : "31179644-9226-4cd4-911c-cb3b16811e8b",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "initSelectids",
+      "Name" : "右侧回显",
+      "Description" : "",
+      "Id" : "be7f08e4-53fc-4b75-82c8-7c8e07063629",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLSYMBZGLGLYHFormFrmActEmployeeCmpService",
+    "FormCode" : "DGMOMGLSYMBZGLGLYHForm",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components/DGMOMGLSYMBZGLGLYHForm_frm_ActEmployeeCmp.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSYMBZGL/bo-dgmomglhqysymbzgl-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLSYMBZGLGLYHForm\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FrameContext } from '@farris/devkit';\\r\\nimport { BeActionService, FormLoadingService, ListDataService } from '@farris/command-services';\\r\\n\\r\\n@Injectable()\\r\\nexport class DGMOMGLSYMBZGLGLYHFormFrmActEmployeeCmpService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext,\\r\\n    private formLoadingService: FormLoadingService,\\r\\n    private listDataService: ListDataService\\r\\n  ) { }\\r\\n  /**\\r\\n   * 右侧回显\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  initSelectids() {\\r\\n\\r\\n    //穿梭框已选择项赋值，之前选择的显示在右侧\\r\\n    //获取当前已选择的人员的id(因为活动参与为子表，获取方式如下) \\r\\n    //备注：toJSON().map(item => item.字段编号) 可以拿到多行数据对应指定字段的数组形式，\\r\\n    //获取的结果如下：?[\\\"6d620b53-ca08-4c3a-9fd6-8a41b696e4ec\\\", \\\"a9aca26b-0303-4463-bdaa-1568fd4d1213\\\"]\\r\\n    var actEmployees = this.frameContext.appContext.getFrameContext(\\\"root-component\\\").bindingData[\\\"aboutUserss\\\"]\\r\\n    //console.log(\\\"bindingData\\\", this.frameContext.appContext.getFrameContext(\\\"root-component\\\").bindingData[\\\"aboutUserss\\\"][\\\"innerList\\\"][\\\"_tail\\\"][\\\"array\\\"])\\r\\n    var arrMy = this.frameContext.appContext.getFrameContext(\\\"root-component\\\").bindingData[\\\"aboutUserss\\\"][\\\"innerList\\\"][\\\"_tail\\\"][\\\"array\\\"]\\r\\n    arrMy = arrMy.map(item => item._momEmployeeID_.momEmployeeID)\\r\\n    //console.log(\\\"数组\\\", arrMy)\\r\\n    //将获取到的已选择的人员id 赋值给穿梭框组件的绑定变量ids\\r\\n    this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"DGMOMGLSYMBZGLGLYHForm-swr5-component_dgmomglsymbzglglyhform_multi-select-component\\\").uiState['employeeIds'] = arrMy;\\r\\n    // //console.log(26, this.frameContext.appContext.frameContextManager)\\r\\n    //扩展另一种场景:如果是获取是主列表，获取列表上的所有行的指定字段值的集合方式如下：\\r\\n    //   const a = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"所获取数据所在的frameID\\\").bindingData.list\\r\\n    //   if (a.length > 0) {\\r\\n    //       const listids = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"所获取数据所在的frameID\\\").repository.entityCollection.toJSON().map(item => item.id);\\r\\n    //       this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"穿梭框组件ID\\\").uiState['ids'] = listids;\\r\\n    //   }\\r\\n  }\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

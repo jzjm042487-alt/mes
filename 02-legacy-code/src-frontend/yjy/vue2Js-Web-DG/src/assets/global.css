@@ -1,0 +1,60 @@
+body {
+    background: #ffffff;
+}
+  /* .f-title-icon {
+    padding: 3px 6px;
+    border-radius: 5px;
+    margin-right: 8px;
+} */
+#app {
+    font-family: Avenir,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #2c3e50;
+    margin-top: 0px;
+}
+#vueapp{
+    background-color: white;
+    height: 100%;
+}
+.headerborder{
+    border-bottom: 8px solid #EDF0F4;
+}
+.headerpadding{
+    padding: 20px 20px 0 20px;
+}
+
+.el-table__body-wrapper::-webkit-scrollbar {
+    width: 8px; /*滚动条宽度*/
+    height: 8px; /*滚动条高度*/
+  }
+  
+   .el-table__body-wrapper::-webkit-scrollbar-track {
+    border-radius: 0px; /*滚动条的背景区域的圆角*/
+    background-color: #efefef; /*滚动条的背景颜色*/
+  }
+  
+ .el-table__body-wrapper::-webkit-scrollbar-corner {
+    background-color: #efefef;
+  }
+  
+  .el-table__body-wrapper::-webkit-scrollbar-thumb {
+    border-radius: 4px; /*滚动条的圆角*/
+    background-color: #CFCFCF; /*滚动条的背景颜色*/
+  }
+  
+  .el-table__body-wrapper::-webkit-scrollbar-thumb:hover {
+    border-radius: 4px; /*滚动条的圆角*/
+    background-color: #CFCFCF; /*滚动条的背景颜色*/
+  }
+  /* 表格父容器 */
+.table-wrapper {
+  /* 给滚动条预留 8px 高度（滚动条默认高度约 6-8px） */
+  padding-bottom: 8px;
+  /* 若父级有 overflow: hidden，必须移除或改为 overflow-x: auto */
+  /* overflow: hidden; ← 删掉这行！ */
+  overflow-x: auto; /* 仅允许横向滚动，保留纵向正常显示 */
+}
+.table-wrapper {
+  height: calc(100% - 8px);
+}

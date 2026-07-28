@@ -1,0 +1,162 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYCZGLLookup",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front",
+    "CertId" : null,
+    "Name" : "材质分类帮助",
+    "FileName" : "DGMOMGLHQYCZGLLookup.hlp",
+    "BizobjectID" : "7537d44a-c3b7-86bb-8dbe-7d812c3a728b",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "3597a479-cff6-491f-94f5-58fc7d65bf3b",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "cda920b3-a2f2-414d-ab25-20f387f9a686",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front",
+      "Code" : "DGMOMGLHQYCZGLLookup.hlp",
+      "Name" : "DGMOMGLHQYCZGLLookup.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "7537d44a-c3b7-86bb-8dbe-7d812c3a728b"
+    }
+  } ],
+  "Content" : {
+    "code" : "DGMOMGLHQYCZGLLookup",
+    "name" : "材质分类帮助",
+    "version" : "0.0.2",
+    "id" : "3597a479-cff6-491f-94f5-58fc7d65bf3b",
+    "title" : "材质分类帮助",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momMaterialPage",
+    "textFieldName" : "材质分类",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momMaterialPage",
+        "title" : "材质分类",
+        "width" : 100,
+        "fieldPath" : "MomMaterialPage",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-back/metadata/be/DGMOMGLHQYCZZD.be",
+      "sourceName" : "材质管理字典",
+      "sourceId" : "a78657a6-c7c0-4bfa-bfc7-e8589fe23b93",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-front/metadata/lookups/DGMOMGLHQYCZGLLookup_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYCZGL.DGMOMGLHQYCZGL.Front.Vo.DGMOMGLHQYCZGLLookup_hlp",
+      "voSourceId" : "653a4efc-836b-45b7-88fd-adf17ecdb289",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "name" : "材质分类帮助_ViewObject",
+        "id" : "653a4efc-836b-45b7-88fd-adf17ecdb289",
+        "sourceType" : "vo",
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "variables" : [ ],
+        "sourceUri" : null,
+        "entities" : [ {
+          "name" : "材质管理字典",
+          "id" : "c8e79522-8d4e-4478-86fc-af7723dcf5e0",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "efe804e4-4527-43d8-8b60-c939a0cc9fb9_ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "bindingPath" : "id",
+              "bindingField" : "id",
+              "originalId" : "efe804e4-4527-43d8-8b60-c939a0cc9fb9",
+              "label" : "id",
+              "code" : "ID",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "版本",
+              "id" : "932b35ba-e14d-43e3-9dea-97250e12decd_Version",
+              "type" : {
+                "$type" : "DateTimeType"
+              },
+              "path" : "Version",
+              "bindingPath" : "version",
+              "bindingField" : "version",
+              "originalId" : "932b35ba-e14d-43e3-9dea-97250e12decd",
+              "label" : "version",
+              "code" : "Version",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "name" : "材质分类",
+              "id" : "a78e697b-1d71-403d-aa28-d5e79a4ad860_MomMaterialPage",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialPage",
+              "bindingPath" : "momMaterialPage",
+              "bindingField" : "momMaterialPage",
+              "originalId" : "a78e697b-1d71-403d-aa28-d5e79a4ad860",
+              "label" : "momMaterialPage",
+              "code" : "MomMaterialPage",
+              "parentPath" : ""
+            } ],
+            "primary" : "id",
+            "entities" : [ ],
+            "name" : "DGMOMGLHQYCZZD",
+            "displayName" : "材质管理字典"
+          },
+          "label" : "dgmomglhqyczzds",
+          "code" : "DGMOMGLHQYCZZD"
+        } ],
+        "code" : "DGMOMGLHQYCZGLLookup_hlp"
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2023-06-21 16:28:17"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYCZGL/bo-dgmomglhqyczgl-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

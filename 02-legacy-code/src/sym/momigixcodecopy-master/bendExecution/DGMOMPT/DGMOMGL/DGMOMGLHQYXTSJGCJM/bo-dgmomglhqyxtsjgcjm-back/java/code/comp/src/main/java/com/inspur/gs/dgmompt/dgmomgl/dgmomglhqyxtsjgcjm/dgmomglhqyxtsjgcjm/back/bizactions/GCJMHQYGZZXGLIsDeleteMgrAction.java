@@ -1,0 +1,57 @@
+package com.inspur.gs.dgmompt.dgmomgl.dgmomglhqyxtsjgcjm.dgmomglhqyxtsjgcjm.back.bizactions;
+import com.inspur.edp.bef.api.lcp.ILcpFactory;
+import com.inspur.edp.bef.api.lcp.IStandardLcp;
+import com.inspur.edp.bef.api.be.*;
+import com.inspur.edp.bef.api.action.VoidActionResult;
+import com.inspur.edp.bef.spi.action.AbstractManagerAction;
+import com.inspur.edp.cef.entity.condition.*;
+import com.inspur.edp.cef.entity.entity.IEntityData;
+import io.iec.edp.caf.commons.exception.CAFRuntimeException;
+import io.iec.edp.caf.commons.exception.ExceptionLevel;
+import io.iec.edp.caf.commons.utils.SpringBeanUtils;
+
+import java.util.*;
+
+public class GCJMHQYGZZXGLIsDeleteMgrAction extends AbstractManagerAction<VoidActionResult> {
+	private String[] id;
+	private String flag;
+	public GCJMHQYGZZXGLIsDeleteMgrAction(IBEManagerContext managerContext, String[] id, String flag) {
+		super(managerContext);
+		this.id = id;
+		this.flag = flag;
+	}
+	@Override
+	public  void execute() {
+		//取到需要删除的数据id
+		List<String> ids = Arrays.asList(id);
+		ILcpFactory iLcpFactory = SpringBeanUtils.getBean(ILcpFactory.class);
+		//工作中心管理
+		IStandardLcp gzzxLcp = iLcpFactory.createLcpByBEId("44ba1714-b5c2-4218-8f5c-c875f4ac0768");
+		//班组管理
+		IStandardLcp bzLcp = iLcpFactory.createLcpByBEId("d288c313-04e3-4c14-ad49-13784c1d011e");
+		for (int i = 0; i < ids.size(); i++) {
+			EntityFilter entityFilter = new EntityFilter();
+			FilterCondition condition = new FilterCondition(0, "MomAssociatedWorkCenter", ExpressCompareType.Equal, ids.get(i), 0, ExpressRelationType.And, ExpressValueType.Value);
+			FilterCondition condition1 = new FilterCondition(0, "MomDataState", ExpressCompareType.Equal, "0", 0, ExpressRelationType.Empty, ExpressValueType.Value);
+			entityFilter.addFilterCondition(condition);
+			entityFilter.addFilterCondition(condition1);
+			List<IEntityData> query = bzLcp.query(entityFilter);
+			//如果当前公司id没有被基地用就直接删除
+			if (query.size() == 0) {
+				IBusinessEntity entity = getEntity(ids.get(i));
+				entity.retrieve();
+				entity.executeBizAction("IsDelete", flag);
+				//参数为be的configid,在业务实体的配置tab页可查看
+				gzzxLcp.save();
+			} else {
+				throw new CAFRuntimeException("serviceUnitCode", "exceptionCode", gzzxLcp.retrieve(ids.get(i)).getData().getValue("MomWorkCenterName").toString() + ",有下级数据，不可直接删除!", null,
+						ExceptionLevel.Warning, true);
+			}
+		}
+	}
+	private IBusinessEntity getEntity(String dataId) {
+		return (IBusinessEntity)super.getBEManagerContext().getEntity(dataId);
+	}	private IBEService getMgr() {
+		return (IBEService)super.getBEManagerContext().getBEManager();
+	}
+}

@@ -1,0 +1,13 @@
+package com.yuejun.springboot.lj.entity;
+
+import lombok.Data;
+
+/**
+ * @author LJ
+ * @date 2024/5/27$
+ * @see
+ */
+@Data
+public class ReportingWorker {
+    private String reportingworker;
+}

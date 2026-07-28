@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>=================================</p>
+    <button id="btn">打开页签</button>
+    <p>=================================</p>
+    <button id="ex">ex请求测试</button><button id="pxy">pxy请求测试</button>
+    <script>
+            /**
+       * 不跨域的最顶层window
+       */
+      var topWin = window.self;
+      try {
+          while (topWin.location.origin === topWin.parent.location.origin) {
+              if (topWin != topWin.parent) {
+                  topWin = topWin.parent;
+              } else {
+                  break;
+              }
+          }
+      } catch (e) {}
+      // 打开新页签
+      function  test(){
+        const SESSION_ID=JSON.parse(window.sessionStorage.getItem('BE_SESSION_ID'));
+        console.log('SESSION_ID=>',SESSION_ID);
+        if (typeof SESSION_ID == 'object') {
+          const SESSION_DATA=Object.keys(SESSION_ID)[0]
+          let end=SESSION_DATA.search('_http');
+          console.log('end=>',end);
+          const TOKEN=SESSION_DATA.substring(0,end);
+          console.log('TOKEN=>',TOKEN);
+          topWin.gspframeworkService.rtf.func.openMenu({appMode:"spa",appType:"menu",formToken:TOKEN,token:TOKEN,funcId:"20f28136-ee41-4185-86ce-fcbb3637da6b",tabId:"20f28136-ee41-4185-86ce-fcbb3637da6b"})
+        }
+      }
+        document.getElementById('btn').addEventListener('click',test)
+
+        // 请求
+        function ex_request() {
+          fetch('http://192.168.1.2:3000/ex')
+        }
+        document.getElementById('ex').addEventListener('click',ex_request)
+
+        // 请求
+        function pxy_request() {
+          fetch('http://192.168.1.2:3000/pxy')
+        }
+        document.getElementById('pxy').addEventListener('click',pxy_request)
+
+    </script>
+  </body>
+</html>

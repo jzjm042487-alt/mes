@@ -1,0 +1,72 @@
+{
+  "Header" : {
+    "Code" : "BendTask_mfrm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "弯管任务_mfrm_Controller",
+    "FileName" : "BendTask_mfrm_Controller.webcmp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "03b4dc00-e708-4fc9-affb-2524c9fca4db",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "弯管任务_mfrm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/BendTask_mfrm_Controller.ts",
+      "className" : "BendTaskMfrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "BendTask_mfrm_Controller",
+    "Id" : "03b4dc00-e708-4fc9-affb-2524c9fca4db",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "mysendrouter",
+      "Name" : "自定义跳转赋值变量传参",
+      "Description" : "",
+      "Id" : "8a63f91f-9ce4-4b82-89c6-5e759a7fa3f4",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "dispatcherOrderId",
+        "Name" : "dispatcherOrderId",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "57e9ceb5-a5b4-46f9-9566-d0403543c212",
+        "IsRetVal" : false
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "BendTaskMfrmControllerService",
+    "FormCode" : "BendTask",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components/BendTask_mfrm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"BendTask\",\"sourceCode\":\"import { BeActionService, BaseDataService, VoVariableService, NotifyService, CommandService } from '@farris/mobile-command-services';\\r\\nimport { ViewModelContext, HttpClient, HttpMethod, HttpHeaders, HttpParams, HttpRequestConfig } from '@farris/mobile-devkit';\\r\\nimport { switchMap, map } from 'rxjs/operators';\\r\\nimport { format } from 'date-fns';\\r\\nimport { tap } from 'rxjs/operators';\\r\\nimport { BefRepository } from '@farris/mobile-bef';\\r\\nexport class BendTaskMfrmControllerService extends BaseDataService {\\r\\n  public beActionService: BeActionService;\\r\\n  public notifyService: NotifyService;\\r\\n  private httpClient: HttpClient;\\r\\n  private voVariableService: VoVariableService;\\r\\n  private commandService: CommandService;\\r\\n  constructor(viewModelContext: ViewModelContext\\r\\n  ) {\\r\\n    super(viewModelContext);\\r\\n    this.httpClient = new HttpClient();\\r\\n    this.voVariableService = this.getService<VoVariableService>(VoVariableService);\\r\\n    this.commandService = this.getService<CommandService>(CommandService);\\r\\n    this.beActionService = this.getService<BeActionService>(BeActionService);\\r\\n    this.notifyService = this.getService<NotifyService>(NotifyService);\\r\\n  }\\r\\n\\r\\n\\r\\n   /**\\r\\n   * 自定义跳转赋值变量传参\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  mysendrouter(dispatcherOrderId){\\r\\n    //获取变量dispatcherOrderId\\r\\n    // this.viewModelContext.bindingData.i\\r\\n    console.log(dispatcherOrderId,8888)\\r\\n    sessionStorage.setItem(\\\"dispatcherOrderId\\\",dispatcherOrderId);\\r\\n    // this.commandService.execute(\\\"listpageviewmodelNavigate1\\\")\\r\\n  }\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-migrationtasksym-front": {
+      "root": "projects/bo-migrationtasksym-front/",
+      "sourceRoot": "projects/bo-migrationtasksym-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-migrationtasksym-front",
+            "ngcOut": "out-tsc/app/projects/bo-migrationtasksym-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-migrationtasksym-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1749719510385",
+            "tsConfig": "projects/bo-migrationtasksym-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "dgmomglykrw": {
+                "entry": "src/app/dgmomglykrw/dgmomglykrw.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglykrw"
+              },
+              "dgmomglykrwcard": {
+                "entry": "src/app/dgmomglykrwcard/dgmomglykrwcard.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglykrwcard"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/migrationTask/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/migrationTask/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrw/i18n": "dist-rollup/bo-migrationtasksym-front/dgmomglykrw/i18n",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrw/expressions": "dist-rollup/bo-migrationtasksym-front/dgmomglykrw/expressions",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrw/metadata": "dist-rollup/bo-migrationtasksym-front/dgmomglykrw",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrw/services/dist-rollup": "dist-rollup/bo-migrationtasksym-front/dgmomglykrw/services",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrwcard/i18n": "dist-rollup/bo-migrationtasksym-front/dgmomglykrwcard/i18n",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrwcard/expressions": "dist-rollup/bo-migrationtasksym-front/dgmomglykrwcard/expressions",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrwcard/metadata": "dist-rollup/bo-migrationtasksym-front/dgmomglykrwcard",
+              "projects/bo-migrationtasksym-front/src/app/dgmomglykrwcard/services/dist-rollup": "dist-rollup/bo-migrationtasksym-front/dgmomglykrwcard/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1749719510385",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-migrationtasksym-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-migrationtasksym-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-migrationtasksym-front"
+}

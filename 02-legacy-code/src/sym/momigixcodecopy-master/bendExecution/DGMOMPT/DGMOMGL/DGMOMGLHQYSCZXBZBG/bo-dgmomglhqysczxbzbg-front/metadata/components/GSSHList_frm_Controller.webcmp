@@ -1,0 +1,43 @@
+{
+  "Header" : {
+    "Code" : "GSSHList_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSCZXBZBG.DGMOMGLHQYSCZXBZBG.Front",
+    "CertId" : null,
+    "Name" : "工时调整审核列表_frm_Controller",
+    "FileName" : "GSSHList_frm_Controller.webcmp",
+    "BizobjectID" : "ee632341-a8c6-d43d-8963-cf7fe9d53d82",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "63a134d2-839d-4a6c-8d6b-4f9e31608749",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "工时调整审核列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/GSSHList_frm_Controller.ts",
+      "className" : "GSSHListFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "GSSHList_frm_Controller",
+    "Id" : "63a134d2-839d-4a6c-8d6b-4f9e31608749",
+    "Description" : null,
+    "Operations" : [ ],
+    "IsCommon" : false,
+    "ClassName" : "GSSHListFrmControllerService",
+    "FormCode" : "GSSHList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/GSSHList_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"GSSHList\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\n@Injectable()\\r\\nexport class GSSHListFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext, \\r\\n    private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n\\r\\n//   /**\\r\\n//    * updatedata\\r\\n//    * @remarks \\r\\n//    * @returns \\r\\n//    */\\r\\n//   toolBarItemClick(): any {\\r\\n// //     //主表Id\\r\\n// // private String Id;\\r\\n// // //修改的工时\\r\\n// // private String MomActualHour;\\r\\n//      const seldata = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid'])[\\\"checkedRows\\\"]\\r\\n//     let data = seldata.map((item, i) => {\\r\\n//       return {\\r\\n//         \\\"Id\\\":item['id'],\\r\\n//         \\\"MomActualHour\\\": String(item['data']['momActualHour']),\\r\\n//       }\\r\\n//     })\\r\\n//     // console.log(\\\"888\\\",data)\\r\\n\\r\\n//     //调用系统保存方法\\r\\n//     const repository = this.frameContext.repository as BefRepository<any>;\\r\\n//     const requestInfo = repository.restService.buildRequestInfo();\\r\\n//     //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n//     const actionUri = 'updatedata';\\r\\n//     const body = {\\r\\n//       datas: data,\\r\\n//       requestInfo: requestInfo\\r\\n//     }\\r\\n//     const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n//     action$.subscribe(() => {\\r\\n//       this.frameContext.repository.updateById(\\\"\\\").subscribe(() => {\\r\\n//         this.messageService.info(\\\"修改成功!\\\");\\r\\n//         this.commandService.execute(\\\"rootviewmodelFilter1\\\",\\\"root-component\\\")\\r\\n//       })\\r\\n//     })\\r\\n//   }\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

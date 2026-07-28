@@ -1,0 +1,123 @@
+{
+  "Header" : {
+    "Code" : "QTRKLIST_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMQTSLCRK.DGMOMGLSYMQTSLCRK.Front",
+    "CertId" : null,
+    "Name" : "其他入库列表_frm_Controller",
+    "FileName" : "QTRKLIST_frm_Controller.webcmp",
+    "BizobjectID" : "89615d95-42bd-3480-a5ea-c26d5f24d5eb",
+    "Language" : null,
+    "Extendable" : false,
+    "NameLanguage" : null,
+    "ID" : "6cff4330-228f-4e3d-8c2e-a5791a5ff403",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "8b062cb2-ce7d-4990-aebb-6c24af53a2fa",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMQTSLCRK.DGMOMGLSYMQTSLCRK.Front",
+      "Code" : "QTRKLIST_frm_Controller.webcmp",
+      "Name" : "QTRKLIST_frm_Controller.webcmp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "89615d95-42bd-3480-a5ea-c26d5f24d5eb"
+    }
+  } ],
+  "Content" : {
+    "name" : "其他入库列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLSYMQTSLCRK/bo-dgmomglsymqtslcrk-front/metadata/components/QTRKLIST_frm_Controller.ts",
+      "className" : "QTRKLISTFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "QTRKLIST_frm_Controller",
+    "Id" : "6cff4330-228f-4e3d-8c2e-a5791a5ff403",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "search",
+      "Name" : "自定义筛选事件",
+      "Description" : "",
+      "Id" : "246b03af-c8ff-4b02-83c6-de79460ac1fe",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick",
+      "Name" : "复制点击事件",
+      "Description" : "",
+      "Id" : "a1b97da1-2604-4dbf-bc82-9985eac5fd76",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "9c7f5415-1323-4cee-bd8a-7a376fe0283e",
+        "IsRetVal" : true
+      } ]
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "toolBarItemClick2",
+      "Name" : "删除点击事件2",
+      "Description" : "",
+      "Id" : "c546535c-ae80-4f3d-bb19-8265f2cc5d0f",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "ef55a329-6fcc-440a-92ba-f305dee3fc83",
+        "IsRetVal" : true
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "QTRKLISTFrmControllerService",
+    "FormCode" : "QTRKLIST",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLSYMQTSLCRK/bo-dgmomglsymqtslcrk-front/metadata/components/QTRKLIST_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMQTSLCRK/bo-dgmomglsymqtslcrk-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"QTRKLIST\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { ListDataService, FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\n@Injectable()\\r\\nexport class QTRKLISTFrmControllerService {\\r\\n  constructor(\\r\\n    private frameContext: FrameContext,\\r\\n    private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private listDataService: ListDataService,\\r\\n    private appContext: AppContext) { }\\r\\n  /**\\r\\n* 自定义筛选事件\\r\\n* @remarks \\r\\n* @returns \\r\\n*/\\r\\n  search() {\\r\\n\\r\\n    const uiState = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"root-component\\\")['uiState'];\\r\\n    var originalFilter = uiState['originalFilterConditionList'];\\r\\n    let filter: any;\\r\\n    var finalFilters = \\\"\\\";\\r\\n    var sort = \\\"\\\";\\r\\n    filter = { \\\"filterField\\\": \\\"MomDocumentType\\\", \\\"value\\\": \\\"7\\\", \\\"lbracket\\\": \\\"\\\", \\\"rbracket\\\": \\\"\\\", \\\"expresstype\\\": 0, \\\"compare\\\": 0, \\\"relation\\\": 0 };\\r\\n    //组织筛选方案过滤条件\\r\\n    if (originalFilter !== \\\"\\\" && originalFilter !== \\\"[]\\\") {\\r\\n      if (originalFilter.length < 20) {\\r\\n        let queryString = [];\\r\\n        queryString.push(filter);\\r\\n        finalFilters = JSON.stringify(queryString);\\r\\n      } else {\\r\\n        let queryString = JSON.parse(originalFilter);\\r\\n        queryString.push(filter);\\r\\n        finalFilters = JSON.stringify(queryString);\\r\\n      }\\r\\n\\r\\n    }\\r\\n    else {\\r\\n      finalFilters = '[' + JSON.stringify(filter) + ']';\\r\\n    }\\r\\n    // return this.listDataService.filter(finalFilters, sort);\\r\\n    // #将分页参数加上\\r\\n    let pagesize = this.frameContext.bindingData.pagingInfo.pageSize;\\r\\n    let pageIndex = this.frameContext.bindingData.pagingInfo.pageIndex;\\r\\n    // console.log(\\\"pagesize\\\",pagesize,\\\"pageIndex\\\",pageIndex)\\r\\n    // // 调用函数并打印结果  \\r\\n    // let filteredData = this.filterData(JSON.parse(finalFilters));\\r\\n    return this.listDataService.query(finalFilters, sort, pagesize, pageIndex);\\r\\n    // return this.listDataService.query(finalFilters, sort, 20, 1);\\r\\n  }\\r\\n\\r\\n  /**\\r\\n* 复制点击事件\\r\\n* @remarks \\r\\n* @returns \\r\\n*/\\r\\n  toolBarItemClick(): any {\\r\\n    console.log(\\\"复制\\\")\\r\\n    //1.校验当前是否选中数据，假如未选中数据，则进行错误提示“当前未进行数据选中，请选中一条数据后进行编辑”\\r\\n\\r\\n    // 2.校验当前是否选中多个单据编号数据，假如选中多个单据编号数据则进行错误提示“当前选中多条数据，请选择一条数据后进行修改”\\r\\n\\r\\n    // 执行后：新增并复制单据所有数据，除去单据编号，时间需要更新//到弹窗页面调用构件eapi\\r\\n    const repository = this.frameContext.repository as BefRepository<any>;\\r\\n    const selectdata = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid'])\\r\\n    if (selectdata.selections.length == 0) {\\r\\n      this.messageService.warning(\\\"当前未进行数据选中，请选中一条数据后进行复制!\\\")\\r\\n    } else if (selectdata.selections.length > 1) {\\r\\n      this.messageService.warning(\\\"当前选中多条数据，请选择一条数据后进行复制!\\\")\\r\\n    } else {\\r\\n      this.commandService.execute(\\\"rootviewmodelopenDialog2\\\", \\\"root-component\\\")\\r\\n\\r\\n    }\\r\\n  \\r\\n  }\\r\\n\\r\\n   /**\\r\\n   * 删除点击事件2\\r\\n   * @remarks \\r\\n   * @returns \\r\\n   */\\r\\n  toolBarItemClick2(): any {\\r\\n    //只删除草稿\\r\\n    // \\r\\n    const selectdata = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']);\\r\\n    console.log(666666,selectdata)\\r\\n    let flag = selectdata.selections.some(val => { return val.data.momDocumentStatus != 0 })\\r\\n    if (selectdata.selections.length == 0) {\\r\\n      this.messageService.warning(\\\"请选择要删除的数据!\\\")\\r\\n    } else if (flag) {\\r\\n      this.messageService.warning(\\\"只能删除单据类型为存草稿的数据!\\\")\\r\\n    } else {\\r\\n        let data=selectdata.selections.map(val=>{\\r\\n        return val.data.id\\r\\n      });\\r\\n      const repository = this.frameContext.repository as BefRepository<any>;\\r\\n      const requestInfo = repository.restService.buildRequestInfo();\\r\\n      const actionUri = 'deletedata';\\r\\n      const body = {\\r\\n        mainIds: data,\\r\\n        requestInfo: requestInfo\\r\\n      }\\r\\n      const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n      action$.subscribe(() => {\\r\\n        this.frameContext.repository.updateById(\\\"\\\").subscribe(() => {\\r\\n\\r\\n          this.commandService.execute(\\\"rootviewmodelsearch1\\\", \\\"root-component\\\")//调用主表得刷新\\r\\n        })\\r\\n      })\\r\\n\\r\\n    }\\r\\n\\r\\n  }\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

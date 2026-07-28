@@ -1,0 +1,50 @@
+server:
+  port: 8010
+spring:
+  datasource:
+#   数据源基本配置
+    username: root
+    password: root
+    url: jdbc:mysql://127.0.0.1:3306/springbootmybatis?useUnicode=true&characterEncoding=UTF-8&useSSL=false
+    driver-class-name: com.mysql.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+#   数据源其他配置
+    initialSize: 5
+    minIdle: 5
+    maxActive: 20
+    maxWait: 60000
+    timeBetweenEvictionRunsMillis: 60000
+    minEvictableIdleTimeMillis: 300000
+    validationQuery: SELECT 1 FROM DUAL
+    testWhileIdle: true
+    testOnBorrow: false
+    testOnReturn: false
+    poolPreparedStatements: true
+#   配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+    filters: stat,wall,log4j
+    maxPoolPreparedStatementPerConnectionSize: 20
+    useGlobalDataSourceStat: true
+    connectionProperties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=500
+mybatis:
+  # 指定全局配置文件位置
+  config-location: classpath:mybatis/mybatis-config.xml
+  # 指定sql映射文件位置
+  mapper-locations: classpath:mybatis/mapper/*.xml
+
+#微信支付配置
+wx:
+  pay:
+#应用id（小程序id）
+  appId: wx4db488eed2c88770
+#商户号
+  merchantId: 1707555465
+#商户API私钥
+  privateKey: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDVLAvzBsqXClMdKx0zBR52lt8sQSZDQa/pF+MdibXAq/6Ze7jpox5spdIhai3AJ95z9K4385dT2aiCLWi66f4oPx7APuu6Zr95csK3ktt52ZSL9exgqJ/FM76Rp0ebW+EUF0NpkC2vDAXgrg3LJgkyExdCX8K1pebNjRnLTszbLIDHGVuU+GEClc3nv4TANBKfcF9y4YC4gI2Y0kQtiqJ9KrCJua+cuSRoQ+RD2S+5KHlemedFK/Y3I4zd6UR+WatyI/llzjYKUxqMbJDle6WcFjR7hXvoyePOLmeYagT3iFtNwUcofPoc0iLnNJLYrxpnDXoEBTrgRT/kI7kVRsaDAgMBAAECggEAMquno3rnyQNBQluvMyNyXEn8fm52A+KnR8bPy4OiWkwH1r/b8l09rCG2Uw8EFPrlG7b7en1CaUIBlf/pNxTLvxFR4+yQ59vog5vNwQj9dndLogEw0MEESUHFeKXElZ8/XyEwevU0hrla5E87JCDEasyy6KoOhFMNC6sQiI0QkMASJN7GIyfHkApARZh/twL5+DnL+XCaBIiOWEZ2GjVNPiXOZwHXifzN4lOi66syuQoMUcE1PWPviZuHTcE5MPjZjXy/fby7kJNNjXO5SLE3udvrOCBy+ZRzSkKC4DV3pCBV1ztKjgyg1dtMSwq2mFT4u52k23ogD/zP2iDfoiKq8QKBgQD1FpkjAUESYBNZvl411aYyZhr4q2uYedFNjRnQFNU063nQgak8DFE3t5BICICkAnTxkpa3ZU0MSvm9Qt5KEb4yBCYGYShDg0+JCJk2WMpV6z1h08Y5na8Q2hO++rlhYMkecZQ3cHeJlklXGoBD9ForUqrASpVNBpSz7PXAA+ReRwKBgQDeqa6tnfjMjPwfK6KgRQ7lIl0OYTwzsENVdhjpWr9+iZajaWEIMNs5QF7b6AbEPaPUpJR5ni72UiG18snrTWIUhdkwJH4XYe0FB5FguMJDgyr46VrVJF070e0FUlIVYW/2oXULGG7lED6MIYRk7axPNJ8xV2EUsncQswjewgGH5QKBgCQJIpMHCC5Pegjj+K4pr7oRUT3m1ncg0il46aayqXaSeOKzbdKqbPaoQsqUlXWH9vHd/9MPTfjUvUuanVx+p1xrR7wAZQ8oK3WWkhBvlbB0Wh4cKTUnfioYJncaHk+3D1sukABmxOyx8C6icuGK+AcOrJSBYtpkcVDTMn79E4LZAoGBAIAOQFqzXpJthtZ6ZvYboVxgLfqGK3Riq+brm5ohSb6BbLQgd+CZEItVnPiF8dZMyPsTiByFv+aEB8U3k68S+xRogicw5Z+W/xSEbLSerYLcXgt3UXkBh+lOay1DUdfgCN9jrgeqjqSIeiBnalgNZKrMzb03zqpzlQxymuhZ1T2NAoGABJREd2ftDp92jGb/gqgG8g8jko1M8/M7n9X4nLZ6mXyDl61OacGhfw9aBtQeqOIVLz0jJkW8ZItpSw1SNqSB1RcC2OFCbnBOAMv9PdhNYDeSet5cfkdPaAWvDqm+Zu45KLjveL0AJFxqcyQiznxLQkG4IvTVA/WR/Hr5Ux3BQyM=
+#商户证书序列号
+  merchantSerialNumber: 5114E35BCA8DAB89B68BFE4FAF98F29115D1C73C
+#商户APIv3密钥
+  apiV3Key: YJFGM123456789123456789123456789
+#支付通知地址
+  payNotifyUrl: https://xxx.xxxx.xxx.xxx/xx/xxxx/xxxx/openapi/wx/payNotify
+#退款通知地址
+  refundNotifyUrl: https://xxx.xxx.xxx.xxx/xxxx/xxxx/xxxx/openapi/wx/refundNotify

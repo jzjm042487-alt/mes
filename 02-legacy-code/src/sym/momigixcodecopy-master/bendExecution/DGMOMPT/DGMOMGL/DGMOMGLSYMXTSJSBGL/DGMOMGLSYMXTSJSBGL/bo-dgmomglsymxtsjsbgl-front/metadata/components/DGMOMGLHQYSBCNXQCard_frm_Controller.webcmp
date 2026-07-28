@@ -1,0 +1,83 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYSBCNXQCard_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+    "CertId" : null,
+    "Name" : "设备产能详情维护_frm_Controller",
+    "FileName" : "DGMOMGLHQYSBCNXQCard_frm_Controller.webcmp",
+    "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "9d27ff47-5cee-4cb2-a885-cadbaa4d35ea",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "设备产能详情维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components/DGMOMGLHQYSBCNXQCard_frm_Controller.ts",
+      "className" : "DGMOMGLHQYSBCNXQCardFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLHQYSBCNXQCard_frm_Controller",
+    "Id" : "9d27ff47-5cee-4cb2-a885-cadbaa4d35ea",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "initData",
+      "Name" : "自定义加载",
+      "Description" : "",
+      "Id" : "6fb7b3de-0b9a-49e9-a0a5-2fadb74f4070",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "beforeSave",
+      "Name" : "保存前赋值状态",
+      "Description" : "",
+      "Id" : "bd4a65eb-8c53-49b9-801a-d4d6667b288a",
+      "Parameters" : [ {
+        "dict" : null,
+        "required" : null,
+        "defaultValue" : null,
+        "constraint" : null,
+        "kind" : "DefaultParameter",
+        "controlType" : null,
+        "customControlSource" : null,
+        "helpInfo" : null,
+        "paramConstraint" : null,
+        "enumCollection" : [ ],
+        "extensionKeys" : null,
+        "Code" : "returnValue",
+        "Name" : "returnValue",
+        "Description" : "",
+        "ParameterType" : "any",
+        "Id" : "b5cdefe6-c4a3-4e63-9a7e-9110cbe08675",
+        "IsRetVal" : true
+      } ]
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLHQYSBCNXQCardFrmControllerService",
+    "FormCode" : "DGMOMGLHQYSBCNXQCard",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components/DGMOMGLHQYSBCNXQCard_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLHQYSBCNXQCard\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\nimport { Repository, FrameContext, BindingData } from '@farris/devkit';\\n@Injectable()\\nexport class DGMOMGLHQYSBCNXQCardFrmControllerService {\\n    constructor(\\n        private frameContext: FrameContext, private beActionService: BeActionService,\\n        private commandService: CommandService,\\n        private messageService: FormMessageService) { }\\n    /**\\n    * 自定义加载\\n    * @remarks \\n    * @returns \\n    */\\n    initData() {\\n        //组织信息这里用不上\\n        // var sysorgid = this.frameContext.uiState['sysOrgID'];\\n        // var sysorgName = this.frameContext.uiState['sysOrgName'];\\n        //获取主表的id就是子表的父id\\n        var myParentID = this.frameContext.uiState['ParentIDMy'];\\n        console.log(\\\"myParentID\\\", myParentID)\\n        if (this.frameContext.bindingData) {\\n            this.frameContext.bindingData.setValue(['parentID'], myParentID);\\n        }\\n        //获取主表的设备名字,设备编码\\n        var mainTableCode = this.frameContext.uiState['mainTableCode'];\\n        var mainTableName = this.frameContext.uiState['mainTableName'];\\n        //赋值给弹窗卡片\\n        //获取当前卡片对应的值\\n        const bindingData = this.frameContext.bindingData;\\n        // 获取当前FrameComponent的UI层绑定的BindingList的当前行对象（一个BindingObject对象）\\n        const mominfoCode = bindingData.list.currentItem['mominfoCode']\\n        const mominfoName = bindingData.list.currentItem['momInfoName']\\n\\n        console.log(33, mainTableCode, mainTableName, mominfoCode, mominfoName)\\n        //把值赋给当前卡片\\n        bindingData.setValue(['mominfoCode'], mainTableCode, true, true);\\n        bindingData.setValue(['momInfoName'], mainTableName, true, true);\\n        //获取表的id//子表组件的id\\n        // var sonIDMy = this.frameContext.uiState['SonIDMy'];\\n        // console.log(51,sonIDMy)\\n    }\\n\\n    /**\\n   * 保存前赋值状态\\n   * @remarks \\n   * @returns \\n   */\\n    beforeSave(): any {\\n\\n        this['context'].frameContext.bindingData.momBy1 = this['context'].frameContext.uiState.momBy1\\n        this.commandService.execute('rootviewmodelSaveAndClose1');\\n\\n    }\\n}\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

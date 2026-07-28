@@ -1,0 +1,65 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYJHCNList_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYJHCN.DGMOMGLHQYJHCN.Front",
+    "CertId" : null,
+    "Name" : "机焊产能列表_frm_Controller",
+    "FileName" : "DGMOMGLHQYJHCNList_frm_Controller.webcmp",
+    "BizobjectID" : "ed3e8d37-5655-7441-b2ca-3f07db1c7073",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "4a27c5ce-195d-4fc8-8657-b753c9218b0b",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "机焊产能列表_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYJHCN/bo-dgmomglhqyjhcn-front/metadata/components/DGMOMGLHQYJHCNList_frm_Controller.ts",
+      "className" : "DGMOMGLHQYJHCNListFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLHQYJHCNList_frm_Controller",
+    "Id" : "4a27c5ce-195d-4fc8-8657-b753c9218b0b",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "openEdit",
+      "Name" : "自定义编辑",
+      "Description" : "",
+      "Id" : "1066b504-b525-4e43-9572-574822fb9aab",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "mydel",
+      "Name" : "自定义删除",
+      "Description" : "",
+      "Id" : "acbbb8e7-4d5c-4685-8d47-eddde9f0c332",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLHQYJHCNListFrmControllerService",
+    "FormCode" : "DGMOMGLHQYJHCNList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYJHCN/bo-dgmomglhqyjhcn-front/metadata/components/DGMOMGLHQYJHCNList_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYJHCN/bo-dgmomglhqyjhcn-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLHQYJHCNList\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\n\\n@Injectable()\\nexport class DGMOMGLHQYJHCNListFrmControllerService {\\n  constructor(\\n    private commandService: CommandService,\\n    private beActionService: BeActionService,\\n    private messageService: FormMessageService,\\n    private frameContext: FrameContext\\n  ) { }\\n  /**\\n   * 自定义编辑\\n   * @remarks \\n   * @returns \\n   */\\n  openEdit() {\\n    let data = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).checkedRows;\\n    if (data.length < 1) {\\n      this.messageService.info(\\\"请选择数据后进行编辑!\\\")\\n    } else {\\n      let ids = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"data-grid-component\\\").viewModel.uiState['ids']//默认选中的ids\\n      this.frameContext.viewModel.uiState['dgids'] = ids.join(\\\"','\\\");\\n      this.commandService.execute(\\\"rootviewmodelopenDialog2\\\")\\n    }\\n  }\\n\\n  /**\\n*自定义删除\\n* @remarks \\n* @returns \\n*/\\n  mydel() {\\n    // console.log(66)\\n    //调用系统删除方法\\n    this.commandService.execute(\\\"RemoveRows1\\\").subscribe(() => {\\n      const repository = this.frameContext.repository as BefRepository<any>;\\n      const requestInfo = repository.restService.buildRequestInfo();\\n      //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\n      const actionUri = 'pushingdata';//推送数据\\n      const body = {\\n        requestInfo: requestInfo\\n      }\\n      const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\n      action$.subscribe(() => {\\n        this.frameContext.repository.updateById('').subscribe(() => {\\n            // this.commandService.execute(\\\"Load1\\\")\\n        })\\n      })\\n    });\\n  }\\n\\n}\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

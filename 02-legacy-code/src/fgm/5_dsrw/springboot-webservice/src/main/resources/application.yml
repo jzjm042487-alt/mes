@@ -1,0 +1,75 @@
+dg:
+  timing-task:
+    # 定时任务总开关：true 启用 src/main/java/com/yuejun/dgwebservice/timingTask 下的定时任务，false 停用
+#    enabled: true
+    enabled: false
+
+server:
+  port: 6800
+  #  port: 8044
+  servlet:
+    context-path: /yuejun
+  # 配置Tomcat线程池，避免大量请求时阻塞
+  tomcat:
+    threads:
+      max: 200  # 最大工作线程数，服务部署机器内存较小时不建议过大
+      min-spare: 20  # 最小空闲线程数
+    max-connections: 2000  # 最大连接数
+    accept-count: 300  # 等待队列长度
+    connection-timeout: 20000  # 连接超时时间(毫秒)
+spring:
+  #druid数据库连接池配置
+  datasource:
+    driver-class-name: com.p6spy.engine.spy.P6SpyDriver
+    #    url: jdbc:p6spy:oracle:thin:@127.0.0.1:1521/pdborcl001
+    #    username: FGM004
+    #    password: Fgm123456@
+    url: jdbc:p6spy:oracle:thin:@192.168.132.31:1521:orcl
+#    url: jdbc:p6spy:oracle:thin:@10.81.132.32:1521:orcl
+    username: bfdev0
+    password: aaaaaa
+
+    #    url: jdbc:p6spy:oracle:thin:@172.21.21.29:1521:ORCL
+    #    username: dgadmin
+    #    password: dgadmin2022
+
+    type: com.alibaba.druid.pool.DruidDataSource
+    #配置初始化大小、最小、最大线程数
+    druid:
+      initial-size: 5
+      min-idle: 5
+      max-active: 100
+      #配置获取连接等待超时的时间
+      max-wait: 30000
+      # 增加连接池配置，避免连接耗尽
+      validation-query: SELECT 1 FROM DUAL
+      validation-query-timeout: 3
+      #配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      time-between-eviction-runs-millis: 60000
+      #配置一个连接在池中最小生存的时间，单位是毫秒
+      min-evictable-idle-time-millis: 300000
+      max-evictable-idle-time-millis: 900000
+      keep-alive: true
+      test-on-borrow: false
+      test-while-idle: true
+      test-on-return: false
+      remove-abandoned: true
+      remove-abandoned-timeout: 180
+      log-abandoned: true
+      max-pool-prepared-statement-per-connection-size: 20
+      pool-prepared-statements: true
+      filters: stat
+
+#mybatis-plus:
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: false
+#日志
+logging:
+  config: classpath:logback-spring.xml
+  charset:
+    console: UTF-8
+    file: UTF-8

@@ -1,0 +1,165 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "bo-dgmomglhqybb-front": {
+      "root": "projects/bo-dgmomglhqybb-front/",
+      "sourceRoot": "projects/bo-dgmomglhqybb-front/src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "builder": "@farris/farris-rollup:build",
+          "options": {
+            "format": "system",
+            "outputPath": "dist-rollup/bo-dgmomglhqybb-front",
+            "ngcOut": "out-tsc/app/projects/bo-dgmomglhqybb-front",
+            "excludeNgFactory": true,
+            "index": "projects/bo-dgmomglhqybb-front/src/index.rollup.html",
+            "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1733886754506",
+            "tsConfig": "projects/bo-dgmomglhqybb-front/tsconfig.app.json",
+            "entry": {
+              "main": {
+                "entry": "src/main.js",
+                "sourceMaps": false
+              },
+              "inventoryquery": {
+                "entry": "src/app/inventoryquery/inventoryquery.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "inventoryquery"
+              },
+              "locationinventory": {
+                "entry": "src/app/locationinventory/locationinventory.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "locationinventory"
+              },
+              "inventoryalert": {
+                "entry": "src/app/inventoryalert/inventoryalert.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "inventoryalert"
+              },
+              "overduequerysym": {
+                "entry": "src/app/overduequerysym/overduequerysym.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "overduequerysym"
+              },
+              "dgmomglhqyckyjpzcard": {
+                "entry": "src/app/dgmomglhqyckyjpzcard/dgmomglhqyckyjpzcard.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "dgmomglhqyckyjpzcard"
+              },
+              "qiscqts": {
+                "entry": "src/app/qiscqts/qiscqts.module.ngfactory.js",
+                "sourceMaps": false,
+                "output": "qiscqts"
+              }
+            },
+            "uglify": false,
+            "hash": false,
+            "libs": {},
+            "serve": false,
+            "visualize": false,
+            "libsPath": "E:/momWorkSpace/reportForms/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+            "linkedNodeModules": "E:/momWorkSpace/reportForms/node_modules",
+            "assets": [],
+            "i18n": {
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryquery/i18n": "dist-rollup/bo-dgmomglhqybb-front/inventoryquery/i18n",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryquery/expressions": "dist-rollup/bo-dgmomglhqybb-front/inventoryquery/expressions",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryquery/metadata": "dist-rollup/bo-dgmomglhqybb-front/inventoryquery",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryquery/services/dist-rollup": "dist-rollup/bo-dgmomglhqybb-front/inventoryquery/services",
+              "projects/bo-dgmomglhqybb-front/src/app/locationinventory/i18n": "dist-rollup/bo-dgmomglhqybb-front/locationinventory/i18n",
+              "projects/bo-dgmomglhqybb-front/src/app/locationinventory/expressions": "dist-rollup/bo-dgmomglhqybb-front/locationinventory/expressions",
+              "projects/bo-dgmomglhqybb-front/src/app/locationinventory/metadata": "dist-rollup/bo-dgmomglhqybb-front/locationinventory",
+              "projects/bo-dgmomglhqybb-front/src/app/locationinventory/services/dist-rollup": "dist-rollup/bo-dgmomglhqybb-front/locationinventory/services",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryalert/i18n": "dist-rollup/bo-dgmomglhqybb-front/inventoryalert/i18n",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryalert/expressions": "dist-rollup/bo-dgmomglhqybb-front/inventoryalert/expressions",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryalert/metadata": "dist-rollup/bo-dgmomglhqybb-front/inventoryalert",
+              "projects/bo-dgmomglhqybb-front/src/app/inventoryalert/services/dist-rollup": "dist-rollup/bo-dgmomglhqybb-front/inventoryalert/services",
+              "projects/bo-dgmomglhqybb-front/src/app/overduequerysym/i18n": "dist-rollup/bo-dgmomglhqybb-front/overduequerysym/i18n",
+              "projects/bo-dgmomglhqybb-front/src/app/overduequerysym/expressions": "dist-rollup/bo-dgmomglhqybb-front/overduequerysym/expressions",
+              "projects/bo-dgmomglhqybb-front/src/app/overduequerysym/metadata": "dist-rollup/bo-dgmomglhqybb-front/overduequerysym",
+              "projects/bo-dgmomglhqybb-front/src/app/overduequerysym/services/dist-rollup": "dist-rollup/bo-dgmomglhqybb-front/overduequerysym/services",
+              "projects/bo-dgmomglhqybb-front/src/app/dgmomglhqyckyjpzcard/i18n": "dist-rollup/bo-dgmomglhqybb-front/dgmomglhqyckyjpzcard/i18n",
+              "projects/bo-dgmomglhqybb-front/src/app/dgmomglhqyckyjpzcard/expressions": "dist-rollup/bo-dgmomglhqybb-front/dgmomglhqyckyjpzcard/expressions",
+              "projects/bo-dgmomglhqybb-front/src/app/dgmomglhqyckyjpzcard/metadata": "dist-rollup/bo-dgmomglhqybb-front/dgmomglhqyckyjpzcard",
+              "projects/bo-dgmomglhqybb-front/src/app/dgmomglhqyckyjpzcard/services/dist-rollup": "dist-rollup/bo-dgmomglhqybb-front/dgmomglhqyckyjpzcard/services",
+              "projects/bo-dgmomglhqybb-front/src/app/qiscqts/i18n": "dist-rollup/bo-dgmomglhqybb-front/qiscqts/i18n",
+              "projects/bo-dgmomglhqybb-front/src/app/qiscqts/expressions": "dist-rollup/bo-dgmomglhqybb-front/qiscqts/expressions",
+              "projects/bo-dgmomglhqybb-front/src/app/qiscqts/metadata": "dist-rollup/bo-dgmomglhqybb-front/qiscqts",
+              "projects/bo-dgmomglhqybb-front/src/app/qiscqts/services/dist-rollup": "dist-rollup/bo-dgmomglhqybb-front/qiscqts/services"
+            }
+          },
+          "configurations": {
+            "production": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json?v=1733886754506",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "bo-dgmomglhqybb-front:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "bo-dgmomglhqybb-front:build:production"
+            },
+            "ci": {
+              "importmap": "/platform/runtime/common/web/runtime.common.manifest.json",
+              "libsPath": "请手工修改,参考示例：/builds/webadp/front-project-ci/node_modules/@farris/farris-rollup/src/build/libsWithNgFactory.json",
+              "linkedNodeModules": "请手工修改，参考示例：/builds/webadp/front-project-ci/node_modules",
+              "optimization": false,
+              "buildOptimizer": false,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": true,
+              "showCircularDependencies": false,
+              "aot": true,
+              "extractLicenses": false,
+              "statsJson": false,
+              "progress": false,
+              "vendorChunk": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "defaultProject": "bo-dgmomglhqybb-front"
+}

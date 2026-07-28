@@ -1,0 +1,128 @@
+{
+  "Header" : {
+    "Code" : "ApprovalConfirmationReplyService",
+    "Type" : "WebServiceComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYWGZX.DGMOMGLHQYWGZX.Front",
+    "CertId" : null,
+    "Name" : "审批确认回写",
+    "FileName" : "ApprovalConfirmationReplyService.wscmp",
+    "BizobjectID" : "b8480bfb-4ebb-acd3-87e3-547a1fcb44de",
+    "Language" : null,
+    "Extendable" : false,
+    "NameLanguage" : {
+      "zh-CHS" : "审批确认回写"
+    },
+    "ID" : "683c0aef-125d-460d-ba00-961c2cde56aa",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "id" : "683c0aef-125d-460d-ba00-961c2cde56aa",
+    "code" : "ApprovalConfirmationReplyService",
+    "name" : "审批确认回写",
+    "application" : "DGMOMPT",
+    "serviceUnit" : "DGMOMGL",
+    "version" : "1.0",
+    "operations" : [ {
+      "kind" : "DefaultOperation",
+      "code" : "generateNumber",
+      "name" : "generateNumber",
+      "uri" : "wtqdfkwh104_frm.IApprovalConfirmationReplyService.generateNumber^^generateNumber",
+      "returnType" : {
+        "kind" : "Object"
+      },
+      "parameters" : [ {
+        "kind" : "webserviceParameter",
+        "code" : "dataId",
+        "name" : "dataId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      }, {
+        "kind" : "webserviceParameter",
+        "code" : "beId",
+        "name" : "beId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      }, {
+        "kind" : "webserviceParameter",
+        "code" : "wfContext",
+        "name" : "wfContext",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      } ],
+      "extension" : {
+        "serviceId" : "wtqdfkwh104_frm.IApprovalConfirmationReplyService.generateNumber"
+      }
+    }, {
+      "kind" : "DefaultOperation",
+      "code" : "writeBack",
+      "name" : "writeBack",
+      "uri" : "wtqdfkwh104_frm.IApprovalConfirmationReplyService.writeBack^^writeBack",
+      "returnType" : {
+        "kind" : "Object"
+      },
+      "parameters" : [ {
+        "kind" : "webserviceParameter",
+        "code" : "dataId",
+        "name" : "dataId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      }, {
+        "kind" : "webserviceParameter",
+        "code" : "spjl",
+        "name" : "spjl",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      }, {
+        "kind" : "webserviceParameter",
+        "code" : "beId",
+        "name" : "beId",
+        "required" : true,
+        "parameterType" : {
+          "kind" : "Object"
+        },
+        "fetchValueMode" : "none"
+      } ],
+      "extension" : {
+        "serviceId" : "wtqdfkwh104_frm.IApprovalConfirmationReplyService.writeBack"
+      }
+    } ],
+    "resource" : {
+      "kind" : "RPC",
+      "serviceUnit" : "DGMOMGL",
+      "commonApi" : false,
+      "apiVersion" : "1.0.0",
+      "className" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.wtqdfkwh104_frm.IApprovalConfirmationReplyService"
+    },
+    "sourceInfo" : {
+      "type" : "cafIApi",
+      "serviceUnit" : "DGMOMGL",
+      "apiVersion" : "1.0.0",
+      "implementAssembly" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.wtqdfkwh104_frm.IApprovalConfirmationReplyService",
+      "interfaceAssembly" : "com.inspur.gs.dgmompt.dgmomgl.dgmomglhqywgzx.dgmomglhqywgzx.front.wtqdfkwh104_frm.IApprovalConfirmationReplyService",
+      "isCommonApi" : false
+    }
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYWGZX/bo-dgmomglhqywgzx-front/metadata/wscmp",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

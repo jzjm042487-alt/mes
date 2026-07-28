@@ -1,0 +1,158 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLSBZDForm_frm",
+    "Type" : "StateMachine",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+    "CertId" : null,
+    "Name" : "设备字典表单_frm",
+    "FileName" : "DGMOMGLSBZDForm_frm.sm",
+    "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "0efdf7a4-342e-46f8-a389-15fe1ff7a0d2",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "code" : null,
+    "name" : null,
+    "renderState" : {
+      "canRemove" : {
+        "condition" : [ {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'init'",
+          "relation" : "",
+          "rBracket" : ""
+        } ],
+        "name" : "删除",
+        "description" : ""
+      },
+      "editable" : {
+        "condition" : [ {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'add'",
+          "relation" : "or",
+          "rBracket" : ""
+        }, {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'edit'",
+          "relation" : "",
+          "rBracket" : ""
+        } ],
+        "name" : "可编辑",
+        "description" : ""
+      },
+      "canEdit" : {
+        "condition" : [ {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'init'",
+          "relation" : "",
+          "rBracket" : ""
+        } ],
+        "name" : "编辑",
+        "description" : ""
+      },
+      "canAdd" : {
+        "condition" : [ {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'init'",
+          "relation" : "",
+          "rBracket" : ""
+        } ],
+        "name" : "新增",
+        "description" : ""
+      },
+      "canSave" : {
+        "condition" : [ {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'add'",
+          "relation" : "or",
+          "rBracket" : ""
+        }, {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'edit'",
+          "relation" : "",
+          "rBracket" : ""
+        } ],
+        "name" : "保存",
+        "description" : ""
+      },
+      "canCancel" : {
+        "condition" : [ {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'add'",
+          "relation" : "or",
+          "rBracket" : ""
+        }, {
+          "lBracket" : "",
+          "source" : "state",
+          "compare" : "===",
+          "target" : "'edit'",
+          "relation" : "",
+          "rBracket" : ""
+        } ],
+        "name" : "取消",
+        "description" : ""
+      }
+    },
+    "state" : [ {
+      "state" : "add",
+      "name" : "新增",
+      "description" : "处于新增状态"
+    }, {
+      "state" : "init",
+      "name" : "初始",
+      "description" : "处于初始状态"
+    }, {
+      "state" : "edit",
+      "name" : "编辑",
+      "description" : "处于编辑状态"
+    } ],
+    "initialState" : "init",
+    "action" : {
+      "Cancel" : {
+        "name" : "取消",
+        "transitTo" : "init",
+        "description" : "取消并切换至初始状态"
+      },
+      "Create" : {
+        "name" : "创建",
+        "transitTo" : "add",
+        "description" : "新建并切换至新增状态"
+      },
+      "Edit" : {
+        "name" : "编辑",
+        "transitTo" : "edit",
+        "description" : "编辑并切换至编辑状态"
+      },
+      "Save" : {
+        "name" : "保存",
+        "transitTo" : "init",
+        "description" : "保存并切换至初始状态"
+      }
+    }
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/components",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

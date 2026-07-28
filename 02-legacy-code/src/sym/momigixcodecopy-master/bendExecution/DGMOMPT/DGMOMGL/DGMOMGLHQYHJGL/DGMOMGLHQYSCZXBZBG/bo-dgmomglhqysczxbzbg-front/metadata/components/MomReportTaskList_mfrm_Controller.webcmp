@@ -1,0 +1,54 @@
+{
+  "Header" : {
+    "Code" : "MomReportTaskList_mfrm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYSCZXBZBG.DGMOMGLHQYSCZXBZBG.Front",
+    "CertId" : null,
+    "Name" : "报工任务列表_mfrm_Controller",
+    "FileName" : "MomReportTaskList_mfrm_Controller.webcmp",
+    "BizobjectID" : "ee632341-a8c6-d43d-8963-cf7fe9d53d82",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "9f9d12c9-8f74-4a23-8b21-422169d95bde",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "报工任务列表_mfrm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/MomReportTaskList_mfrm_Controller.ts",
+      "className" : "MomReportTaskListMfrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "MomReportTaskList_mfrm_Controller",
+    "Id" : "9f9d12c9-8f74-4a23-8b21-422169d95bde",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "sendPageDatas",
+      "Name" : "传递页面数据",
+      "Description" : "",
+      "Id" : "db9a00a3-f17c-4442-8ca5-e36305c80de7",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "MomReportTaskListMfrmControllerService",
+    "FormCode" : "MomReportTaskList",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components/MomReportTaskList_mfrm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYSCZXBZBG/bo-dgmomglhqysczxbzbg-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"MomReportTaskList\",\"sourceCode\":\"import { BaseDataService, CommandService } from '@farris/mobile-command-services';\\r\\nimport { ViewModelContext } from '@farris/mobile-devkit';\\r\\n\\r\\nexport class MomReportTaskListMfrmControllerService extends BaseDataService {\\r\\n  private commandService: CommandService;\\r\\n  constructor(viewModelContext: ViewModelContext) {\\r\\n    super(viewModelContext)\\r\\n    this.commandService = this.getService<CommandService>(CommandService);\\r\\n  }\\r\\n  /**\\r\\n      * 传递页面数据\\r\\n      * @remarks \\r\\n      * @returns \\r\\n      */\\r\\n  sendPageDatas() {\\r\\n    // console.log(56)\\r\\n    //获取当前的变量赋值\\r\\n    var obj={\\r\\n      dispatchOrderId:this.viewModelContext.bindingData.dispatchOrderId,\\r\\n      teamId:this.viewModelContext.bindingData.teamId,\\r\\n      planDate:this.viewModelContext.bindingData.planDate\\r\\n    };\\r\\n    this.viewModelContext.uiState.senddatas=obj;\\r\\n    //调用路由跳转命令并且路由传参\\r\\n    this.commandService.execute('listpageviewmodelNavigate1');\\r\\n\\r\\n  }\\r\\n\\r\\n}\\r\\n\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

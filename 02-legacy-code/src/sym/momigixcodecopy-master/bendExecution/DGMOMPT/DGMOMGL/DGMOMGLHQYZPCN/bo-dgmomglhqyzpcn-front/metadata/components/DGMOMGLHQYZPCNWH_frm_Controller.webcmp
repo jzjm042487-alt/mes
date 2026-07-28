@@ -1,0 +1,76 @@
+{
+  "Header" : {
+    "Code" : "DGMOMGLHQYZPCNWH_frm_Controller",
+    "Type" : "WebComponent",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLHQYZPCN.DGMOMGLHQYZPCN.Front",
+    "CertId" : null,
+    "Name" : "装配产能维护_frm_Controller",
+    "FileName" : "DGMOMGLHQYZPCNWH_frm_Controller.webcmp",
+    "BizobjectID" : "5102982f-8d62-d7ff-9bdf-d919f2b58263",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "c16577a0-c45b-4b29-8cfa-99ec8d6e3247",
+    "IsTranslating" : false
+  },
+  "Refs" : [ ],
+  "Content" : {
+    "name" : "装配产能维护_frm_Controller",
+    "application" : null,
+    "serviceUnit" : null,
+    "version" : null,
+    "refStructures" : [ ],
+    "resource" : {
+      "sourceFile" : "DGMOMPT/DGMOMGL/DGMOMGLHQYZPCN/bo-dgmomglhqyzpcn-front/metadata/components/DGMOMGLHQYZPCNWH_frm_Controller.ts",
+      "className" : "DGMOMGLHQYZPCNWHFrmControllerService",
+      "kind" : "TypeScriptClass"
+    },
+    "Code" : "DGMOMGLHQYZPCNWH_frm_Controller",
+    "Id" : "c16577a0-c45b-4b29-8cfa-99ec8d6e3247",
+    "Description" : null,
+    "Operations" : [ {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "mysave",
+      "Name" : "自定义保存关闭",
+      "Description" : "",
+      "Id" : "4a60aa78-30e8-4041-8aae-3b6913d7d32d",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "myload",
+      "Name" : "自定义load",
+      "Description" : "",
+      "Id" : "f14953e7-4d95-4cab-9796-49664b900623",
+      "Parameters" : null
+    }, {
+      "dict" : null,
+      "uri" : null,
+      "returnType" : null,
+      "kind" : "DefaultOperation",
+      "extensionKeys" : null,
+      "Code" : "myedel",
+      "Name" : "自定义删除",
+      "Description" : "",
+      "Id" : "b21091cd-a94b-44c9-a485-2c8ebff0fae6",
+      "Parameters" : null
+    } ],
+    "IsCommon" : false,
+    "ClassName" : "DGMOMGLHQYZPCNWHFrmControllerService",
+    "FormCode" : "DGMOMGLHQYZPCNWH",
+    "Source" : "DGMOMPT/DGMOMGL/DGMOMGLHQYZPCN/bo-dgmomglhqyzpcn-front/metadata/components/DGMOMGLHQYZPCNWH_frm_Controller.ts"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLHQYZPCN/bo-dgmomglhqyzpcn-front/metadata/components",
+  "ExtendProperty" : "{\"IsCommon\":false,\"FormCode\":\"DGMOMGLHQYZPCNWH\",\"sourceCode\":\"import { Injectable } from '@angular/core';\\r\\nimport { FormMessageService, BeActionService, FormLoadingService, CommandService } from '@farris/command-services';\\r\\nimport { Repository, BindingData, CommandContext, FrameContext, AppContext, BindingList } from '@farris/devkit';\\r\\nimport { ResponseInfo, BefRepository } from '@farris/bef';\\r\\n@Injectable()\\r\\nexport class DGMOMGLHQYZPCNWHFrmControllerService {\\r\\n  constructor(private frameContext: FrameContext, private beActionService: BeActionService,\\r\\n    private commandService: CommandService,\\r\\n    private messageService: FormMessageService,\\r\\n    private appContext: AppContext) { }\\r\\n\\r\\n  /**\\r\\n    *自定义保存关闭\\r\\n    * @remarks \\r\\n    * @returns \\r\\n    */\\r\\n  mysave() {\\r\\n    // console.log(6666)\\r\\n    let data = this.frameContext.appContext.componentManager.get(['data-grid-component', 'dataGrid']).data;\\r\\n    let flag = data.some((val, index) => {\\r\\n      if (val.momLowerLimitTurns == null && val.momUpperLimitTurns == null) {\\r\\n        this.messageService.error(`请输入圈数上限值或者圈数下限值!`)\\r\\n        return true\\r\\n      }\\r\\n      else if (val.momUpperLimitTurns != null && val.momLowerLimitTurns >= val.momUpperLimitTurns) {\\r\\n        this.messageService.error(`第${index + 1}行,圈数下限值不能大于圈数上限值！`)\\r\\n        return true\\r\\n      }\\r\\n      else if (val.momLowerLimitTurns != null && val.momLowerLimitOperator == null) {\\r\\n        this.messageService.error(`第${index + 1}行已经选择了圈数下限值,请选择的圈数下限值比较符！`)\\r\\n        return true\\r\\n      } else if (val.momUpperLimitTurns != null && val.momUpperLimitOperator == null) {\\r\\n        this.messageService.error(`第${index + 1}行已经选择了圈数上限值,请选择的圈数上限值比较符！`)\\r\\n        return true\\r\\n      } else {\\r\\n        return false\\r\\n      }\\r\\n    })\\r\\n    console.log(flag)\\r\\n    //调用推送数据\\r\\n    if (flag == true) {\\r\\n      return\\r\\n    } else {\\r\\n      //调用系统保存方法\\r\\n      this.commandService.execute(\\\"Save1\\\").subscribe(() => {\\r\\n        const repository = this.frameContext.repository as BefRepository<any>;\\r\\n        const requestInfo = repository.restService.buildRequestInfo();\\r\\n        //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n        const actionUri = 'pushingdata';//推送数据\\r\\n        const body = {\\r\\n          requestInfo: requestInfo\\r\\n        }\\r\\n        const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n        action$.subscribe(() => {\\r\\n          this.frameContext.repository.updateById('').subscribe(() => {\\r\\n            // this.messageService.info(\\\"保存成功!\\\");\\r\\n            this.commandService.execute(\\\"rootviewmodelClose1\\\")\\r\\n          })\\r\\n        })\\r\\n      });\\r\\n    }\\r\\n\\r\\n  }\\r\\n\\r\\n\\r\\n  /**自定义load\\r\\n   * \\r\\n   */\\r\\n  myload() {\\r\\n    let action = this.frameContext.appContext.frameContextManager.getFrameContextById(\\\"root-component\\\").viewModel.uiState['action'];\\r\\n    this.commandService.execute(\\\"Load1\\\").subscribe(() => {\\r\\n      if (action == 'Add1') {\\r\\n        this.commandService.execute(\\\"Add1\\\")\\r\\n      } else if (action == 'Edit1') {\\r\\n        this.commandService.execute(\\\"Edit1\\\")\\r\\n      }\\r\\n    })\\r\\n\\r\\n  }\\r\\n\\r\\n\\r\\n    /**\\r\\n*自定义删除\\r\\n* @remarks \\r\\n* @returns \\r\\n*/\\r\\n  myedel() {\\r\\n    console.log(66)\\r\\n    //调用系统保存方法\\r\\n    this.commandService.execute(\\\"rootviewmodelRemoveRows1\\\").subscribe(() => {\\r\\n      const repository = this.frameContext.repository as BefRepository<any>;\\r\\n      const requestInfo = repository.restService.buildRequestInfo();\\r\\n      //此处actionUri为报销单列表Eapi中稽核动作URI尾部字段\\r\\n      const actionUri = 'pushingdata';//推送数据\\r\\n      const body = {\\r\\n        requestInfo: requestInfo\\r\\n      }\\r\\n      const action$ = this.beActionService.invokeAction(actionUri, 'PUT', null, null, body);\\r\\n      action$.subscribe(() => {\\r\\n        this.frameContext.repository.updateById('').subscribe(() => {\\r\\n          this.commandService.execute(\\\"rootviewmodelClose1\\\")\\r\\n        })\\r\\n      })\\r\\n    });\\r\\n  }\\r\\n\\r\\n\\r\\n}\"}",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

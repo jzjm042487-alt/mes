@@ -1,0 +1,148 @@
+{
+  "Header" : {
+    "Code" : "HqySbJPWDLookup",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+    "CertId" : null,
+    "Name" : "设备节拍维度帮助",
+    "FileName" : "HqySbJPWDLookup.hlp",
+    "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "370923a8-bfe3-45a9-8244-9536bca9625d",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "7febcc4e-f909-4a0e-b6cf-b7f6b6a125d0",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front",
+      "Code" : "HqySbJPWDLookup.hlp",
+      "Name" : "HqySbJPWDLookup.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "6412523c-ca77-55aa-946e-4752a00e22bb"
+    }
+  } ],
+  "Content" : {
+    "code" : "HqySbJPWDLookup",
+    "name" : "设备节拍维度帮助",
+    "version" : "0.0.2",
+    "id" : "370923a8-bfe3-45a9-8244-9536bca9625d",
+    "title" : "设备节拍维度帮助",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "momStatisticalDi",
+    "textFieldName" : "节拍维度",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "momStatisticalDi",
+        "title" : "节拍维度",
+        "width" : 100,
+        "fieldPath" : "MomStatisticalDi",
+        "fieldType" : "StringType",
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-back/metadata/be/DGMOMGLHqySBDirect.be",
+      "sourceName" : "设备管理字典",
+      "sourceId" : "9c87d2c3-e40a-4e4c-bf81-b385ffc519fb",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/lookups/HqySbJPWDLookup_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLSYMXTSJSBGL.DGMOMGLSYMXTSJSBGL.Front.Vo.HqySbJPWDLookup_hlp",
+      "voSourceId" : "7cee6252-9738-4c0c-a5d8-e098ec9431d8",
+      "conditions" : [ ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 10, 20, 30, 50 ],
+        "pageSize" : 20,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "sourceType" : "vo",
+        "sourceUri" : null,
+        "name" : "设备节拍维度帮助_ViewObject",
+        "id" : "7cee6252-9738-4c0c-a5d8-e098ec9431d8",
+        "entities" : [ {
+          "name" : "设备管理字典",
+          "id" : "791c12ce-e243-4244-8ec9-78abed04fad0",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "originalId" : "ba86430d-f689-452d-9a18-0f392107ff7d",
+              "name" : "主键",
+              "id" : "ba86430d-f689-452d-9a18-0f392107ff7d_ID",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "bindingPath" : "id",
+              "bindingField" : "id",
+              "code" : "ID",
+              "label" : "id",
+              "parentPath" : ""
+            }, {
+              "$type" : "SimpleField",
+              "originalId" : "442f6c23-21d9-4cdd-87b7-405a512cc291",
+              "name" : "节拍维度",
+              "id" : "442f6c23-21d9-4cdd-87b7-405a512cc291_MomStatisticalDi",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomStatisticalDi",
+              "bindingPath" : "momStatisticalDi",
+              "bindingField" : "momStatisticalDi",
+              "code" : "MomStatisticalDi",
+              "label" : "momStatisticalDi",
+              "parentPath" : ""
+            } ],
+            "entities" : [ ],
+            "primary" : "id",
+            "name" : "DGMOMGLHqySBDirect",
+            "displayName" : "设备管理字典"
+          },
+          "code" : "DGMOMGLHqySBDirect",
+          "label" : "dgmomglHqySBDirects"
+        } ],
+        "variables" : [ ],
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "code" : "HqySbJPWDLookup_hlp"
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2023-06-20 10:18:33"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLSYMXTSJSBGL/bo-dgmomglsymxtsjsbgl-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

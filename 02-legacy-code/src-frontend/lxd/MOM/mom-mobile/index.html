@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0,user-scalable=no"
+    />
+    <title>MOM系统</title>
+
+    <!--FARRIS <script src="/platform/runtime/common/web/gsprtf/gsp.rtf.mobile.core.js"></script>
+    <script src="/platform/common/web/system.js"></script> FARRIS-->
+  </head>
+  <style>
+    .i-load-a {
+      animation: ellipsisAnima1 infinite 3s linear;
+      opacity: 0;
+    }
+    .i-load-b {
+      animation: ellipsisAnima2 infinite 3s linear;
+      opacity: 0;
+    }
+    .i-load-c {
+      animation: ellipsisAnima3 infinite 3s linear;
+      opacity: 0;
+    }
+    @keyframes ellipsisAnima1 {
+      0% {
+        opacity: 0;
+      }
+      25% {
+        opacity: 1;
+      }
+      99% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+    @keyframes ellipsisAnima2 {
+      0% {
+        opacity: 0;
+      }
+      25% {
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      99% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+    @keyframes ellipsisAnima3 {
+      0% {
+        opacity: 0;
+      }
+      50% {
+        opacity: 0;
+      }
+      75% {
+        opacity: 1;
+      }
+      99% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+  </style>
+  <body>
+    <div id="VueApp">
+      <p style="text-align: center">
+        加载中<b class="i-load-a">&nbsp;.</b><b class="i-load-b">&nbsp;.</b
+        ><b class="i-load-c">&nbsp;.</b>
+      </p>
+    </div>
+
+<!--FARRIS
+    <script>
+    // 生产环境下，加载farris-app.js
+    var body = document.getElementsByTagName('body')[0]
+    var nowTime = new Date().getTime()
+
+    var commonScriptElem = document.createElement('script')
+    commonScriptElem.src =
+      '/platform/common/web/@farris/mobile-common.js?v=' + nowTime
+    body.appendChild(commonScriptElem)
+
+    var manifestScriptElem = document.createElement('script')
+    manifestScriptElem.type = 'systemjs-importmap'
+    manifestScriptElem.src =
+      '/platform/runtime/common/web/runtime.common.compact.manifest.json?v=' +
+      nowTime
+    body.appendChild(manifestScriptElem)
+    System.import('./farris-app.js')
+    </script>
+FARRIS-->
+    <script>
+      /* APP高度设置 */
+      let container = document.getElementById('VueApp')
+      let brHeight = document.documentElement.clientHeight
+      container.style.height = brHeight + 'px'
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

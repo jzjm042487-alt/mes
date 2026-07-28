@@ -1,0 +1,11 @@
+package com.yuejun.springboot.lj.flawDetectionPlan102.entity;
+
+/**
+ * @author LJ
+ * @DESC
+ * @date 2026/4/13$
+ * @see
+ */
+public class FlawDetectionPlan {
+
+}

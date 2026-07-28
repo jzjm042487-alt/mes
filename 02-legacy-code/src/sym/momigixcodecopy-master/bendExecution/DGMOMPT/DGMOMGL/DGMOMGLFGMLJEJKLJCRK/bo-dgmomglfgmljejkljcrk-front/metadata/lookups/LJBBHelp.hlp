@@ -1,0 +1,1042 @@
+{
+  "Header" : {
+    "Code" : "LJBBHelp",
+    "Type" : "HelpMetadata",
+    "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLFGMLJEJKLJCRK.DGMOMGLFGMLJEJKLJCRK.Front",
+    "CertId" : null,
+    "Name" : "零件报表帮助",
+    "FileName" : "LJBBHelp.hlp",
+    "BizobjectID" : "e4ca6269-6433-35bc-95bc-65eabfc962d4",
+    "Language" : null,
+    "Extendable" : false,
+    "ID" : "25ec1178-75ba-461e-8ea5-33f427e21f49",
+    "IsTranslating" : false
+  },
+  "Refs" : [ {
+    "DependentMetadata" : {
+      "ID" : "b4ff5e96-4235-4b33-b33a-1da02ee9049f",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLFGMLJEJKLJCRK.DGMOMGLFGMLJEJKLJCRK.Front",
+      "Code" : "LJBBHelp_hlp",
+      "Name" : "零件报表帮助_ViewObject",
+      "Type" : "GSPViewModel",
+      "BizobjectID" : "e4ca6269-6433-35bc-95bc-65eabfc962d4"
+    }
+  }, {
+    "DependentMetadata" : {
+      "ID" : "25f2ec2f-1e3e-4321-866d-c1165b212f4c",
+      "CertId" : null,
+      "NameSpace" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLFGMLJEJKLJCRK.DGMOMGLFGMLJEJKLJCRK.Front",
+      "Code" : "LJBBHelp.hlp",
+      "Name" : "LJBBHelp.hlp",
+      "Type" : "ResourceMetadata",
+      "BizobjectID" : "e4ca6269-6433-35bc-95bc-65eabfc962d4"
+    }
+  } ],
+  "Content" : {
+    "code" : "LJBBHelp",
+    "name" : "零件报表帮助",
+    "version" : "0.0.2",
+    "id" : "25ec1178-75ba-461e-8ea5-33f427e21f49",
+    "title" : "零件报表帮助",
+    "idField" : "id",
+    "idFieldName" : "主键",
+    "textField" : "currentInventory",
+    "textFieldName" : "当前·库存",
+    "valueField" : "id",
+    "valueFieldName" : "主键",
+    "displayType" : "List",
+    "description" : "",
+    "dataSource" : {
+      "columns" : [ {
+        "field" : "currentInventory",
+        "title" : "当前库存",
+        "width" : 100,
+        "fieldPath" : "CurrentInventory",
+        "fieldType" : "NumericType",
+        "supportSearch" : false,
+        "align" : "left",
+        "formatter" : {
+          "type" : "number",
+          "options" : {
+            "precision" : 2
+          }
+        },
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momPartList.momPartList_CompName",
+        "title" : "零件名称",
+        "width" : 100,
+        "fieldPath" : "MomPartList.MomPartList_CompName",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momPartList.momPartList_CompCode",
+        "title" : "零件编码",
+        "width" : 100,
+        "fieldPath" : "MomPartList.MomPartList_CompCode",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momPartList.momPartList_Drawing",
+        "title" : "图号(零件图)",
+        "width" : 100,
+        "fieldPath" : "MomPartList.MomPartList_Drawing",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momPartList.momPartList_Mrl",
+        "title" : "材料",
+        "width" : 100,
+        "fieldPath" : "MomPartList.MomPartList_Mrl",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momPartList.momPartList_PlmGuige",
+        "title" : "PLM零件规格",
+        "width" : 100,
+        "fieldPath" : "MomPartList.MomPartList_PlmGuige",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momPartList.momPartList_RouteLine",
+        "title" : "工艺路线",
+        "width" : 100,
+        "fieldPath" : "MomPartList.MomPartList_RouteLine",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momGoodsAllocation.momGoodsAllocation_MomGoodsAllocation",
+        "title" : "货位",
+        "width" : 100,
+        "fieldPath" : "MomGoodsAllocation.MomGoodsAllocation_MomGoodsAllocation",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      }, {
+        "field" : "momReservoirArea.momReservoirArea_MomReservoirAreaName",
+        "title" : "库区名称",
+        "width" : 100,
+        "fieldPath" : "MomReservoirArea.MomReservoirArea_MomReservoirAreaName",
+        "fieldType" : null,
+        "supportSearch" : true,
+        "align" : "left",
+        "formatter" : null,
+        "sortable" : false,
+        "order" : null,
+        "hAlign" : "left"
+      } ],
+      "sourceType" : "BE",
+      "sourcePath" : "DGMOMPT/DGMOMGL/DGMOMGLFGMLJEJKLJCRK/bo-dgmomglfgmljejkljcrk-back/metadata/be/DGMOMGLSYMLJCRKBB.be",
+      "sourceName" : "零件出入库报表",
+      "sourceId" : "7f251ff8-84a7-406c-ac43-7276aad701ae",
+      "uri" : "DGMOMPT/DGMOMGL/DGMOMGLFGMLJEJKLJCRK/bo-dgmomglfgmljejkljcrk-front/metadata/lookups/LJBBHelp_hlp.vo",
+      "vmCode" : "Inspur.GS.DGMOMPT.DGMOMGL.DGMOMGLFGMLJEJKLJCRK.DGMOMGLFGMLJEJKLJCRK.Front.Vo.LJBBHelp_hlp",
+      "voSourceId" : "b4ff5e96-4235-4b33-b33a-1da02ee9049f",
+      "conditions" : [ {
+        "filterField" : "CurrentInventory",
+        "filterNode" : null,
+        "value" : "0",
+        "inValues" : null,
+        "excludeEscapeCharacter" : [ ],
+        "enableEscape" : true,
+        "relation" : 0,
+        "expresstype" : 0,
+        "compare" : 2,
+        "customConditionValue" : null,
+        "rbracket" : "",
+        "lbracket" : "",
+        "parsed" : false
+      } ],
+      "sorts" : [ ],
+      "pageInfo" : {
+        "pageList" : [ 50, 100, 200, 500, 2000 ],
+        "pageSize" : 50,
+        "pageIndex" : 0,
+        "enablePager" : true
+      },
+      "treeInfo" : {
+        "loadDataType" : "async",
+        "layerType" : "pathcode",
+        "dataField" : "",
+        "pathField" : "path",
+        "layerField" : "layer",
+        "isDetailField" : "isDetail",
+        "onlySelectLeaf" : false,
+        "parentField" : "parentElement",
+        "treeDataIsInit" : false
+      }
+    },
+    "navigation" : null,
+    "languages" : null,
+    "schema" : {
+      "main" : {
+        "eapiId" : null,
+        "eapiCode" : null,
+        "eapiName" : null,
+        "eapiNameSpace" : null,
+        "voPath" : null,
+        "voNameSpace" : null,
+        "name" : "零件报表帮助_ViewObject",
+        "id" : "ec13d241-1665-4e15-b5ae-8997fbab3c14",
+        "sourceType" : "vo",
+        "sourceUri" : null,
+        "code" : "LJBBHelp_hlp",
+        "variables" : [ ],
+        "extendProperties" : {
+          "enableStdTimeFormat" : true
+        },
+        "entities" : [ {
+          "name" : "零件出入库报表",
+          "id" : "a4f260b1-a214-45e7-b71e-67de032250a5",
+          "type" : {
+            "$type" : "EntityType",
+            "fields" : [ {
+              "$type" : "SimpleField",
+              "name" : "主键",
+              "id" : "07fdbc9e-d291-4275-80a4-7b0ec1034ccd",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "ID",
+              "label" : "id",
+              "bindingField" : "id",
+              "bindingPath" : "id",
+              "originalId" : "07fdbc9e-d291-4275-80a4-7b0ec1034ccd",
+              "code" : "ID"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "版本",
+              "id" : "2a862607-9aaa-46c1-bca8-2baba1f6c7bf",
+              "type" : {
+                "$type" : "DateTimeType"
+              },
+              "path" : "Version",
+              "label" : "version",
+              "bindingField" : "version",
+              "bindingPath" : "version",
+              "originalId" : "2a862607-9aaa-46c1-bca8-2baba1f6c7bf",
+              "code" : "Version"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "仓库id",
+              "id" : "c969ffc9-af7b-4594-8755-bf2b5c91339c",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "仓库id",
+                  "id" : "2f2df651-8376-43ca-b2b7-a20306bd6cb9",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWarehouseId.MomWarehouseId",
+                  "label" : "momWarehouseId",
+                  "bindingField" : "momWarehouseId",
+                  "bindingPath" : "momWarehouseId.momWarehouseId",
+                  "originalId" : "2f2df651-8376-43ca-b2b7-a20306bd6cb9",
+                  "code" : "MomWarehouseId"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "0250af9e-5fa6-4829-b7ec-2aec405f973e",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWarehouseId.MomWarehouseId_ID",
+                  "label" : "momWarehouseId_ID",
+                  "bindingField" : "momWarehouseId_MomWarehouseId_ID",
+                  "bindingPath" : "momWarehouseId.momWarehouseId_ID",
+                  "originalId" : "0250af9e-5fa6-4829-b7ec-2aec405f973e",
+                  "code" : "ID"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "仓库名称",
+                  "id" : "97240715-9e20-4b36-a05a-97fbc5c1bb2f",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWarehouseId.MomWarehouseId_MomWarehouseName",
+                  "label" : "momWarehouseId_MomWarehouseName",
+                  "bindingField" : "momWarehouseId_MomWarehouseId_MomWarehouseName",
+                  "bindingPath" : "momWarehouseId.momWarehouseId_MomWarehouseName",
+                  "originalId" : "97240715-9e20-4b36-a05a-97fbc5c1bb2f",
+                  "code" : "MomWarehouseName"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "仓库编码",
+                  "id" : "87bda862-eaa9-45aa-bf4b-4e8753bba565",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomWarehouseId.MomWarehouseId_MomWarehouseCode",
+                  "label" : "momWarehouseId_MomWarehouseCode",
+                  "bindingField" : "momWarehouseId_MomWarehouseId_MomWarehouseCode",
+                  "bindingPath" : "momWarehouseId.momWarehouseId_MomWarehouseCode",
+                  "originalId" : "87bda862-eaa9-45aa-bf4b-4e8753bba565",
+                  "code" : "MomWarehouseCode"
+                } ],
+                "primary" : "momWarehouseId",
+                "entities" : [ ]
+              },
+              "path" : "MomWarehouseId",
+              "label" : "momWarehouseId",
+              "bindingField" : "momWarehouseId",
+              "bindingPath" : "momWarehouseId",
+              "originalId" : "c969ffc9-af7b-4594-8755-bf2b5c91339c",
+              "code" : "MomWarehouseId"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "库区id",
+              "id" : "b893d691-1130-4473-836d-dac54884b6f7",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "库区id",
+                  "id" : "2d026127-62e0-4b7c-b757-aa713ac7482f",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomReservoirArea.MomReservoirArea",
+                  "label" : "momReservoirArea",
+                  "bindingField" : "momReservoirArea",
+                  "bindingPath" : "momReservoirArea.momReservoirArea",
+                  "originalId" : "2d026127-62e0-4b7c-b757-aa713ac7482f",
+                  "code" : "MomReservoirArea"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "e5f1b961-e627-4752-b7d3-97b24077dd3b",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomReservoirArea.MomReservoirArea_ID",
+                  "label" : "momReservoirArea_ID",
+                  "bindingField" : "momReservoirArea_MomReservoirArea_ID",
+                  "bindingPath" : "momReservoirArea.momReservoirArea_ID",
+                  "originalId" : "e5f1b961-e627-4752-b7d3-97b24077dd3b",
+                  "code" : "ID"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "库区编码",
+                  "id" : "75d18212-7d28-4d59-b6d2-1c6fed51b958",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomReservoirArea.MomReservoirArea_MomReservoirAreaCode",
+                  "label" : "momReservoirArea_MomReservoirAreaCode",
+                  "bindingField" : "momReservoirArea_MomReservoirArea_MomReservoirAreaCode",
+                  "bindingPath" : "momReservoirArea.momReservoirArea_MomReservoirAreaCode",
+                  "originalId" : "75d18212-7d28-4d59-b6d2-1c6fed51b958",
+                  "code" : "MomReservoirAreaCode"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "库区名称",
+                  "id" : "3ea8e9c3-00ae-4bcb-b379-3c42f87b7b6e",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomReservoirArea.MomReservoirArea_MomReservoirAreaName",
+                  "label" : "momReservoirArea_MomReservoirAreaName",
+                  "bindingField" : "momReservoirArea_MomReservoirArea_MomReservoirAreaName",
+                  "bindingPath" : "momReservoirArea.momReservoirArea_MomReservoirAreaName",
+                  "originalId" : "3ea8e9c3-00ae-4bcb-b379-3c42f87b7b6e",
+                  "code" : "MomReservoirAreaName"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "库区类型",
+                  "id" : "82f6eb62-c37d-4ce7-be3c-589db8f7f8df",
+                  "type" : {
+                    "$type" : "EnumType",
+                    "valueType" : {
+                      "$type" : "StringType",
+                      "length" : 36,
+                      "name" : "String",
+                      "displayName" : "字符串"
+                    },
+                    "enumValues" : [ {
+                      "name" : "普通存储",
+                      "value" : "0"
+                    }, {
+                      "name" : "烘焙存储",
+                      "value" : "1"
+                    }, {
+                      "name" : "在制品存储",
+                      "value" : "2"
+                    }, {
+                      "name" : "超期检修存储",
+                      "value" : "3"
+                    } ]
+                  },
+                  "path" : "MomReservoirArea.MomReservoirArea_MomReservoirAreaType",
+                  "label" : "momReservoirArea_MomReservoirAreaType",
+                  "bindingField" : "momReservoirArea_MomReservoirArea_MomReservoirAreaType",
+                  "bindingPath" : "momReservoirArea.momReservoirArea_MomReservoirAreaType",
+                  "originalId" : "82f6eb62-c37d-4ce7-be3c-589db8f7f8df",
+                  "code" : "MomReservoirAreaType"
+                } ],
+                "primary" : "momReservoirArea",
+                "entities" : [ ]
+              },
+              "path" : "MomReservoirArea",
+              "label" : "momReservoirArea",
+              "bindingField" : "momReservoirArea",
+              "bindingPath" : "momReservoirArea",
+              "originalId" : "b893d691-1130-4473-836d-dac54884b6f7",
+              "code" : "MomReservoirArea"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "入库货位",
+              "id" : "4fd0b71f-9c6c-4412-a64e-0789599db0ab",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "入库货位",
+                  "id" : "c130bc53-01e1-48f9-b388-e56882a1e678",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomGoodsAllocation.MomGoodsAllocation",
+                  "label" : "momGoodsAllocation",
+                  "bindingField" : "momGoodsAllocation",
+                  "bindingPath" : "momGoodsAllocation.momGoodsAllocation",
+                  "originalId" : "c130bc53-01e1-48f9-b388-e56882a1e678",
+                  "code" : "MomGoodsAllocation"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "712a982d-acac-4c7b-92bd-213dcf524013",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomGoodsAllocation.MomGoodsAllocation_ID",
+                  "label" : "momGoodsAllocation_ID",
+                  "bindingField" : "momGoodsAllocation_MomGoodsAllocation_ID",
+                  "bindingPath" : "momGoodsAllocation.momGoodsAllocation_ID",
+                  "originalId" : "712a982d-acac-4c7b-92bd-213dcf524013",
+                  "code" : "ID"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "货位",
+                  "id" : "fdf72c8c-7791-47e6-8c0e-d12d6b37503f",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomGoodsAllocation.MomGoodsAllocation_MomGoodsAllocation",
+                  "label" : "momGoodsAllocation_MomGoodsAllocation",
+                  "bindingField" : "momGoodsAllocation_MomGoodsAllocation_MomGoodsAllocation",
+                  "bindingPath" : "momGoodsAllocation.momGoodsAllocation_MomGoodsAllocation",
+                  "originalId" : "fdf72c8c-7791-47e6-8c0e-d12d6b37503f",
+                  "code" : "MomGoodsAllocation"
+                } ],
+                "primary" : "momGoodsAllocation",
+                "entities" : [ ]
+              },
+              "path" : "MomGoodsAllocation",
+              "label" : "momGoodsAllocation",
+              "bindingField" : "momGoodsAllocation",
+              "bindingPath" : "momGoodsAllocation",
+              "originalId" : "4fd0b71f-9c6c-4412-a64e-0789599db0ab",
+              "code" : "MomGoodsAllocation"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "生产计划id",
+              "id" : "0345b30c-69fc-418b-bdf6-d4d215052af3",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "生产计划id",
+                  "id" : "8defe892-1072-4537-912a-73e1b8c61347",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomProductionPlan.MomProductionPlan",
+                  "label" : "momProductionPlan",
+                  "bindingField" : "momProductionPlan",
+                  "bindingPath" : "momProductionPlan.momProductionPlan",
+                  "originalId" : "8defe892-1072-4537-912a-73e1b8c61347",
+                  "code" : "MomProductionPlan"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "02bc37af-34ca-43c3-ae5b-21c06744e9af",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomProductionPlan.MomProductionPlan_ID",
+                  "label" : "momProductionPlan_ID",
+                  "bindingField" : "momProductionPlan_MomProductionPlan_ID",
+                  "bindingPath" : "momProductionPlan.momProductionPlan_ID",
+                  "originalId" : "02bc37af-34ca-43c3-ae5b-21c06744e9af",
+                  "code" : "ID"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "工号",
+                  "id" : "f9b1f92b-6d43-4b5d-b4b9-62cc8174e175",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomProductionPlan.MomProductionPlan_momJobNumber",
+                  "label" : "momProductionPlan_momJobNumber",
+                  "bindingField" : "momProductionPlan_MomProductionPlan_momJobNumber",
+                  "bindingPath" : "momProductionPlan.momProductionPlan_momJobNumber",
+                  "originalId" : "f9b1f92b-6d43-4b5d-b4b9-62cc8174e175",
+                  "code" : "momJobNumber"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "部件图号",
+                  "id" : "6fc87f92-9325-4b40-ae10-a6f7f7136e0f",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomProductionPlan.MomProductionPlan_momPartsDrawingNumber",
+                  "label" : "momProductionPlan_momPartsDrawingNumber",
+                  "bindingField" : "momProductionPlan_MomProductionPlan_momPartsDrawingNumber",
+                  "bindingPath" : "momProductionPlan.momProductionPlan_momPartsDrawingNumber",
+                  "originalId" : "6fc87f92-9325-4b40-ae10-a6f7f7136e0f",
+                  "code" : "momPartsDrawingNumber"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "部件名称",
+                  "id" : "61879ad3-9296-4c79-9b01-67736692b0de",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomProductionPlan.MomProductionPlan_momPartsDrawingName",
+                  "label" : "momProductionPlan_momPartsDrawingName",
+                  "bindingField" : "momProductionPlan_MomProductionPlan_momPartsDrawingName",
+                  "bindingPath" : "momProductionPlan.momProductionPlan_momPartsDrawingName",
+                  "originalId" : "61879ad3-9296-4c79-9b01-67736692b0de",
+                  "code" : "momPartsDrawingName"
+                } ],
+                "primary" : "momProductionPlan",
+                "entities" : [ ]
+              },
+              "path" : "MomProductionPlan",
+              "label" : "momProductionPlan",
+              "bindingField" : "momProductionPlan",
+              "bindingPath" : "momProductionPlan",
+              "originalId" : "0345b30c-69fc-418b-bdf6-d4d215052af3",
+              "code" : "MomProductionPlan"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "零件清单id",
+              "id" : "01ab5b39-abd9-4d67-8d77-47e348103f12",
+              "type" : {
+                "$type" : "EntityType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "name" : "零件清单id",
+                  "id" : "aa137326-0e36-45dd-b365-4e1b7ad4a8c5",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList",
+                  "label" : "momPartList",
+                  "bindingField" : "momPartList",
+                  "bindingPath" : "momPartList.momPartList",
+                  "originalId" : "aa137326-0e36-45dd-b365-4e1b7ad4a8c5",
+                  "code" : "MomPartList"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "主键",
+                  "id" : "3ca280d8-5553-4818-89c7-bfa7efc1258f",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_ID",
+                  "label" : "momPartList_ID",
+                  "bindingField" : "momPartList_MomPartList_ID",
+                  "bindingPath" : "momPartList.momPartList_ID",
+                  "originalId" : "3ca280d8-5553-4818-89c7-bfa7efc1258f",
+                  "code" : "ID"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "出产车间",
+                  "id" : "795805a3-66b5-4db1-9a67-4ae549ffdd5f",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Farm",
+                  "label" : "momPartList_Farm",
+                  "bindingField" : "momPartList_MomPartList_Farm",
+                  "bindingPath" : "momPartList.momPartList_Farm",
+                  "originalId" : "795805a3-66b5-4db1-9a67-4ae549ffdd5f",
+                  "code" : "Farm"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "图号(零件图)",
+                  "id" : "0b235ada-c4c0-4037-a826-f791c237c196",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Drawing",
+                  "label" : "momPartList_Drawing",
+                  "bindingField" : "momPartList_MomPartList_Drawing",
+                  "bindingPath" : "momPartList.momPartList_Drawing",
+                  "originalId" : "0b235ada-c4c0-4037-a826-f791c237c196",
+                  "code" : "Drawing"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "零件编码",
+                  "id" : "1134a0f9-d018-4abd-8616-b1a1240bd528",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_CompCode",
+                  "label" : "momPartList_CompCode",
+                  "bindingField" : "momPartList_MomPartList_CompCode",
+                  "bindingPath" : "momPartList.momPartList_CompCode",
+                  "originalId" : "1134a0f9-d018-4abd-8616-b1a1240bd528",
+                  "code" : "CompCode"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "零件名称",
+                  "id" : "abaa05dc-22e4-4a04-8414-4d43b29a1fe4",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_CompName",
+                  "label" : "momPartList_CompName",
+                  "bindingField" : "momPartList_MomPartList_CompName",
+                  "bindingPath" : "momPartList.momPartList_CompName",
+                  "originalId" : "abaa05dc-22e4-4a04-8414-4d43b29a1fe4",
+                  "code" : "CompName"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "数量",
+                  "id" : "2f9e556f-a35d-4909-80d0-7aac4d3ae8c8",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Qty",
+                  "label" : "momPartList_Qty",
+                  "bindingField" : "momPartList_MomPartList_Qty",
+                  "bindingPath" : "momPartList.momPartList_Qty",
+                  "originalId" : "2f9e556f-a35d-4909-80d0-7aac4d3ae8c8",
+                  "code" : "Qty"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "材料",
+                  "id" : "7d533663-2c55-4c0e-a5b6-615d24e29700",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Mrl",
+                  "label" : "momPartList_Mrl",
+                  "bindingField" : "momPartList_MomPartList_Mrl",
+                  "bindingPath" : "momPartList.momPartList_Mrl",
+                  "originalId" : "7d533663-2c55-4c0e-a5b6-615d24e29700",
+                  "code" : "Mrl"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "单重",
+                  "id" : "a4993d10-c790-40ac-94b4-a60fd6c0b40c",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_SingleWeight",
+                  "label" : "momPartList_SingleWeight",
+                  "bindingField" : "momPartList_MomPartList_SingleWeight",
+                  "bindingPath" : "momPartList.momPartList_SingleWeight",
+                  "originalId" : "a4993d10-c790-40ac-94b4-a60fd6c0b40c",
+                  "code" : "SingleWeight"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "直径",
+                  "id" : "3aded9dc-fd15-4c86-a870-9d89d2730a74",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Diameter",
+                  "label" : "momPartList_Diameter",
+                  "bindingField" : "momPartList_MomPartList_Diameter",
+                  "bindingPath" : "momPartList.momPartList_Diameter",
+                  "originalId" : "3aded9dc-fd15-4c86-a870-9d89d2730a74",
+                  "code" : "Diameter"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "壁厚",
+                  "id" : "5d10dd82-1b71-4918-9ba6-ebf6a8c34cfa",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_WallThick",
+                  "label" : "momPartList_WallThick",
+                  "bindingField" : "momPartList_MomPartList_WallThick",
+                  "bindingPath" : "momPartList.momPartList_WallThick",
+                  "originalId" : "5d10dd82-1b71-4918-9ba6-ebf6a8c34cfa",
+                  "code" : "WallThick"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "长度",
+                  "id" : "41a3085f-c381-4b52-8e80-4ce9e60a3df7",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Len",
+                  "label" : "momPartList_Len",
+                  "bindingField" : "momPartList_MomPartList_Len",
+                  "bindingPath" : "momPartList.momPartList_Len",
+                  "originalId" : "41a3085f-c381-4b52-8e80-4ce9e60a3df7",
+                  "code" : "Len"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "宽度",
+                  "id" : "8d2cd77a-67c5-45c5-a46c-cea707e9204b",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Width",
+                  "label" : "momPartList_Width",
+                  "bindingField" : "momPartList_MomPartList_Width",
+                  "bindingPath" : "momPartList.momPartList_Width",
+                  "originalId" : "8d2cd77a-67c5-45c5-a46c-cea707e9204b",
+                  "code" : "Width"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "高度",
+                  "id" : "f17f1b8d-c725-4fb5-b178-d475b5b57ece",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Height",
+                  "label" : "momPartList_Height",
+                  "bindingField" : "momPartList_MomPartList_Height",
+                  "bindingPath" : "momPartList.momPartList_Height",
+                  "originalId" : "f17f1b8d-c725-4fb5-b178-d475b5b57ece",
+                  "code" : "Height"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "厚度",
+                  "id" : "2f4cabb8-2da5-48c0-bd2e-62df2ec5d1f3",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_Thick",
+                  "label" : "momPartList_Thick",
+                  "bindingField" : "momPartList_MomPartList_Thick",
+                  "bindingPath" : "momPartList.momPartList_Thick",
+                  "originalId" : "2f4cabb8-2da5-48c0-bd2e-62df2ec5d1f3",
+                  "code" : "Thick"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "下料尺寸",
+                  "id" : "0df7fedd-589e-4e9d-95a3-b8c4d49967f0",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_BlankSize",
+                  "label" : "momPartList_BlankSize",
+                  "bindingField" : "momPartList_MomPartList_BlankSize",
+                  "bindingPath" : "momPartList.momPartList_BlankSize",
+                  "originalId" : "0df7fedd-589e-4e9d-95a3-b8c4d49967f0",
+                  "code" : "BlankSize"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "工艺路线",
+                  "id" : "ee49ff77-1764-4254-b819-c25ff21aae00",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_RouteLine",
+                  "label" : "momPartList_RouteLine",
+                  "bindingField" : "momPartList_MomPartList_RouteLine",
+                  "bindingPath" : "momPartList.momPartList_RouteLine",
+                  "originalId" : "ee49ff77-1764-4254-b819-c25ff21aae00",
+                  "code" : "RouteLine"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "PLM零件规格",
+                  "id" : "4d726ce1-21eb-4fdd-95d2-84982760ca6e",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_PlmGuige",
+                  "label" : "momPartList_PlmGuige",
+                  "bindingField" : "momPartList_MomPartList_PlmGuige",
+                  "bindingPath" : "momPartList.momPartList_PlmGuige",
+                  "originalId" : "4d726ce1-21eb-4fdd-95d2-84982760ca6e",
+                  "code" : "PlmGuige"
+                }, {
+                  "$type" : "SimpleField",
+                  "name" : "所属部件GUID",
+                  "id" : "c484a5b7-2ea9-47cc-8d20-0e15dba68bd7",
+                  "type" : {
+                    "$type" : "StringType"
+                  },
+                  "path" : "MomPartList.MomPartList_SsbjGuid",
+                  "label" : "momPartList_SsbjGuid",
+                  "bindingField" : "momPartList_MomPartList_SsbjGuid",
+                  "bindingPath" : "momPartList.momPartList_SsbjGuid",
+                  "originalId" : "c484a5b7-2ea9-47cc-8d20-0e15dba68bd7",
+                  "code" : "SsbjGuid"
+                } ],
+                "primary" : "momPartList",
+                "entities" : [ ]
+              },
+              "path" : "MomPartList",
+              "label" : "momPartList",
+              "bindingField" : "momPartList",
+              "bindingPath" : "momPartList",
+              "originalId" : "01ab5b39-abd9-4d67-8d77-47e348103f12",
+              "code" : "MomPartList"
+            }, {
+              "$type" : "ComplexField",
+              "name" : "新增和更新的人和时间",
+              "id" : "a87e9d09-1049-48da-b958-bb7042ab2c0a",
+              "type" : {
+                "$type" : "ObjectType",
+                "fields" : [ {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "readonly" : false,
+                  "multiLanguage" : false,
+                  "require" : false,
+                  "editor" : {
+                    "$type" : "TextBox"
+                  },
+                  "name" : "创建人",
+                  "id" : "a87e9d09-cbd0-415b-b9b5-2dd85c02e3d8",
+                  "type" : {
+                    "$type" : "StringType",
+                    "length" : 256,
+                    "name" : "String",
+                    "displayName" : "字符串"
+                  },
+                  "path" : "MomCreateEdit.CreatedBy",
+                  "label" : "createdBy",
+                  "bindingField" : "momCreateEdit_CreatedBy",
+                  "bindingPath" : "momCreateEdit.createdBy",
+                  "originalId" : "06b8f722-cbd0-415b-b9b5-2dd85c02e3d8",
+                  "code" : "CreatedBy"
+                }, {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "readonly" : false,
+                  "multiLanguage" : false,
+                  "require" : false,
+                  "editor" : {
+                    "$type" : "DateBox",
+                    "format" : "'yyyy-MM-dd'"
+                  },
+                  "name" : "创建时间",
+                  "id" : "a87e9d09-1961-459e-8e08-c613ea144d1c",
+                  "type" : {
+                    "$type" : "DateTimeType",
+                    "name" : "DateTime",
+                    "displayName" : "日期时间"
+                  },
+                  "path" : "MomCreateEdit.CreatedOn",
+                  "label" : "createdOn",
+                  "bindingField" : "momCreateEdit_CreatedOn",
+                  "bindingPath" : "momCreateEdit.createdOn",
+                  "originalId" : "c4b07f76-1961-459e-8e08-c613ea144d1c",
+                  "code" : "CreatedOn"
+                }, {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "readonly" : false,
+                  "multiLanguage" : false,
+                  "require" : false,
+                  "editor" : {
+                    "$type" : "TextBox"
+                  },
+                  "name" : "最后修改人",
+                  "id" : "a87e9d09-db7d-4441-a911-2d11ca7e8a44",
+                  "type" : {
+                    "$type" : "StringType",
+                    "length" : 256,
+                    "name" : "String",
+                    "displayName" : "字符串"
+                  },
+                  "path" : "MomCreateEdit.LastChangedBy",
+                  "label" : "lastChangedBy",
+                  "bindingField" : "momCreateEdit_LastChangedBy",
+                  "bindingPath" : "momCreateEdit.lastChangedBy",
+                  "originalId" : "980fa808-db7d-4441-a911-2d11ca7e8a44",
+                  "code" : "LastChangedBy"
+                }, {
+                  "$type" : "SimpleField",
+                  "defaultValue" : "",
+                  "readonly" : false,
+                  "multiLanguage" : false,
+                  "require" : false,
+                  "editor" : {
+                    "$type" : "DateBox",
+                    "format" : "'yyyy-MM-dd'"
+                  },
+                  "name" : "最后修改时间",
+                  "id" : "a87e9d09-495b-4f29-a8fa-30644dd72fe6",
+                  "type" : {
+                    "$type" : "DateTimeType",
+                    "name" : "DateTime",
+                    "displayName" : "日期时间"
+                  },
+                  "path" : "MomCreateEdit.LastChangedOn",
+                  "label" : "lastChangedOn",
+                  "bindingField" : "momCreateEdit_LastChangedOn",
+                  "bindingPath" : "momCreateEdit.lastChangedOn",
+                  "originalId" : "fde64ec2-495b-4f29-a8fa-30644dd72fe6",
+                  "code" : "LastChangedOn"
+                } ]
+              },
+              "path" : "MomCreateEdit",
+              "label" : "momCreateEdit",
+              "bindingField" : "momCreateEdit",
+              "bindingPath" : "momCreateEdit",
+              "originalId" : "a87e9d09-1049-48da-b958-bb7042ab2c0a",
+              "code" : "MomCreateEdit"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "箱号",
+              "id" : "a91d8260-3d23-4081-bcd6-74cbafa87eff",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBoxNo",
+              "label" : "momBoxNo",
+              "bindingField" : "momBoxNo",
+              "bindingPath" : "momBoxNo",
+              "originalId" : "a91d8260-3d23-4081-bcd6-74cbafa87eff",
+              "code" : "MomBoxNo"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "当前·库存",
+              "id" : "9e4f3201-0781-4704-b8be-68ad9052dbb7",
+              "type" : {
+                "$type" : "NumericType",
+                "precision" : 2
+              },
+              "path" : "CurrentInventory",
+              "label" : "currentInventory",
+              "bindingField" : "currentInventory",
+              "bindingPath" : "currentInventory",
+              "originalId" : "9e4f3201-0781-4704-b8be-68ad9052dbb7",
+              "code" : "CurrentInventory"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "工号",
+              "id" : "202e89cb-acf9-4f7c-afb5-1e39f32ee0a6",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomJobNumber",
+              "label" : "momJobNumber",
+              "bindingField" : "momJobNumber",
+              "bindingPath" : "momJobNumber",
+              "originalId" : "202e89cb-acf9-4f7c-afb5-1e39f32ee0a6",
+              "code" : "MomJobNumber"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "部件图号",
+              "id" : "bd87e346-5fb1-4941-8035-491e811b8ed7",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomPartDrawingNo",
+              "label" : "momPartDrawingNo",
+              "bindingField" : "momPartDrawingNo",
+              "bindingPath" : "momPartDrawingNo",
+              "originalId" : "bd87e346-5fb1-4941-8035-491e811b8ed7",
+              "code" : "MomPartDrawingNo"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "部件guid",
+              "id" : "32265d97-8541-4250-a345-3095ac0b1920",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomBJGUID",
+              "label" : "momBJGUID",
+              "bindingField" : "momBJGUID",
+              "bindingPath" : "momBJGUID",
+              "originalId" : "32265d97-8541-4250-a345-3095ac0b1920",
+              "code" : "MomBJGUID"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "物料ID",
+              "id" : "638380b1-678f-4f19-a864-7551c6bfe24a",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialId",
+              "label" : "momMaterialId",
+              "bindingField" : "momMaterialId",
+              "bindingPath" : "momMaterialId",
+              "originalId" : "638380b1-678f-4f19-a864-7551c6bfe24a",
+              "code" : "MomMaterialId"
+            }, {
+              "$type" : "SimpleField",
+              "name" : "物料编码",
+              "id" : "c58a44e1-8d91-44d5-81a6-02564ef98c21",
+              "type" : {
+                "$type" : "StringType"
+              },
+              "path" : "MomMaterialCode",
+              "label" : "momMaterialCode",
+              "bindingField" : "momMaterialCode",
+              "bindingPath" : "momMaterialCode",
+              "originalId" : "c58a44e1-8d91-44d5-81a6-02564ef98c21",
+              "code" : "MomMaterialCode"
+            } ],
+            "primary" : "id",
+            "entities" : [ ],
+            "name" : "DGMOMGLSYMLJCRKBB",
+            "displayName" : "零件出入库报表"
+          },
+          "label" : "dgmomglsymljcrkbbs",
+          "code" : "DGMOMGLSYMLJCRKBB"
+        } ]
+      }
+    },
+    "initDataSource" : true,
+    "createTime" : "2024-07-03 10:25:20"
+  },
+  "ExtendRule" : null,
+  "RelativePath" : "DGMOMPT/DGMOMGL/DGMOMGLFGMLJEJKLJCRK/bo-dgmomglfgmljejkljcrk-front/metadata/lookups",
+  "ExtendProperty" : "",
+  "Extended" : false,
+  "PreviousVersion" : null,
+  "Version" : null,
+  "Properties" : null
+}

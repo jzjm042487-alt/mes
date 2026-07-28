@@ -1,0 +1,2969 @@
+# 102 基础数据主线 + PLM 支线 —— 后台表结构
+
+> 连接：10.81.132.32:1521/orcl  用户：bfdev0
+
+> 表名来源：fgm SpringBoot 代码 @TableName / SQL。自动导出。
+
+
+## 表清单概览
+
+| 分组 | 表名 | 说明 | 字段数 | 行数 |
+|---|---|---|---|---|
+| 订单层 | DGMOMPTDGMOMGLCLFSCGL | 材料分厂生产管理(部件订单主表) | 137 | 8594 |
+| 订单层 | DGMOMPTCOMPONENTORDER | 零件订单 | 85 | 1002305 |
+| 订单层 | DGMOMPTCOMPONENTBATCHORDER | 零件分批订单 | 104 | 1256302 |
+| 订单层 | DGMOMPTDISPATCHORDER | 派工单 | 119 | 3914726 |
+| 订单层 | DGMOMPTDISPATCHORDERDETAIL | 派工单明细 | 73 | 1865736 |
+| 排料 | DGMOMPTDGMOMGLLXWLGLLJPFB | 排料/拼料表(接长拼料) | 62 | 32447 |
+| 排料 | DGMOMPTDGMOMGLLXWLGLLJPFBMX | 排料/拼料明细 | 76 | 137778 |
+| 排料 | DGMOMPTDGMOMGLLJEJKGLXBK | 二级库管-下料卡(管圈追溯核心) | 93 | 615378 |
+| 排料 | DGMOMPTDGMOMGLLXWTFJB | 排料问题分解表(problemJson/resultJson/利用率) | 32 | 2806 |
+| 排料 | DGMOMPTMOMGLLJWLGLPLJLB | 排料记录主表 | 55 | 3347 |
+| 排料 | DGMOMPTMOMGLLJWLGLPLMXB | 排料计划明细表 | 55 | 41371 |
+| 排料 | DGMOMPTMOMGLLJJWLGLGXGSB | 拼法工序工时表 | 9 | 93233 |
+| 排料 | DGMOMPTDGMOMGLHQYSCZXBHBZMX | 编号/流程号标准明细(hqy) | 18 | 23045 |
+| 机焊执行 | DGMOMPTDGMOMGLLJSCZXJCBJH | 接长计划/班计划(生产执行中心,MomIssued下发) | 64 | 34971 |
+| 机焊执行 | DGMOMPTDGMOMGLSCZXBZBG | 报工记录表(班组报工,头尾码/焊接方向) | 79 | 1682826 |
+| 机焊执行 | DGMOMPTDGMOMFGMSCADATOMOMH | SCADA→MOM报工回传 | 23 | 227735 |
+| 机焊执行 | DGMOMPTDGMOMGLFGMXNXBK | 虚拟线边库(虚拟报工) | 94 | 1172 |
+| 机焊执行 | DGMOMPTDGMOMGLLJJGYDB | 公用段主表(可公用连续段,拼法+NOS) | 27 | 3217 |
+| 机焊执行 | DGMOMPTDGMOMGLLJJGYDBMX | 公用段明细(每拼法对应段+累计公用量) | 23 | 4418 |
+| 主线-接口临时 | CAPP_COMPONENTS_LIST_IF_TEMP | 零件清单接口临时表(PLM/CAPP来源) | 89 | 8364669 |
+| 主线-零件清单 | DGMOMPTDGFGMCOMPONENTTEMP | 零件清单临时表 | 80 | 4753884 |
+| 主线-零件清单 | DGMOMPTDGFGMCOMPONENT | 零件清单正式表 | 85 | 4805812 |
+| 主线-零件清单 | DGMOMPTDGFGMBZCOMPONENT | 标准物料 | 32 | 1011450 |
+| 主线-BOM | DGMOMPTDGFGMBOM | BOM表 | 35 | 4711923 |
+| 主线-工艺路线 | DGMOMPTDGFGMPROCESSROUTE | 工艺路线主表 | 24 | 4654643 |
+| 主线-工艺路线 | DGMOMPTDGFGMPROCESSROUTEMX | 工艺路线明细 | 56 | 7326610 |
+| 主线-工艺流转卡 | DGMOMPTDGFGMPROCESSFLOWCARD | 工艺流转卡(视图/表) | 80 | 5394870 |
+| 主线-工艺流转卡 | DGMOMPTDGFGMPROCEFLOWCARDLS | 工艺流转卡临时表 | 77 | 9323913 |
+| 主线-文件 | DGMOMPTDGFGMFILESUMMARY | 文件汇总 | 52 | 791898 |
+| 主线-文件 | DGMOMPTDGFGMFILESUMMARYTEMP | 文件汇总临时表 | 53 | 791897 |
+| 主线-辅助工艺 | DGMOMPTDGMOMGLFGMJCSJWLXH | 工序物料消耗(辅助工艺) | 24 | 14779 |
+| 主线-辅助工艺 | DGMOMPTDGMOMFGMHFHCXH | 焊材/焊媒信息(辅助工艺) | 46 | 1013 |
+| 主线-辅助工艺 | DGMOMPTDGMOMPIPEPROCESSTEMP | 管子工艺临时 | 81 | 2104267 |
+| 主线-工时 | DGMOMPTDGFGMPROCESSCARD | 工艺卡(工时来源) | 34 | 6625849 |
+| 支线-PLM | CAPP_TNY_REQUIRE_IF | CAPP需求接口 | 31 | 791897 |
+| 支线-PLM | MOM_ROUTE_FLOW_IF_JK | 工艺流程接口 | 76 | 9332321 |
+| 支线-PLM | DGMOMPTMOMDGFGMPLMGYK | PLM工艺卡 | 49 | 123378 |
+| 支线-PLM | DGMOMPTMOMDGFGMPLMGYKMX | PLM工艺卡明细 | 49 | 2174010 |
+| 支线-PLM | DGMOMPTMOMDGFGMPLMLJQD | PLM零件清单 | 70 | 1442756 |
+| 支线-PLM | DGMOMPTMOMDGFGMPLMLJQDXGZS | PLM零件清单修改 | 75 | 0 |
+| 支线-PLM | DGMOMPTMOMDGFGMPLMSW | PLM水压/一体化 | 26 | 678 |
+| 支线-PLM-sym | DGMOMPTDGMOMGLSYMNPLMGZGY | sym管子工艺主(PLM) | 21 | 5237 |
+| 支线-PLM-sym | DGMOMPTDGMOMGLSYMNPLMGZGYMX | sym管子工艺明细(PLM) | 19 | 124360 |
+| 支线-PLM-lj | DGMOMPTDGMOMGLLJPLMGXHFTEMP | lj工序焊缝临时(PLM) | 34 | 398929 |
+| 支线-PLM-lj | DGMOMPTDGMOMGLLJPLMGBXXTEMP | lj工步信息临时(PLM) | 24 | 739759 |
+| 支线-PLM-lj | DGMOMPTDGMOMGLLJPLMGXGZTEMP | lj工序工装临时(PLM) | 17 | 44240 |
+| 支线-PLM-lj | DGMOMPTDGMOMGLLJNPLMGXGZB | lj工序工装表(PLM) | 17 | 0 |
+| 支线-PLM-lj | DGMOMPTDGMOMGLLJNPLMGXHFB | lj工序焊缝表(PLM) | 33 | 0 |
+
+---
+
+## 表结构详情
+
+
+### DGMOMPTDGMOMGLCLFSCGL  
+**说明**：材料分厂生产管理(部件订单主表)｜**分组**：订单层｜**OWNER**：BFDEV0｜**行数**：8594
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| HASDELETED | CHAR(1) | Y | 是否已删除 |
+| HASTYPESETTING | CHAR(1) | Y | 是否排产 |
+| MOMBY1 | VARCHAR2(255) | Y | 生产状态(1:未开工,2:已开工,3:已完工)-1: 未开工,2: 已开工,3: 已完工, |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY11 | VARCHAR2(36) | Y | 备用字段11 |
+| MOMBY12 | VARCHAR2(36) | Y | 备用字段12 |
+| MOMBY13 | VARCHAR2(36) | Y | 备用字段13 |
+| MOMBY14 | VARCHAR2(36) | Y | 备用字段14 |
+| MOMBY15 | VARCHAR2(2000) | Y | 订单备注(OS) |
+| MOMBY16 | VARCHAR2(255) | Y | 技术变更 |
+| MOMBY17 | VARCHAR2(36) | Y | 备用字段17 |
+| MOMBY18 | VARCHAR2(36) | Y | 备用字段18 |
+| MOMBY19 | VARCHAR2(36) | Y | 备用字段19 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY20 | VARCHAR2(36) | Y | 是否已做APS排产 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7-已用 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8-已用 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y |  |
+| MOMFOUNDER | VARCHAR2(36) | Y |  |
+| MOMFULLSET | VARCHAR2(36) | Y | 原材料是否齐套(0:未齐套,1:已齐套)-0: 未齐套,1: 已齐套, |
+| MOMISCOMPLETEBUY | VARCHAR2(36) | Y | 外购件是否齐套(0:未齐套,1:已齐套)-0: 未齐套,1: 已齐套, |
+| MOMISSUSPEND | VARCHAR2(36) | Y | 是否暂缓(0:否,1:是)-0: 否,1: 是, |
+| MOMJOBNUMBER | VARCHAR2(255) | Y | 工号 |
+| MOMLSABANDON | VARCHAR2(36) | Y |  |
+| MOMMATERIAL | VARCHAR2(36) | Y | 资料是否齐套(0:未齐套,1:已齐套)-0: 未齐套,1: 已齐套, |
+| MOMMONTHLY | VARCHAR2(36) | Y | 商品月度 |
+| MOMORDERSTATUS | VARCHAR2(36) | Y | 下发状态(1:未下发,2:生产订单下发,3:派工单下发)-1: 未下发,2: 生产订单下发,3: 派工单下发, |
+| MOMOUTSIDEFACTORY | VARCHAR2(255) | Y | 外委厂家 |
+| MOMOUTSIDEPER | VARCHAR2(50) | Y | 外委收货进度 |
+| MOMOUTSOURCINGFACTORY | VARCHAR2(255) | Y | 外协厂家 |
+| MOMOUTSOURCINGPER | VARCHAR2(50) | Y | 外协进货进度 |
+| MOMPARTSDRAWINGNAME | VARCHAR2(255) | Y | 部件名称 |
+| MOMPARTSDRAWINGNUMBER | VARCHAR2(255) | Y | 部件图号 |
+| MOMPLANMONTHLY | VARCHAR2(36) | Y | 项目计划月度 |
+| MOMPLANQTY | VARCHAR2(36) | Y | 计划数量 |
+| MOMPLANQUARTER | VARCHAR2(50) | Y | 项目计划季度 |
+| MOMPLANYEAR | VARCHAR2(36) | Y | 项目计划年度 |
+| MOMPRODUCTIONPER | VARCHAR2(50) | Y | 执行进度 |
+| MOMPROJECTNAME | VARCHAR2(255) | Y | 项目名称 |
+| MOMPROJECTPLAN | VARCHAR2(255) | Y | 项目计划 |
+| MOMREMARK | VARCHAR2(255) | Y | 备注 |
+| MOMREPORTHOURS | VARCHAR2(10) | Y | 已报工时 |
+| MOMREPORTWEIGHT | VARCHAR2(255) | Y | 报交重量 |
+| MOMSENDPACKAGE | VARCHAR2(10) | Y | 发包量 |
+| MOMSETTLEMENTWEIGHT | VARCHAR2(255) | Y | 结算重量 |
+| MOMTOTALPACKAGE | VARCHAR2(10) | Y | 总包数 |
+| MOMTOTALWEIGHT | VARCHAR2(255) | Y | 总重量 |
+| MOMTOTALWORKHOURS | VARCHAR2(10) | Y | 总工时 |
+| MOMTOWERDATE | TIMESTAMP(6) | Y | 成台日期 |
+| MOMWORKSHOPHOURS | VARCHAR2(10) | Y | 车间工时 |
+| MOMWORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| OPERATIONGROUP | VARCHAR2(36) | Y | 作业组(关联GCJMHQYGZZXGL : 工作中心管理 的ID) |
+| OPERATIONTYPE | VARCHAR2(36) | Y | 作业计划类型-1: 商品,2: 争商, |
+| PRODUCTIONWORKSHOP | VARCHAR2(36) | Y | 生产车间 |
+| SCROLLPLANDATE | TIMESTAMP(6) | Y | 滚动计划日期 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| HASSCROLLPLAN | VARCHAR2(36) | Y | 是否完成滚动计划-0: 未调整,1: 已调整, |
+| MOMSCROLLPLAN | VARCHAR2(255) | Y |  |
+| LAYOUTPLANDATE | TIMESTAMP(6) | Y | 排料计划 |
+| LAYOUTSTATUS | VARCHAR2(5) | Y | 排料状态-0: 未排料,1: 部分排料,2: 已完成排料, |
+| BLANKINGIMPORT | VARCHAR2(5) | Y | 落料单导入-0: 否,1: 是,2: 生成中,3: 生成异常, |
+| MOMRAWBATCH | VARCHAR2(255) | Y | 原料批次 |
+| WORKSHOPSECTION | VARCHAR2(5) | Y | 工段计划状态-0: 未计划,1: 已计划, |
+| SSBJID | VARCHAR2(255) | Y | 所属部件guid |
+| MATERIALIMPORTSTATUS | VARCHAR2(5) | Y | 原料导入状态-0: 未导入,1: 部分导入,2: 已导入, |
+| OILDRUMFINISHSUM | NUMBER | Y | 油包完成量 |
+| OILDRUMPLANSUM | NUMBER | Y | 油包计划量 |
+| OILDRUMTOTAL | NUMBER | Y | 油包总数量 |
+| PRESSUREFINISHSUM | NUMBER | Y | 水压完成量 |
+| PRESSUREPLANSUM | NUMBER | Y | 水压计划量 |
+| PRESSURETOTAL | NUMBER | Y | 水压总数量 |
+| TREATMENTFINISHSUM | NUMBER | Y | 热处理完成量 |
+| TREATMENTPLANSUM | NUMBER | Y | 热处理计划量 |
+| TREATMENTTOTAL | NUMBER | Y | 热处理总数量 |
+| PARTPRODUCTIONTYPE | VARCHAR2(200) | Y | 部件生产类型 |
+| PARTQUALITYTYPE | VARCHAR2(200) | Y | 部件质量类型 |
+| HASCREATEBLANKING | VARCHAR2(5) | Y | 是否生成落料单订单-0: 未生成,1: 已生成,2: 生成中,3: 生成异常, |
+| QCPROJECTMODELID | VARCHAR2(36) | Y | 部件质检建模关联(主)ID(关联QcProjectModel : 部件质检建模关联 的ID) |
+| HASMODELRELATION | VARCHAR2(5) | Y | 是否质检项目关联-0: 未关联,1: 已关联,2: 探伤, |
+| ELBOWPLANSTATUS | VARCHAR2(5) | Y | 弯管计划状态-0: 未派发,1: 部分派发,2: 已派发,3: 已完成, |
+| KEYNOTE | VARCHAR2(5) | Y | 是否重点项目-0: 否,1: 是, |
+| PRIORITY | VARCHAR2(36) | Y | 优先级 |
+| HOLEASSEMBLYSTATUS | VARCHAR2(5) | Y | 孔组件派发状态-0: 未派发,1: 已派发,2: 已完成, |
+| HASHYDRAULIC | VARCHAR2(36) | Y | 是否水压()-0: 否,1: 是, |
+| MOMAREAID | VARCHAR2(255) | Y | 区域ID |
+| MOMXFAPS | VARCHAR2(5) | Y | 是否下发Aps排产 |
+| FACTORYAREA | VARCHAR2(36) | Y | 厂区(关联GCJMSYMCQGL : 厂区管理 的ID) |
+| LONGPIPEDISCHARGE | VARCHAR2(5) | Y | 长管排料-0: 是,1: 否, |
+| SHORTPIPEDISCHARGE | VARCHAR2(5) | Y | 短管排料-1: 否,0: 是, |
+| MATERIALPARSESTATUS | VARCHAR2(5) | Y | 资料解析状态-0: 资料未解析,1: 零件清单已解析,2: 工艺路线已解析, |
+| VIRTUALWARE | VARCHAR2(5) | Y | 虚拟件 |
+| IMPORTROOTSNUMBER | NUMBER | Y | 已导入根数 |
+| TOTALROOTSNUMBER | NUMBER | Y | 根数总和 |
+| ASSEMBLYPLANSTATUS | VARCHAR2(5) | Y | 装配班计划状态-0: 未计划,1: 计划中,2: 计划完成, |
+| APSSUBMIT | VARCHAR2(5) | Y | aps排产已提交(102) |
+| COMPILATIONSTATUS | VARCHAR2(5) | Y | 编制状态-0: 未编制,1: 编制中,2: 已编制, |
+| COMPILER | VARCHAR2(36) | Y | 编制人 |
+| ENDCOMPILATIONDATE | TIMESTAMP(6) | Y | 结束编制时间 |
+| STARTCOMPILATIONDATE | TIMESTAMP(6) | Y | 开始编制时间 |
+| PARENTORDERID | VARCHAR2(36) | Y | 父订单ID(106) |
+| CNCPLAN | VARCHAR2(5) | Y | 数控计划-0: 未计划,1: 已计划, |
+| MATERIALPLAN | VARCHAR2(5) | Y | 备料计划-0: 未计划,1: 已计划, |
+| PLSTATUE | VARCHAR2(5) | Y | 手动排料计划106-0: 未排料,1: 已排料, |
+| YCLSTATUE | VARCHAR2(5) | Y | 是否导入原材料106-0: 未导入,1: 已导入, |
+| UPGRADEDLOG | VARCHAR2(255) | Y | 装配工时升版记录 |
+| BLANKINGERRMSG | CLOB | Y | 落料单生成订单异常信息 |
+| ORDERSTATUSOS | VARCHAR2(5) | Y | 生产订单状态OS-0: 生产中,1: 领料中,2: 待下达,3: 已下达,4: 待材料,11: 无, |
+| DOCUMENTCOUNT | VARCHAR2(255) | Y | 维护文件数 |
+| ISGENERATEFILE | VARCHAR2(5) | Y | 是否生成文件-0: 否,1: 是, |
+| QUALITYCERTIFICATEID | VARCHAR2(255) | Y | 质量证明文件id |
+| COMPILESSBJID | VARCHAR2(255) | Y | 编制所属部件id |
+| ISUPDATEDVERSION | VARCHAR2(5) | Y | 是否有升版 |
+| SETTLEMENTTYPE | VARCHAR2(5) | Y | 结算方式-0: 定额,1: 实动, |
+| HAS3DPARAMETERS | VARCHAR2(5) | Y | 是否有三维参数-0: 否,1: 是, |
+| HASPARSE | VARCHAR2(5) | Y | 是否解析-0: 否,1: 是, |
+| DISPATCHDATE | TIMESTAMP(6) | Y | 派工单下发时间 |
+| PLANNINGSTATUS | VARCHAR2(5) | Y | 计划编制状态 |
+| WELDDIAGRAM104 | VARCHAR2(500) | Y | 焊缝示意图 |
+| LJQTSET | VARCHAR2(5) | Y | 零件齐套-0: 未齐套,1: 已齐套, |
+| FINISHWELDTS | VARCHAR2(5) | Y | 完成探伤配置104 |
+| LINENAME | VARCHAR2(255) | Y | 产线 |
+| MAINTAINER | VARCHAR2(36) | Y |  |
+| MAINTENANCETIME | VARCHAR2(36) | Y |  |
+| MONTHLYPRODUCT | VARCHAR2(36) | Y |  |
+| PRODUCTTYPELV1 | VARCHAR2(36) | Y |  |
+| PRODUCTTYPELV2 | VARCHAR2(36) | Y |  |
+| WORKSHOPDUEDATE | VARCHAR2(36) | Y |  |
+
+### DGMOMPTCOMPONENTORDER  
+**说明**：零件订单｜**分组**：订单层｜**OWNER**：BFDEV0｜**行数**：1002305
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| COMPONENTDRAWINGCODE | VARCHAR2(255) | Y | 零件code |
+| COMPONENTDRAWINGNAME | VARCHAR2(255) | Y | 零件名称 |
+| COMPONENTDRAWINGNUMBER | VARCHAR2(255) | Y | 零件图号 |
+| COMPONENTGID | VARCHAR2(256) | Y | 零件ID |
+| COMPONENTPGID | VARCHAR2(255) | Y | 零件父ID |
+| FINISHQTY | NUMBER(8) | Y | 完成数量 |
+| HASDELETED | CHAR(1) | Y | 是否已删除 |
+| JOBNUMBER | VARCHAR2(255) | Y | 工号 |
+| LEVELCODE | VARCHAR2(5) | Y | 层级码(1:部件级,2:装配级,3:零件级,4:下级,5:下下级)-1: 部件级,2: 装配级,3: 零件级,4: 下级,5: 下下级,6: 下下下级, |
+| LEVELCODENUM | VARCHAR2(5) | Y | 层级码(erp对接备用) |
+| MATERIALID | VARCHAR2(255) | Y | 物料ID |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 拼屏形式(103) |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(3900) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(3900) | Y | 是否次大屏分组(103) |
+| MOMBY6 | VARCHAR2(255) | Y | 顺序号(103) |
+| MOMBY7 | VARCHAR2(3900) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 103小屏顺序 |
+| MOMBY9 | VARCHAR2(3900) | Y | 备用字段9 |
+| MOMCREATEEDIT | VARCHAR2(36) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y |  |
+| MOMWORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| ORDERGENERATETYPE | VARCHAR2(5) | Y | 零件订单生成方式(0:手动下发,1:ERP同步,2:共同整合)-0: 手动下发,1: ERP同步,2: 共同整合, |
+| ORDERSTATUS | VARCHAR2(5) | Y | 订单状态(0:未开工,1:已开工,2:已完工)-0: 未开工,1: 已开工,2: 已完工, |
+| ORDERTYPE | VARCHAR2(5) | Y | 生产类型(0:厂内,1:外协,2:外委,3:平衡)-0: 厂内,1: 外协,2: 外委,3: 平衡,4: 外协外委,5: 厂内外协,6: 厂内外委,7: 厂内外协外委, |
+| PARTORDERPLANID | VARCHAR2(1000) | Y | 部件订单ID |
+| PARTSDRAWINGNAME | VARCHAR2(255) | Y | 部件名称 |
+| PARTSDRAWINGNUMBER | VARCHAR2(255) | Y | 部件图号 |
+| PLANBEGINDATE | VARCHAR2(255) | Y | 计划开始时间(mrp或者自己编辑) |
+| PLANENDDATE | VARCHAR2(255) | Y | 计划结束时间(mrp或者自己编辑) |
+| PROJECTNAME | VARCHAR2(255) | Y | 项目名称 |
+| QTY | NUMBER(8) | Y | 计划数量 |
+| SSBJGUID | VARCHAR2(255) | Y | 所属部件GUID |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WASTEQTY | NUMBER(8) | Y | 废品数量 |
+| BOMID | VARCHAR2(255) | Y | BOMid |
+| CRAFTFILENUMBER | VARCHAR2(500) | Y | 工艺文件号 |
+| COMPONENTORDERPID | VARCHAR2(36) | Y | 父级ID(103) |
+| TUBELENGTH | NUMBER | Y | 管子长度(103) |
+| TUBENUM | NUMBER | Y | 管子根数(103) |
+| COMPONENTTYPE | VARCHAR2(36) | Y | 零件类型(103)-1: 次大屏,2: 小屏,3: 孔组件,4: 挖孔,5: 备料,6: 拼法,0: 常规订单,7: 弯管,8: 固定焊订单, |
+| PFID | VARCHAR2(2600) | Y | 拼法主表ID |
+| PFSTYLE | VARCHAR2(1000) | Y | 拼法形式(103) |
+| ELBOWDRAWINGNUMBER | VARCHAR2(100) | Y | 弯管图号(103) |
+| ELBOWID | VARCHAR2(100) | Y | 弯管ID |
+| HOLEASSEMBLY | VARCHAR2(100) | Y | 孔组件编码 |
+| LJLB | VARCHAR2(255) | Y | 零件类别 |
+| ELBOWPLANSTATUS | VARCHAR2(5) | Y | 弯管计划状态-0: 未派发,1: 部分派发,2: 已派发,3: 已完成, |
+| DELIVERYSTATUS | VARCHAR2(5) | Y | 下发状态-0: 未下发,1: 已下发, |
+| DISCHARGEDQTY | NUMBER | Y | 已排料数量 |
+| ASSEMBLYPLANNUM | NUMBER | Y | 管屏装配已计划数 |
+| ASSEMBLYPLANSTATUS | VARCHAR2(5) | Y | 管屏装配计划状态-0: 未计划,1: 计划中,2: 计划完成, |
+| GYDISCHARGEDQTY | NUMBER | Y | 工艺已排料数量 |
+| ROWSOFBENDS | VARCHAR2(5) | Y | 成排弯(103)-0: 否,1: 是, |
+| MOMHANDWELDING | VARCHAR2(255) | Y | 手工焊 |
+| WELDINGBLANKINGID | VARCHAR2(36) | Y | 自动焊落料单ID(103) |
+| ISGROUPSCREEN | VARCHAR2(5) | Y | 是否组屏-0: 否,1: 是, |
+| HASSCREENORDER | VARCHAR2(5) | Y | 是否生成次大屏-0: 未生成,1: 已生成, |
+| MERGEFORM | VARCHAR2(255) | Y | 合并形式(103) |
+| MERGEMATERIALS | VARCHAR2(255) | Y | 合并下料(103) |
+| MERGELENGTH | VARCHAR2(255) | Y | 合并长度(103) |
+| MACHININGCOMMENT | VARCHAR2(2000) | Y | 机加备注 |
+| STOCCKCOMMENT | VARCHAR2(2000) | Y | 备料备注 |
+| PARENTDRAWING | VARCHAR2(255) | Y | 父部件图号 |
+| PARENTPLANORDERID | VARCHAR2(36) | Y | 父部件订单ID |
+| LJLB106 | VARCHAR2(36) | Y | 零件类别106 |
+| SFQT | VARCHAR2(36) | Y | 是否齐套 |
+| ISSPLIT | VARCHAR2(36) | Y | 是否拆分-0: 否,1: 是, |
+| MATERIALCODE | VARCHAR2(255) | Y | 零件编号 |
+| ROOTORDERID | VARCHAR2(255) | Y | 原订单ID |
+| ASSEMBLYTRANSFER | VARCHAR2(5) | Y |  |
+| ISSHIPPED | VARCHAR2(5) | Y |  |
+| SHIPPEDTIME | TIMESTAMP(6) | Y |  |
+| TRANSFERTIME | TIMESTAMP(6) | Y |  |
+| IMPORTTYPE | VARCHAR2(5) | Y |  |
+| MOMMATERIAL | VARCHAR2(255) | Y |  |
+| MOMPLJLBID | VARCHAR2(255) | Y |  |
+| MOMSPECIFICATION | VARCHAR2(255) | Y |  |
+
+### DGMOMPTCOMPONENTBATCHORDER  
+**说明**：零件分批订单｜**分组**：订单层｜**OWNER**：BFDEV0｜**行数**：1256302
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BATCHNO | VARCHAR2(255) | Y | 批次号 |
+| BATCHORCOMBINED | VARCHAR2(5) | Y | 分批合批(1:分批,2:合批)-1: 分批,2: 合批,3: 未分合批, |
+| BEGINDATE | VARCHAR2(255) | Y | 计划开始时间 |
+| COMPONENTGID | VARCHAR2(255) | Y | 零件ID(关联DgFgmComponent : 零件清单实体 的ID) |
+| COMPONENTORDERID | VARCHAR2(255) | Y | 零件订单ID(分批)(关联componentOrder : 零件订单 的ID) |
+| COMPONENTORDERIDS | CLOB | Y | 零件订单ID(合批,多个以逗号分隔) |
+| COMPONENTPGID | CLOB | Y | 零件父ID |
+| COMPONETORDERQTY | NUMBER | Y | 零件订单计划数量 |
+| CRAFTFILENUMBER | VARCHAR2(255) | Y | 工艺文件号 |
+| ENDDATE | VARCHAR2(255) | Y | 计划结束时间 |
+| FINISHQTY | NUMBER | Y | 批次完工量 |
+| HASDELETED | CHAR(1) | Y | 是否已删除 |
+| HASDISPATCHED | VARCHAR2(5) | Y |  |
+| HASISSUED | VARCHAR2(36) | Y | 是否下发-0: 未下发,1: 已下发, |
+| HASREPLENISHMENTED | VARCHAR2(5) | Y | 是否补料批次(0:否,1:是)-0: 否,1: 是, |
+| HASSYNCHRONIZED | VARCHAR2(36) | Y | 工艺是否同步-0: 未同步,1: 已同步, |
+| MATERIALID | VARCHAR2(255) | Y | 物料ID(关联DgFgmBzComponent : 物料管理实体 的ID) |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 管屏班计划下发量 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMFOUNDER | VARCHAR2(36) | Y |  |
+| MOMWORKSHOPLD | VARCHAR2(36) | Y | 所属车间 |
+| NONESYNCREASON | VARCHAR2(255) | Y | 工艺未同步原因 |
+| ORDERSTATUS | VARCHAR2(36) | Y | 订单状态-0: 未开工,1: 已开工,2: 已完工, |
+| ORDERTYPE | VARCHAR2(5) | Y | 生产类型(0:厂内,1:外协,2:外委,3:平衡)-0: 厂内,1: 外协,2: 外委,3: 平衡,4: 外协外委,5: 厂内外协,6: 厂内外委,7: 厂内外协外委, |
+| PARTORDERPLANID | VARCHAR2(36) | Y | 部件计划Id(关联DGMOMGLCLFSCGL : 生产管理 的ID) |
+| QTY | NUMBER | Y | 本批次数量 |
+| SEQNUMBER | VARCHAR2(36) | Y | 序号 |
+| SSBJGUID | VARCHAR2(100) | Y | 所属部件GUID |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WASTEQTY | NUMBER | Y | 批次报废量 |
+| LAYOUTSTATUS | VARCHAR2(5) | Y | 排料状态-0: 未排料,1: 已排料,2: 待审批, |
+| PARTTYPEID | VARCHAR2(36) | Y | 部件类型(价值等级定义实体)(关联DGMOMGLLJCSJJZDJDY : 价值等级定义 的ID) |
+| TUBEPANEL | VARCHAR2(36) | Y | 管屏类型(价值等级定义子表实体)(关联DGMOMGLLJCSJJZDJDY : 价值等级定义 的ID) |
+| TUBEPANELLV | VARCHAR2(36) | Y | 管屏等级(关联DGMOMGLLJJCSJGPJGDJ : 管屏加工等级 的ID) |
+| WORKGROUPID | VARCHAR2(36) | Y | 作业组(关联DGMOMGLHQYBZGL : 班组管理 的ID) |
+| WORKSHOPSECTIONID | VARCHAR2(36) | Y | 管屏工段计划ID(关联WorkshopSection : 部件工段计划 的ID) |
+| SECTIONSTATUS | VARCHAR2(5) | Y | 工段计划状态-0: 未计划,1: 已计划, |
+| MOMDISCHARGEID | VARCHAR2(255) | Y | 排料主表ID |
+| ELBOWDRAWINGNUMBER | VARCHAR2(100) | Y | 弯管图号(103) |
+| ELBOWID | VARCHAR2(100) | Y | 弯管ID |
+| LEFTCHAMFER | VARCHAR2(36) | Y | 左倒角(102) |
+| LEFTINSIDEBORING | VARCHAR2(36) | Y | 左内镗(102) |
+| LEFTNECKING | VARCHAR2(36) | Y | 左缩口(102) |
+| LEFTPOLISH | VARCHAR2(36) | Y | 左磨光(102) |
+| LEFTWELD | VARCHAR2(36) | Y | 左焊口(102) |
+| LENGTHNUM | NUMBER(18,2) | Y | 长度(102) |
+| MATERIAL | VARCHAR2(100) | Y | 材质(102) |
+| RIGHTCHAMFER | VARCHAR2(36) | Y | 右倒角(102) |
+| RIGHTLNSIDEBORING | VARCHAR2(36) | Y |  |
+| RIGHTNECKING | VARCHAR2(36) | Y | 右缩口(102) |
+| RIGHTPOLISH | VARCHAR2(36) | Y | 右磨光(102) |
+| RIGHTWELD | VARCHAR2(36) | Y | 右焊口(102) |
+| SPECIFICATION | VARCHAR2(100) | Y | 规格(102) |
+| OUTDIAMETER | NUMBER(18,2) | Y | 外径(102) |
+| WALLTHICKNESS | NUMBER(18,2) | Y | 壁厚(102) |
+| LJLB | VARCHAR2(36) | Y | 零件类别 |
+| LEFTCHAMFERANGLE | VARCHAR2(36) | Y | 左倒角角度 |
+| RIGHTCHAMFERANGLE | VARCHAR2(36) | Y | 右倒角角度 |
+| CDPANDXPSTAUE | VARCHAR2(255) | Y | 次大屏和小屏的下发状态-0: 未下发,1: 已下发, |
+| GENERATEPRODUCTLIST | VARCHAR2(5) | Y | 生成产品目录-0: 未生成,1: 已生成, |
+| GDDKPKXS | VARCHAR2(36) | Y | 工地端坡口形式 |
+| HASBEND | VARCHAR2(5) | Y | 是否弯管-1: 否,2: 是,0: 未知, |
+| JXDKPKXS | VARCHAR2(36) | Y | 集箱端坡口形式 |
+| MOMSTOCKDEMAND | VARCHAR2(5) | Y | 是否余料-0: 否,1: 是, |
+| STARTSTATUS | VARCHAR2(5) | Y | 开工状态-0: 未开工,1: 已开工, |
+| VALUERATIO | VARCHAR2(36) | Y | 价值占比 |
+| YBSYSTATUS | VARCHAR2(5) | Y | 油包水压下发状态-0: 未下发,1: 已下发, |
+| OPERATIONSEQUENCE | VARCHAR2(255) | Y | 操作顺序(101) |
+| DCSPRODUCTIONSCHEDULE | NUMBER | Y | 集控零件完成进度 |
+| ZPPRODUCTIONSTATUS | VARCHAR2(5) | Y | 装配计划生产状态-0: 未开始,1: 生产中,2: 已完成, |
+| MOMLEVELCODECJ | VARCHAR2(255) | Y | 订单层级码 |
+| MERGELENGTH | VARCHAR2(255) | Y | 合并长度(103) |
+| CNCPLAN | VARCHAR2(5) | Y | 数控计划-0: 未计划,1: 已计划, |
+| MOMBY11 | VARCHAR2(255) | Y | 备用11 |
+| MOMBY12 | VARCHAR2(255) | Y | 备用12 |
+| MOMBY13 | VARCHAR2(255) | Y | 备用13 |
+| MOMBY14 | VARCHAR2(255) | Y | 备用14 |
+| MOMBY15 | VARCHAR2(255) | Y | 备用15 |
+| MOMBY16 | VARCHAR2(255) | Y | 备用16 |
+| MOMBY17 | VARCHAR2(255) | Y | 备用17 |
+| MOMBY18 | VARCHAR2(255) | Y | 备用18 |
+| MOMBY19 | VARCHAR2(255) | Y | 备用19 |
+| MOMBY20 | VARCHAR2(255) | Y | 备用20 |
+| PBBL | VARCHAR2(36) | Y | 排版比例 |
+| PBSTYLE | VARCHAR2(5) | Y | 排版方式 |
+| OUTSOURCINGISSUED | VARCHAR2(5) | Y | 外协外委下发状态-0: 未下发,1: 已下发, |
+| FINISHDETECTION | VARCHAR2(5) | Y | 完成探伤委托 |
+| ISSPLIT | VARCHAR2(5) | Y | 是否拆分-0: 否,1: 是, |
+| MATERIALCODE | VARCHAR2(255) | Y | 零件编号 |
+| ROOTBATCHID | VARCHAR2(255) | Y | 原分批订单ID |
+| IMPORTTYPE | VARCHAR2(5) | Y |  |
+
+### DGMOMPTDISPATCHORDER  
+**说明**：派工单｜**分组**：订单层｜**OWNER**：BFDEV0｜**行数**：3914726
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BALANCESTATUS | VARCHAR2(5) | Y | 平衡状态（1：已平衡，2：未平衡）-1: 已平衡,2: 未平衡, |
+| BASETOTALMANHOUR | NUMBER(10,2) | Y | 合计工时(分钟) |
+| BATCHCOMPONENTORDERID | VARCHAR2(255) | Y | 零件订单分批ID |
+| BATCHNO | VARCHAR2(255) | Y | 批次号 |
+| BEGINDATE | TIMESTAMP(6) | Y | 计划开始时间 |
+| COMPONENTDRAWINGNAME | VARCHAR2(255) | Y | 零件名称 |
+| COMPONENTDRAWINGNUMBER | VARCHAR2(255) | Y | 零件图号 |
+| COMPONENTGID | VARCHAR2(255) | Y | 零件清单ID |
+| DEVICETYPEID | VARCHAR2(255) | Y | 设备类型ID |
+| DISPATCHTYPE | VARCHAR2(5) | Y | 派工单生产类型(1手动派工（工艺工序）,2:APS，3:外协，4：外委,5:焊接)-1: 手动派工,2: 外协,3: 外委,4: 焊接,5: 固定焊手动生成,6: 工段计划自动生成,7: 外协外委,8: 厂内外协,9: 厂内外委,10: 厂内外协外委, |
+| ENDDATE | TIMESTAMP(6) | Y | 计划结束时间 |
+| FINISHEDNUM | NUMBER(18,2) | Y | 已报数量 |
+| HASDELETED | CHAR(1) | Y | 是否已删除 |
+| HEATTREATMENTID | VARCHAR2(255) | Y | 热处理文件ID |
+| INSPECTIONSTANDARDSID | VARCHAR2(255) | Y | 检验标准ID |
+| JOBNUMBER | VARCHAR2(255) | Y | 工号 |
+| MATERIALID | VARCHAR2(255) | Y | 物料ID(关联DgFgmBzComponent : 物料管理实体 的ID) |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMWORKSHOPLD | VARCHAR2(36) | Y | 所属车间 |
+| PARTORDERPLANID | VARCHAR2(1000) | Y | 部件订单ID |
+| PARTSDRAWINGNAME | VARCHAR2(255) | Y | 部件名称 |
+| PARTSDRAWINGNUMBER | VARCHAR2(255) | Y | 部件图号 |
+| PLANSTATUS | VARCHAR2(36) | Y | 班计划状态-0: 未做计划,1: 已做部分计划,2: 已完成计划, |
+| PROCESSCONTENT | VARCHAR2(2000) | Y | 工序内容 |
+| PROCESSNAME | VARCHAR2(2000) | Y | 工序名称 |
+| PROCESSNO | VARCHAR2(255) | Y | 工序编码 |
+| PROCESSSERIALNUMBER | VARCHAR2(10) | Y | 工序序号 |
+| PRODUCTIONSTATUS | VARCHAR2(5) | Y | 派工单生产状态(0:未开工,1:已开工,2:已完工,11:已暂停)-0: 未开工,1: 已开工,2: 已完工,11: 已暂停,4: 关闭,12: 结束,3: 已报检, |
+| PROJECTNAME | VARCHAR2(255) | Y | 项目名称 |
+| QCFORMID | VARCHAR2(255) | Y | 质检表单ID |
+| QTY | NUMBER | Y | 计划数量 |
+| QUASIMANHOUR | NUMBER(10,2) | Y | 准结工时(分钟) |
+| ROUTINGDETAILID | VARCHAR2(255) | Y | 工艺路线明细ID |
+| SINGLEMANHOUR | NUMBER(10,2) | Y | 单件工时(分钟) |
+| TEAMPLANFINISHQTY | NUMBER | Y | 已完成班计划数量 |
+| TOOLINGID | VARCHAR2(255) | Y | 工装ID |
+| TYPEWORKID | VARCHAR2(255) | Y | 工种ID |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WASTEQTY | NUMBER | Y | 报废数量 |
+| WELDINGTASKID | VARCHAR2(255) | Y | 焊接任务ID |
+| WIFILEID | VARCHAR2(255) | Y | WI文件ID |
+| APSCURRENTNUM | NUMBER | Y | aps当前排产数量 |
+| SETTLEACCOUNTSTATUS | VARCHAR2(5) | Y | 结算状态-0: 未结算,1: 已结算,2: 已驳回, |
+| CHECKSTATUS | VARCHAR2(5) | Y | 审批状态-0: 待审核,1: 撤销,2: 驳回,3: 生产中,4: 已完成, |
+| REASON | VARCHAR2(500) | Y | 驳回原因 |
+| REMARK | VARCHAR2(500) | Y | 备注 |
+| COMPONENTTYPE | VARCHAR2(36) | Y | 零件订单类型-0: 常规,1: 次大屏,2: 小屏,3: 孔组件,4: 挖孔,5: 备料,6: 拼法订单,7: 备用-暂无,8: 固定焊订单,9: 对接焊任务,10: 角焊缝任务, |
+| ELBOWDRAWINGNUMBER | VARCHAR2(100) | Y | 弯管图号 |
+| ELBOWID | VARCHAR2(100) | Y | 弯管ID |
+| DIAMETER | VARCHAR2(100) | Y | 直径(人工设置) |
+| MRL | VARCHAR2(100) | Y | 材质(人工设置) |
+| WALLTHICK | VARCHAR2(100) | Y | 壁厚(人工设置) |
+| QCPOINTTYPE | VARCHAR2(100) | Y | 质检点类型(H/W)-0: H,1: W,9: 未知,3: A, |
+| FIRSTQCTEMPLATEID | VARCHAR2(100) | Y | 首检质检表单id |
+| MUTUALQCTEMPLATEID | VARCHAR2(100) | Y | 互检质检表单id |
+| SELFQCTEMPLATEID | VARCHAR2(100) | Y | 自检质检表单id |
+| SPECIALQCTEMPLATEID | VARCHAR2(100) | Y | 专检质检表单id |
+| XFJK | VARCHAR2(5) | Y | 下发集控-0: 不需要,1: 需要, |
+| MOMSTOCKDEMAND | VARCHAR2(5) | Y | 是否余料-0: 否,1: 是, |
+| MOMTASKGROUP | VARCHAR2(255) | Y | 任务组 |
+| CHNUMBER | NUMBER | Y | 撤回总数 |
+| QUALITYINSPECTORS | VARCHAR2(4000) | Y | 检查人员 |
+| REPORTINGWORKER | VARCHAR2(4000) | Y | 报工人员 |
+| MOMLONG | VARCHAR2(255) | Y | 固定焊-长 |
+| MOMHEIGHT | VARCHAR2(255) | Y | 固定焊-高 |
+| MOMWIDTH | VARCHAR2(255) | Y | 固定焊-高 |
+| MOMPROCESSTEMPLATEMXID | VARCHAR2(255) | Y | 工序模版明细ID |
+| QCCURRENTUSERS | VARCHAR2(3500) | Y | 质检当前报工人104 |
+| QCTASKSTATUS | VARCHAR2(5) | Y | 质检报工状态104-0: 未检查,1: 检查中,2: 检查完工, |
+| CLGG | VARCHAR2(500) | Y | 材料规格104 |
+| CLPH | VARCHAR2(500) | Y | 材料牌号104 |
+| CPGZH | VARCHAR2(500) | Y | 产品工作号104 |
+| CPMC | VARCHAR2(500) | Y | 产品名称104 |
+| JH | VARCHAR2(500) | Y | 件号104 |
+| MOMGZ | VARCHAR2(255) | Y | 工种104 |
+| MOMGZTH | VARCHAR2(255) | Y | 工装图号104 |
+| MOMSB | VARCHAR2(255) | Y | 设备104 |
+| MOMZCWJANDHC | VARCHAR2(1000) | Y | 支撑文件及焊材104 |
+| XDH | VARCHAR2(500) | Y | 修订号104 |
+| XLCC | VARCHAR2(500) | Y | 下料尺寸104 |
+| CANSTARTSTATUS | VARCHAR2(5) | Y | 是否可开工-0: 不可开工,1: 可开工, |
+| CHECKREMARK | VARCHAR2(500) | Y | 检查备注 |
+| INSPECTIONTIME | NUMBER | Y | 报检次数 |
+| UPGRADEDLOG101 | VARCHAR2(255) | Y | 升版记录(101) |
+| PHYSICALCHECKUSER | VARCHAR2(500) | Y | 实物检查人员 |
+| ADDITIONALMANHOUR | NUMBER(18,2) | Y | 已补加工时 |
+| TOTALMANHOURS | NUMBER(18,2) | Y | 总工时 |
+| SDDJHOUR | NUMBER(18,2) | Y | 实动单件工时 |
+| SDHJHOUR | NUMBER(18,2) | Y | 实动合计工时 |
+| SDZJHOUR | NUMBER(18,2) | Y | 实动准结工时 |
+| OUTSOURCINGDETAILID | VARCHAR2(36) | Y | 外协外委明细Id |
+| REPORTINGTEAM | VARCHAR2(2000) | Y | 报工班组 |
+| PHYSICALCHECKTIME | TIMESTAMP(6) | Y | 实物检查时间 |
+| INSPECTIONDATE | TIMESTAMP(6) | Y | 报检时间 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用1 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用3 |
+| CHECKESIGNATURE | VARCHAR2(255) | Y | 实物检查电子签名 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用6 |
+| MOMBY7 | VARCHAR2(277) | Y | 备用7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用8 |
+| WELDNO | VARCHAR2(255) | Y | 焊缝编号 |
+| WELDSNUMBER | NUMBER | Y | 焊缝数量 |
+| PLANSTATUS104 | VARCHAR2(5) | Y | 探伤提报状态-0: 未提报,1: 已提报, |
+| ISFREEZE | VARCHAR2(5) | Y | 是否冻结-0: 否,1: 是, |
+| MOMBY10 | VARCHAR2(255) | Y | 备用10 |
+| MOMBY11 | VARCHAR2(255) | Y | 备用11 |
+| MOMBY12 | VARCHAR2(255) | Y | 备用12 |
+| MOMBY13 | VARCHAR2(255) | Y | 备用13 |
+| MOMBY14 | VARCHAR2(255) | Y | 备用14 |
+| MOMBY15 | VARCHAR2(255) | Y | 备用15 |
+| WELDMODELCONFIGIDS | VARCHAR2(1000) | Y | 104焊缝配置ids |
+| SPOTQCTEMPLATEID | VARCHAR2(100) | Y |  |
+
+### DGMOMPTDISPATCHORDERDETAIL  
+**说明**：派工单明细｜**分组**：订单层｜**OWNER**：BFDEV0｜**行数**：1865736
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| DISPATCHDATE | TIMESTAMP(6) | Y | 派工时间 |
+| DISPATCHNUMBER | NUMBER | Y | 派工数量(班计划数量) |
+| DISPATCHORDERID | VARCHAR2(36) | Y | 派工单ID(关联dispatchOrder : 班组派工单派工 的ID) |
+| DISPATCHTYPE | VARCHAR2(5) | Y | 派工单生产类型(1手动派工（工艺工序）,2:排料(备料工序)，3:外协，4：外委,5:焊接)-1: 手动派工,2: 外协,3: 外委,4: 焊接, |
+| DISPATCHWORKERID | VARCHAR2(36) | Y | 派工人ID(关联GspUser : 用户 的ID) |
+| HASDELETED | CHAR(1) | Y | 是否已删除 |
+| MATERIALSPECIFICATION | VARCHAR2(100) | Y | 物料规格(来源于物料基础数据表)(关联DgFgmBzComponent : 物料管理实体 的ID) |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMWORKSHOPLD | VARCHAR2(36) | Y | 所属车间 |
+| PLANDATE | TIMESTAMP(6) | Y | 计划日期 |
+| PLANENDDATE | TIMESTAMP(6) | Y | 计划结束时间 |
+| PROCESSREMARK | VARCHAR2(1000) | Y | 工序备注 |
+| REPAIRQUANTITY | NUMBER | Y | 返修数量 |
+| REPORTDATE | TIMESTAMP(6) | Y | 报工时间 |
+| REPORTERID | VARCHAR2(36) | Y | 报工人ID(关联GspUser : 用户 的ID) |
+| REPORTSTATUS | VARCHAR2(5) | Y | 报工状态-0: 未报工,1: 已报工,2: 已完工,11: 已暂停,3: 已报检, |
+| TEAMCLASSES | VARCHAR2(36) | Y | 班次(关联DgYjyClassesManage : 班次管理 的ID) |
+| TEAMID | VARCHAR2(36) | Y | 班组(关联DGMOMGLHQYBZGL : 班组管理 的ID) |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WASTEQTY | NUMBER | Y | 报废数量 |
+| WELDINGTASKID | VARCHAR2(36) | Y | 焊接任务ID |
+| REPORTQTY | NUMBER(18,2) | Y | 报工数量 |
+| CUTTINGWAYID | VARCHAR2(2000) | Y | 切法ID(aps) |
+| GROUPNO | VARCHAR2(255) | Y | 分组号(aps) |
+| PRODUCTIONLINEID | VARCHAR2(255) | Y | 生产线ID(aps)(关联DgYjylineManagement : 产线管理 的ID) |
+| SEQUENCENO | VARCHAR2(255) | Y | 顺序号(aps) |
+| BALANCEORDERNUMBER | VARCHAR2(255) | Y | 平衡单号 |
+| BALANCESEQUENCENUMBER | VARCHAR2(255) | Y | 平衡单顺序号 |
+| SETTLEACCOUNTSTATUS | VARCHAR2(36) | Y | 结算状态-0: 未结算,1: 已结算,2: 已驳回, |
+| CENTRALIZEDLOCKING | VARCHAR2(5) | Y | 集控锁定-1: 未锁定,2: 锁定, |
+| RAWMATERIAL | VARCHAR2(5) | Y | 是否为原料-0: 否,1: 是, |
+| APSGENERATE | VARCHAR2(5) | Y | 是否为APS生成-0: 否,1: 是, |
+| ELBOWID | VARCHAR2(100) | Y | 弯管ID(关联DGMOMGLLXLLDWG : 落料单弯管表 的ID) |
+| LINEATIONFINSHNUM | NUMBER | Y | 划线完工数量 |
+| CUTTINGWAYDETAILID | VARCHAR2(4000) | Y | 切法明细ID(102aps) |
+| ISCHANGE | VARCHAR2(5) | Y | 是否切换产线-0: 不切换,1: 切换,999: 未知, |
+| JHNO | VARCHAR2(255) | Y | NO号(机焊NO号102aps) |
+| MOMQFBMXIDS | VARCHAR2(500) | Y | 切法(拼法)明细ID |
+| NO | NUMBER | Y |  |
+| PARTQUANTITY | NUMBER | Y | 零件数量(102aps) |
+| PLANTYPE | VARCHAR2(5) | Y | 计划类型(102aps)-0: 备料计划,1: 机焊计划,2: 弯管计划,3: 组装焊计划,999: 未知, |
+| MOMBLXFS | NUMBER | Y | 自动备料线下发数（102） |
+| STARTSTATUS | VARCHAR2(5) | Y | 开工状态-0: 未开工,1: 已开工,2: 已完工, |
+| JKSTATUS | VARCHAR2(5) | Y | 集控接收状态-0: 未接收,1: 已接收, |
+| ISPARTCHANGE | NUMBER | Y | 是否切换产线(02) |
+| ZZPID | VARCHAR2(255) | Y | 在制品ID |
+| DEVICETYPEID | VARCHAR2(255) | Y | 设备台账ID |
+| ZDHTASKID | VARCHAR2(255) | Y | 自动焊任务ID |
+| AUXILIARYWELDER | VARCHAR2(255) | Y | 辅助焊工 |
+| MAINWELDER | VARCHAR2(255) | Y | 主焊工 |
+| WELDINGMETHOD | VARCHAR2(255) | Y | 焊接方法 |
+| MOMWEEKLYPLANID | VARCHAR2(255) | Y | 周计划编制ID |
+| MOMDEVICESTATUS | VARCHAR2(5) | Y | 下发设备状态-0: 否,1: 是, |
+| CHECKREMARK | VARCHAR2(1000) | Y | 检查备注 |
+| INSPECTIONDATE | TIMESTAMP(6) | Y | 报检时间 |
+| INSPECTIONTIME | NUMBER | Y | 报检次数 |
+| INSPECTIONUSER | VARCHAR2(1000) | Y | 报检人 |
+| PHYSICALCHECKTIME | TIMESTAMP(6) | Y | 实物检查时间 |
+| PHYSICALCHECKUSER | VARCHAR2(1000) | Y | 实物检查人员 |
+| QCTASKSTATUS | VARCHAR2(5) | Y | 104质检报工状态(0:未检查,1:检查中,2:检查完成)-0: 未检查,1: 检查中,2: 检查完成, |
+| REASON | VARCHAR2(1000) | Y | 驳回原因 |
+| DISPATCHREMARK | VARCHAR2(2000) | Y | 派工备注 |
+| INSPECTIONREMARK | VARCHAR2(2000) | Y | 报检备注 |
+| EXECUTOR | VARCHAR2(1000) | Y | 执行人员 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用1 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用5 |
+
+### DGMOMPTDGMOMGLLXWLGLLJPFB  
+**说明**：排料/拼料表(接长拼料)｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：32447
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(3950) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 否,1: 是, |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| MOMCOMPONENTDRAWINGNO | VARCHAR2(36) | Y | 零件图号 |
+| MOMJOBNUMBER | VARCHAR2(100) | Y | 工号 |
+| MOMNONUMBER | VARCHAR2(36) | Y | NO号（管圈拼法的区分） |
+| MOMPARTDRAWINGNAME | VARCHAR2(100) | Y | 部件名称 |
+| MOMPARTDRAWINGNO | VARCHAR2(100) | Y | 部件图号 |
+| MOMPARTORDERPLANID | VARCHAR2(255) | Y | 部件计划id |
+| MOMPRODUCTIONORDERID | VARCHAR2(36) | Y | 生产订单ID（管圈ID） |
+| MOMROOTNUMBER | NUMBER | Y | 根数 |
+| WORKSHOPID | VARCHAR2(36) | Y | 数据所属车间 |
+| MOMMATERIAL | VARCHAR2(100) | Y | 材质 |
+| MOMSPECIFICATION | VARCHAR2(100) | Y | 规格 |
+| MOMBLANKINGLENGTH | NUMBER(18,2) | Y | 零件长度 |
+| MOMPLJLBID | VARCHAR2(36) | Y | 排料记录表id |
+| MOMBLANKINGID | VARCHAR2(36) | Y | 落料单id（备料、弯管） |
+| MOMCOMPONENTID | VARCHAR2(36) | Y | 零件id |
+| MOMAPPROVESTATUS | VARCHAR2(36) | Y | 审批状态（0：未审批，1：已审批）-0: 未审批,1: 已审批, |
+| TUBEPANELDRAWINGNO | VARCHAR2(36) | Y | 管屏图号 |
+| MOMSCHEDULEDPRODUCTION | NUMBER | Y | 已排产量 |
+| MOMAPSDISCHARGEOCUPANCY | VARCHAR2(100) | Y | APS排产占用量 |
+| MOMBENDNUMBER | NUMBER | Y | 弯管头数 |
+| MOMCOMPLETEDNUMBER | NUMBER | Y | 完成数量 |
+| MOMUNCOMPLETEDNUMBER | NUMBER | Y | 待完成数量 |
+| MOMBALLDIAMETER | NUMBER(18,2) | Y | 通球直径 |
+| MOMBENDRADIUS | VARCHAR2(100) | Y | 弯管半径 |
+| MOMISOUTERRING | VARCHAR2(36) | Y | 是否外圈(0:否，1: 是)-0: 否,1: 是, |
+| MOMISSPACEBEND | VARCHAR2(36) | Y | 是否空间弯(0:否，1: 是)-0: 否,1: 是, |
+| MOMWELDINGDIRECTION | VARCHAR2(100) | Y | 焊接方向(0：正焊 1：反焊) |
+| MOMMACHINEWELDINGOUTPUT | NUMBER | Y | 机焊排产量 |
+| MOMPUBLICSCHEDULEDPRODUCTION | NUMBER | Y | 共用段排产量 |
+| MOMISINNERRING | VARCHAR2(36) | Y | 是否内圈(0:否，1: 是) |
+| MOMPROCESSTEMPLATEID | VARCHAR2(255) | Y | 标准工序模板id |
+| MOMCOMPONENTBATCHID | VARCHAR2(36) | Y | 零件分批订单id |
+| MOMBHBZMXID | VARCHAR2(36) | Y | 流程号编制明细id |
+| MOMISGENERATEDISPATCHORDER | VARCHAR2(36) | Y | 是否生成派工单(0:否，1: 是) |
+| MOMISGENERATEORDER | VARCHAR2(36) | Y | 是否生成生产订单(0:否，1: 是) |
+| MOMISGENERATEORDERBATCH | VARCHAR2(36) | Y | 是否生成订单分批(0:否，1: 是) |
+| MOMISSYNCHF | VARCHAR2(36) | Y | 是否生成焊缝(0:否，1: 是)-0: 否,1: 是, |
+| MOMBHBZMXID1 | VARCHAR2(36) | Y | 合并下料流程号编制id |
+| MOMISHPXL | VARCHAR2(36) | Y | 是否合并下料(0:否 1:是)-0: 否,1: 是, |
+| MOMHBCOMPBATID | VARCHAR2(36) | Y | 合并下料分批id |
+| MOMTOTALWEIGHT | NUMBER(18,2) | Y |  |
+| MOMMARKER | CLOB | Y | 排料图 |
+| MOMHFQTY | VARCHAR2(36) | Y | 筒节焊缝数 |
+| MOMROOTNUMBERZY | NUMBER | Y | 占用根数 |
+
+### DGMOMPTDGMOMGLLXWLGLLJPFBMX  
+**说明**：排料/拼料明细｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：137778
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 否,1: 是, |
+| MOMLEFTCHAMFER | VARCHAR2(36) | Y | 左倒角 |
+| MOMLEFTINSIDEBORING | VARCHAR2(36) | Y | 左内镗 |
+| MOMLEFTPOLISH | VARCHAR2(36) | Y | 左磨光 |
+| MOMLEFTWELD | VARCHAR2(36) | Y | 左焊口 |
+| MOMLENGTH | NUMBER(18,2) | Y | 长度 |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| MOMMATERIAL | VARCHAR2(100) | Y | 材质 |
+| MOMORIENTATION | VARCHAR2(36) | Y | 定向 |
+| MOMRIGHTCHAMFER | VARCHAR2(36) | Y | 右倒角 |
+| MOMRIGHTINSIDEBORING | VARCHAR2(36) | Y | 右内镗 |
+| MOMRIGHTPOLISH | VARCHAR2(36) | Y | 右磨光 |
+| MOMRIGHTWELD | VARCHAR2(36) | Y | 右焊口 |
+| MOMSERIALNUMBER | VARCHAR2(36) | Y | 顺序号 |
+| MOMSPECIFICATION | VARCHAR2(100) | Y | 规格 |
+| MOMWIFILE | VARCHAR2(255) | Y | WI文件 |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+| WORKSHOPID | VARCHAR2(36) | Y | 数据所属车间 |
+| MOMISSURPLUS | VARCHAR2(36) | Y | 是否余料（0：否，1：是） |
+| MOMRAWMATERIALID | VARCHAR2(36) | Y | 使用原料id |
+| MOMLEFTNECKING | VARCHAR2(36) | Y | 左缩口 |
+| MOMRIGHTNECKING | VARCHAR2(36) | Y | 右缩口 |
+| TUBEPANELDRAWINGNO | VARCHAR2(100) | Y |  |
+| MOMISSTANDARDEND | VARCHAR2(36) | Y | 是否基准段（0：否，1：是） |
+| MOMUSENUMBER | NUMBER | Y | 使用原料数量 |
+| LJLB | VARCHAR2(36) | Y | 零件类别 |
+| MOMBENDNUMBER | NUMBER | Y | 弯管头数 |
+| MOMEXTRUSIONNUMBER | NUMBER | Y | 挤压数 |
+| MOMREMARK | VARCHAR2(500) | Y | 备注 |
+| MOMBENDRADIUS | VARCHAR2(100) | Y | 弯管半径 |
+| MOMISHANDBEND | VARCHAR2(36) | Y | 是否手弯 |
+| MOMWEIGHT | NUMBER(18,2) | Y |  |
+| MOMTUBESECTIONNUMBER | VARCHAR2(100) | Y | 筒节编号 |
+| MOMWIDTH | NUMBER(18,2) | Y | 筒节宽度 |
+| ZFNUMBER | NUMBER(18,2) | Y | 纵缝数量 |
+| MOMCONEJOINTWIDTH | NUMBER(18,2) | Y | 锥节宽度 |
+| MOMRIGHTTUBELEN | NUMBER(18,2) | Y | 右侧筒节长度 |
+| MOMTJTYPE | VARCHAR2(36) | Y | 筒节类型 |
+| MOMTSBMIDS | VARCHAR2(200) | Y | 筒身编码ids |
+| MOMHANDBENDDG | NUMBER(18,2) | Y | 手弯单根工时 |
+| MOMHANDBENDDJ | NUMBER(18,2) | Y | 手弯单件工时 |
+| MOMHANDBENDSD | NUMBER(18,2) | Y | 手弯实动工时 |
+| MOMLEFTCHAMFERDJ | NUMBER(18,2) | Y | 左倒角单件工时 |
+| MOMLEFTCHAMFERSD | NUMBER(18,2) | Y | 左倒角实动工时 |
+| MOMLEFTINSIDEBORINGDJ | NUMBER(18,2) | Y | 左内镗单件工时 |
+| MOMLEFTINSIDEBORINGSD | NUMBER(18,2) | Y | 左内镗实动工时 |
+| MOMLEFTPOLISHDJ | NUMBER(18,2) | Y | 左磨光单件工时 |
+| MOMLEFTPOLISHSD | NUMBER(18,2) | Y | 左磨光实动工时 |
+| MOMMACHINEBENDDG | NUMBER(18,2) | Y | 机弯单根工时 |
+| MOMMACHINEBENDDJ | NUMBER(18,2) | Y | 机弯单件工时 |
+| MOMMACHINEBENDSD | NUMBER(18,2) | Y | 机弯实动工时 |
+| MOMMACHINEWELDDJ | NUMBER(18,2) | Y | 机焊单件工时 |
+| MOMMACHINEWELDSD | NUMBER(18,2) | Y | 机焊实动工时 |
+| MOMMANUALARGONARCDJ | NUMBER(18,2) | Y | 手氩单件工时 |
+| MOMMANUALARGONARCSD | NUMBER(18,2) | Y | 手氩实动工时 |
+| MOMRIGHTCHAMFERDJ | NUMBER(18,2) | Y | 右倒角单件工时 |
+| MOMRIGHTCHAMFERSD | NUMBER(18,2) | Y | 右倒角实动工时 |
+| MOMRIGHTINSIDEBORINGDJ | NUMBER(18,2) | Y | 右内镗单件工时 |
+| MOMRIGHTINSIDEBORINGSD | NUMBER(18,2) | Y | 右内镗实动工时 |
+| MOMRIGHTPOLISHDJ | NUMBER(18,2) | Y | 右磨光单件工时 |
+| MOMRIGHTPOLISHSD | NUMBER(18,2) | Y | 右磨光实动工时 |
+
+### DGMOMPTDGMOMGLLJEJKGLXBK  
+**说明**：二级库管-下料卡(管圈追溯核心)｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：615378
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBATCHNO | VARCHAR2(36) | Y | 批次号 |
+| MOMBATCHPRODUCTIONORDERID | VARCHAR2(100) | Y | 生产订单分批ID |
+| MOMBENDID | VARCHAR2(36) | Y | 落料单弯管id(关联DGMOMGLLXLLDWG : 落料单弯管表 的ID) |
+| MOMBENDINGRADIUS | VARCHAR2(36) | Y | 弯曲半径 |
+| MOMBENDSHEADNUMBER | NUMBER | Y | 弯管头数 |
+| MOMBY1 | VARCHAR2(2555) | Y | 备用字段1(LJ) |
+| MOMBY10 | VARCHAR2(2555) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(2555) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(2555) | Y | 备用字段3(FGM) |
+| MOMBY4 | VARCHAR2(2555) | Y | 备用字段4(FGM) |
+| MOMBY5 | VARCHAR2(2555) | Y | 备用字段5(FGM) |
+| MOMBY6 | VARCHAR2(2555) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(2555) | Y | 备用字段7(FGM 执行状态) |
+| MOMBY8 | VARCHAR2(2555) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(2555) | Y | 备用字段9(FGM) |
+| MOMCOLLABORATINGPERSONNEL | VARCHAR2(255) | Y | 协作人员 |
+| MOMCOMPONENTDRAWINGNO | VARCHAR2(1000) | Y | 部件图号 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMEXTENSIONFORM | VARCHAR2(1000) | Y | 接长形式 |
+| MOMINSPECTIONCODE | VARCHAR2(100) | Y | 检验编码 |
+| MOMJOBNUMBER | VARCHAR2(100) | Y | 工号 |
+| MOMLEFTCHAMFER | VARCHAR2(36) | Y | 左倒角 |
+| MOMLEFTINSIDEBORING | VARCHAR2(36) | Y | 左内镗 |
+| MOMLEFTPOLISH | VARCHAR2(36) | Y | 左磨光 |
+| MOMLENGTH | NUMBER(18,2) | Y | 长度/mm |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| MOMMATERIALFORM | VARCHAR2(36) | Y | 物料形式-0: 机焊后管圈,1: 弯管后管圈,2: 装配管屏,3: 热处理管屏,4: 水压管屏,5: 油包管屏,6: 备料管段,7: 共用段管圈,8: 共用弯管,9: 包装后管屏, |
+| MOMMATERIALID | VARCHAR2(100) | Y | 物料ID |
+| MOMMATERIALQUALITY | VARCHAR2(100) | Y | 材质 |
+| MOMMATERIALSORT | VARCHAR2(100) | Y | 物料类别 |
+| MOMMATERIALSTATE | VARCHAR2(36) | Y | 物料状态-0: 未使用,1: 使用中,2: 已使用, |
+| MOMMATERIALTYPE | VARCHAR2(36) | Y | 物料类型-0: 原材料,1: 在制品, |
+| MOMNUMBER | NUMBER | Y | 数量 |
+| MOMPARTDRAWINGNUMBER | VARCHAR2(1000) | Y | 零件图号 |
+| MOMPARTNAME | VARCHAR2(255) | Y | 零件名称 |
+| MOMPIPESNUMBERS | NUMBER | Y | 管子数量 |
+| MOMRELATEDPROCESSES | VARCHAR2(100) | Y | 关联工序 |
+| MOMREPORTINGWORKERS | VARCHAR2(36) | Y | 报工人(关联GspUser : 用户 的ID) |
+| MOMRESERVOIRID | VARCHAR2(36) | Y | 库区ID |
+| MOMRIGHTCHAMFER | VARCHAR2(36) | Y | 右倒角 |
+| MOMRIGHTINSIDEBORING | VARCHAR2(36) | Y | 右内镗 |
+| MOMRIGHTPOLISH | VARCHAR2(36) | Y | 右磨光 |
+| MOMRUNNINGSCREENFFORMAT | VARCHAR2(255) | Y | 跑屏形式 |
+| MOMSCREENSPLICINGFORM | VARCHAR2(255) | Y | 拼屏形式 |
+| MOMSERIALNUMBER | NUMBER | Y | 序列号 |
+| MOMSPECIFICATIONS | VARCHAR2(100) | Y | 规格 |
+| MOMTUBECOILTAILCODE | VARCHAR2(100) | Y | 管圈尾码 |
+| MOMTUBECOILTOPCODE | VARCHAR2(100) | Y | 管圈头码 |
+| MOMWAREHOUSE | VARCHAR2(255) | Y | 所属仓库 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| MOMBUNDLENO | VARCHAR2(36) | Y | 捆件号 |
+| MOMFEEDINGQTY | NUMBER | Y | 上料数量 |
+| HOLECOMPONENTID | VARCHAR2(100) | Y | 孔组件id(SYM) |
+| HOLECOMPONENTNUMBER | VARCHAR2(100) | Y | 孔组件编号(SYM) |
+| MOMCREATEID | VARCHAR2(200) | Y | 创建人id |
+| MOMCUTTINGLENGTH | VARCHAR2(200) | Y | 长度 |
+| MOMFILMREVIEWRETURNMESSAGE | CLOB | Y | 评片返回报文 |
+| MOMMODIFYID | VARCHAR2(200) | Y | 修改人id |
+| MOMNOS | VARCHAR2(1000) | Y | 管段号 |
+| MOMREPAIRFREQUENCY | NUMBER | Y | 返修次数 |
+| MOMSPELLINGID | VARCHAR2(50) | Y | 拼法ID(允许为空) |
+| MOMTOSCADAPARAM | CLOB | Y | 请求scada参数 |
+| MOMTOSCADASTATUS | VARCHAR2(36) | Y | 请求scada是否成功(0:成功,1:失败)-0: 成功,1: 失败, |
+| MOMWELDERMARK | VARCHAR2(200) | Y | 焊工钢印 |
+| MOMWORKCELL | VARCHAR2(200) | Y | 工作中心 |
+| QUALIFIED | VARCHAR2(36) | Y | 是否合格-0: 不合格,1: 合格, |
+| MOMLINEID | VARCHAR2(36) | Y | 产线id |
+| MOMWGQTY | VARCHAR2(36) | Y | 弯管下发量 |
+| MOMELBOWWORKER | VARCHAR2(1000) | Y | 弯管报工人 |
+| MOMELBOWWORKTIME | TIMESTAMP(6) | Y | 弯管报工时间 |
+| BLMSCSJ | TIMESTAMP(6) | Y | 备料码生成时间 |
+| MOMTQREPORTRESULT | VARCHAR2(100) | Y | 通球报工结果(103) |
+| MOMTQREPORTTIME | TIMESTAMP(6) | Y | 通球报工时间(103) |
+| MOMBY11 | VARCHAR2(200) | Y | 备用字段11 |
+| MOMBY12 | VARCHAR2(200) | Y | 备用字段12 |
+| MOMBY13 | VARCHAR2(200) | Y | 备用字段13 |
+| MOMBY14 | VARCHAR2(200) | Y | 备用字段14 |
+| MOMBY15 | VARCHAR2(2000) | Y | 备用字段15 |
+| MOMBY16 | VARCHAR2(200) | Y | 备用字段16 |
+| MOMBY17 | VARCHAR2(200) | Y | 备用字段17 |
+| MOMBY18 | VARCHAR2(200) | Y | 备用字段18 |
+| MOMBY19 | VARCHAR2(200) | Y | 备用字段19 |
+| MOMBY20 | VARCHAR2(200) | Y | 备用字段20(LJ 可上料数) |
+| MOMEXTENSIONID | VARCHAR2(36) | Y | 接长id |
+| BUNDLEOFF | VARCHAR2(36) | Y | 关闭打捆-0: 否,1: 是, |
+| MOMISTERMINATION | VARCHAR2(36) | Y | 是否终止 （0：否 1：是）101壁厚检测用-0: 否,1: 是, |
+| MOMYDISTERMINATION | VARCHAR2(36) | Y |  硬度任务是否终止（0：否，1：是）-0: 否,1: 是, |
+
+### DGMOMPTDGMOMGLLXWTFJB  
+**说明**：排料问题分解表(problemJson/resultJson/利用率)｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：2806
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCALCULATESTATUS | VARCHAR2(36) | Y | 是否计算(0：否；1：是）-0: 否,1: 是, |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| MOMMATERIAL | VARCHAR2(100) | Y | 材质 |
+| MOMMATERIALRATE | VARCHAR2(36) | Y | 原材料利用率 |
+| MOMOUTSIDEDIAMETER | VARCHAR2(36) | Y | 外径 |
+| MOMPLJLBID | VARCHAR2(36) | Y | 排料记录表id |
+| MOMPROBLEMJSON | CLOB | Y | 问题json |
+| MOMPROBLEMNO | VARCHAR2(36) | Y | 问题编号 |
+| MOMRESULTJSON | CLOB | Y | 结果json |
+| MOMSUBMITSTATUS | VARCHAR2(36) | Y | 是否提交(0：否；1：是）-0: 否,1: 是, |
+| MOMWALLTHICKNESS | VARCHAR2(36) | Y | 壁厚 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPID | VARCHAR2(36) | Y | 数据所属车间 |
+| MOMIMPORTSTATUS | VARCHAR2(36) | Y | 是否导入(0：否；1：是） |
+| MOMCALCULATETIME | TIMESTAMP(6) | Y | 计算完成时间 |
+| MOMSUBMITTIME | TIMESTAMP(6) | Y | 提交时间 |
+
+### DGMOMPTMOMGLLJWLGLPLJLB  
+**说明**：排料记录主表｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：3347
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 材质 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 规格 |
+| MOMBY3 | VARCHAR2(255) | Y | 是否确认（0,1） |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(1000) | Y | 备用字段9 |
+| MOMCOMPONENTDRAWINGNO | VARCHAR2(2000) | Y | 部件图号 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效) |
+| MOMDISCHARGER | VARCHAR2(36) | Y | 排料人 |
+| MOMJOBNUMBER | VARCHAR2(1000) | Y | 工号 |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| MOMMATERIALRATE | VARCHAR2(1000) | Y | 原材料利用率 |
+| MOMPLJGQFBID | VARCHAR2(72) | Y |  |
+| MOMPLMXBID | VARCHAR2(36) | Y |  |
+| MOMPLYCLBID | VARCHAR2(36) | Y |  |
+| MOMPRODUCTIONORDERID | VARCHAR2(3000) | Y | 部件订单id（多个） |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| MOMDISCHARGERID | VARCHAR2(100) | Y | 排料人id |
+| MOMAPPROVESTATUS | VARCHAR2(36) | Y | 审批状态（0：未提交审批；1：提交审批；2：已审批） |
+| MOMDISCHARGESTATUS | VARCHAR2(36) | Y | 排料动作(0:自动，1:手动)-0: 自动排料,1: 手动排料, |
+| MOMIMPORTMETERS | NUMBER(18,2) | Y | 导入米数 |
+| MOMIMPORTWEIGHT | NUMBER(18,2) | Y | 导入重量 |
+| MOMRATEDLENGTH | NUMBER(18,2) | Y | 定额长度 |
+| MOMRATEDWEIGHT | NUMBER(18,2) | Y | 定额重量 |
+| MOMXFSTATUS | VARCHAR2(36) | Y | 下发状态(FGM) |
+| MOMPRACTICALMATERIALRATE | VARCHAR2(1000) | Y | 原材料实际利用率（排料软件返回） |
+| MOMDISCHARGINGTIME | NUMBER(18,2) | Y | 排料时间 |
+| MOMISGENERATEDISPATCHORDER | VARCHAR2(36) | Y | 是否生成派工单(0:否，1: 是) |
+| MOMISGENERATEORDER | VARCHAR2(36) | Y | 是否生成生产订单(0:否，1: 是) |
+| MOMISGENERATEORDERBATCH | VARCHAR2(36) | Y | 是否生成订单分批(0:否，1: 是) |
+| MOMBLSTATUS | VARCHAR2(36) | Y | 备料状态(0:未下发 1:部分下发 2:已下发 3:已完成)-0: 未下发,1: 部分下发,2: 已下发,3: 已完成, |
+| MOMDISCHARGEDATA | CLOB | Y | 排料数据 |
+| MOMWITHDRAWALSTATUS | VARCHAR2(36) | Y | 是否可撤回(0:否，1: 是)-0: 否,1: 是, |
+| MOMISCHARTIMPORTED | VARCHAR2(36) | Y | 排料图是否导入(0:否，1: 是)-0: 否,1: 是, |
+| MOMISDISCHARGE | VARCHAR2(36) | Y | 是否排料(0:是，1: 否)-0: 是,1: 否, |
+| MOMBARRELCHARTPATH | CLOB | Y | 筒身编制图地址 |
+| MOMCHARTPATH | VARCHAR2(1000) | Y | 排料图地址 |
+| MOMELEMENTDRAWPATH | CLOB | Y | 元件图地址 |
+| MOMLSMESSAGE | VARCHAR2(2000) | Y | 数字孪生报文 |
+| MOMDISCHARGETYPE | VARCHAR2(36) | Y | 排料类型(0:管子排料，1: 筒身排料) |
+| MOMIMPORTJG | VARCHAR2(36) | Y | 是否结果导入(0:否，1:是)-0: 否,1: 是, |
+| MOMIMPORTQF | VARCHAR2(36) | Y | 是否导入切法(0:否，1:是)-0: 否,1: 是, |
+| MOMPLTURLID | VARCHAR2(255) | Y | 排料图路径id（104物料管理） |
+| MOMPLHTURLID | VARCHAR2(1000) | Y | 排料绘图地址Id（104物料管理） |
+| IMPORTTYPE | VARCHAR2(36) | Y | 导入类型(0:整体导入，1: 单材质规格导入) |
+
+### DGMOMPTMOMGLLJWLGLPLMXB  
+**说明**：排料计划明细表｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：41371
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBENDNUMBER | VARCHAR2(36) | Y | 弯管数量 |
+| MOMBENDRADIUS | VARCHAR2(36) | Y | 弯管半径 |
+| MOMBLANKINGLENGTH | VARCHAR2(36) | Y | 落料长 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY11 | VARCHAR2(255) | Y | 备用字段11 |
+| MOMBY12 | VARCHAR2(255) | Y | 备用字段12 |
+| MOMBY13 | VARCHAR2(255) | Y | 备用字段13 |
+| MOMBY14 | VARCHAR2(2000) | Y | 备用字段14(LJ 备注) |
+| MOMBY15 | VARCHAR2(255) | Y | 备用字段15(LJ 左端) |
+| MOMBY16 | VARCHAR2(255) | Y | 备用字段16(LJ 右端) |
+| MOMBY17 | VARCHAR2(255) | Y | 备用字段17(LJ) |
+| MOMBY18 | TIMESTAMP(6) | Y | 备用字段18 |
+| MOMBY19 | CLOB | Y | 备用字段19 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY20 | VARCHAR2(255) | Y | 备用字段20(LJ) |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCOMPONENTORDERID | VARCHAR2(36) | Y | 部件订单id |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMCUTQUANTITY | VARCHAR2(36) | Y | 切法数量 |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效) |
+| MOMDEMANDQUANTITY | VARCHAR2(36) | Y | 需求数量 |
+| MOMDEVELOPEDLENGTH | VARCHAR2(36) | Y | 展开长度 |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| MOMMATERIALQUALITY | VARCHAR2(50) | Y | 材质 |
+| MOMMATERIALRATE | VARCHAR2(36) | Y | 原材料利用率 |
+| MOMPARTNAME | VARCHAR2(50) | Y | 零件名称 |
+| MOMPLJLBID | VARCHAR2(36) | Y | 排料记录表id |
+| MOMPRODUCTIONORDERID | VARCHAR2(36) | Y | 零件分批订单id |
+| MOMSPECIFICATIONS | VARCHAR2(50) | Y | 规格 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| MOMCOMPONENTDRAWINGNO | VARCHAR2(50) | Y | 零件图号 |
+| MOMJOBNUMBER | VARCHAR2(100) | Y | 工号 |
+| MOMOUTSIDEDIAMETER | VARCHAR2(36) | Y | 外径 |
+| MOMWALLTHICKNESS | VARCHAR2(36) | Y | 壁厚 |
+| MOMPARTSDRAWINGNUMBER | VARCHAR2(36) | Y | 部件图号 |
+| MOMRATEDLENGTH | VARCHAR2(36) | Y | 定额长度 |
+| MOMCUTTINGSIZE | VARCHAR2(1000) | Y | 下料尺寸 |
+| MOMPROCESSREMARKS | VARCHAR2(255) | Y | 工艺备注 |
+| MOMMATERIALCLASSES | VARCHAR2(100) | Y | 零件类别 |
+| MOMPARTSORDERID | VARCHAR2(36) | Y | 零件订单id |
+| MOMCONTAINERENDGROOVEFROM | VARCHAR2(255) | Y | 集箱端坡口形式 |
+| MOMWORKSITEENDGROOVEFROM | VARCHAR2(255) | Y | 工地端坡口形式 |
+| MOMSTANDPROCESSID | VARCHAR2(36) | Y | 标准工序模板id |
+
+### DGMOMPTMOMGLLJJWLGLGXGSB  
+**说明**：拼法工序工时表｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：93233
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态-0: 有效,1: 无效, |
+| MOMPROCESSID | VARCHAR2(36) | Y | 工序id |
+| MOMSPELLINGDETAILID | VARCHAR2(3000) | Y | 拼法明细表id |
+| MOMSPELLINGID | VARCHAR2(36) | Y | 拼法主表id |
+| MOMSTANDPROCESSID | VARCHAR2(36) | Y | 标准工序模板id |
+| MOMTYPE | VARCHAR2(36) | Y | 类型-0: 筒节,1: 筒身, |
+| MOMWORKHOURS | NUMBER(18,2) | Y | 工时 |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+
+### DGMOMPTDGMOMGLHQYSCZXBHBZMX  
+**说明**：编号/流程号标准明细(hqy)｜**分组**：排料｜**OWNER**：BFDEV0｜**行数**：23045
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMCODENUMBER | VARCHAR2(36) | Y | 编号 |
+| MOMCOMPONENTBATCHID | VARCHAR2(36) | Y | 零件分批订单id |
+| MOMCOMPONENTID | VARCHAR2(36) | Y | 零件ID(关联DgFgmComponent : 零件清单实体 的ID) |
+| MOMDATASTATE | CHAR(1) | Y | 数据状态（0：有效 1：无效） |
+| MOMNOTES | VARCHAR2(36) | Y | 备注 |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+| MOMCOMPONENTORDERID | VARCHAR2(36) | Y | 零件订单id |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDRAWING | VARCHAR2(36) | Y | 零件图号 |
+| MOMXBKID | VARCHAR2(36) | Y | 线边库ID |
+| MOMMATERIAL | VARCHAR2(36) | Y | 材质 |
+| MOMSPECIFICATIONS | VARCHAR2(36) | Y | 规格 |
+| MOMBUILDTYPE | VARCHAR2(36) | Y | 生成类型-0: 编制生成,1: 排料生成,2: 其它生成, |
+| MOMTASKSTATUS | VARCHAR2(36) | Y | 任务状态-0: 未完成,1: 已完成, |
+
+### DGMOMPTDGMOMGLLJSCZXJCBJH  
+**说明**：接长计划/班计划(生产执行中心,MomIssued下发)｜**分组**：机焊执行｜**OWNER**：BFDEV0｜**行数**：34971
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBATCHPRODUCTIONORDERID | VARCHAR2(100) | Y | 生产订单分批ID(允许为空) |
+| MOMBLANKINGLISTID | VARCHAR2(100) | Y | 落料单ID |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCLASSESID | VARCHAR2(100) | Y | 班次ID |
+| MOMCOMPLETEQUANTITY | NUMBER | Y | 完成数量 |
+| MOMCOMPULSORYCHECKSPELLING | VARCHAR2(36) | Y | 是否强制校验拼法(0:否,1:是)-0: 否,1: 是, |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y | 创建人 |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y | 创建时间 |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y | 更新人 |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y | 更新时间 |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMDISPATCHLISTDETAILID | VARCHAR2(100) | Y | 派工单明细ID(允许为空) |
+| MOMDISPATCHLISTID | VARCHAR2(100) | Y | 派工单ID(允许为空) |
+| MOMISFULLTURN | VARCHAR2(36) | Y | 是否整圈(0:否,1:是)-0: 否,1: 是, |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| MOMONEWELDJUNCTION | NUMBER | Y | 单根焊口数 |
+| MOMPARTID | VARCHAR2(100) | Y | 部件ID(允许为空) |
+| MOMPLANENDTIME | TIMESTAMP(6) | Y | 计划结束时间 |
+| MOMPLANQUANTITY | NUMBER | Y | 计划数量 |
+| MOMPLANSTARTTIME | TIMESTAMP(6) | Y | 计划开始时间 |
+| MOMPRODUCTIONLINESID | VARCHAR2(100) | Y | 产线ID |
+| MOMPROJECTID | VARCHAR2(100) | Y | 项目ID(允许为空) |
+| MOMREPAIRQUANTITY | NUMBER | Y | 返修数量 |
+| MOMSCRAPQUANTITY | NUMBER | Y | 报废数量 |
+| MOMSHIFTPLANSTATUS | VARCHAR2(36) | Y | 班计划状态 |
+| MOMSPELLINGDETAIL | VARCHAR2(2500) | Y | 拼法明细 |
+| MOMSPELLINGID | VARCHAR2(100) | Y | 拼法ID(允许为空) |
+| MOMSTATUS | VARCHAR2(100) | Y | 状态-0: 未开始,1: 生产中,2: 已完工, |
+| MOMTOTALWELDJUNCTION | NUMBER | Y | 焊口总数 |
+| MOMUNITID | VARCHAR2(100) | Y | 班组ID |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| MOMSPELLINGFORMULATE | VARCHAR2(2500) | Y | 拼法制定 |
+| MOMDISPATCHINGDETAILORDERID | VARCHAR2(36) | Y | 派工单明细id |
+| MOMPRODUCTIONORDERID | VARCHAR2(36) | Y | 零件订单id |
+| MOMPLANID | VARCHAR2(36) | Y | 计划id |
+| MOMATYPEOFSTEEL | VARCHAR2(36) | Y | 一种钢-0: 是,1: 否, |
+| MOMLENGTH | NUMBER(18,2) | Y | 长度 |
+| MOMFLAWDETECTIONVERIFICATION | VARCHAR2(36) | Y | 报工探伤校验-0: 是,1: 否, |
+| MOMDISCHARGELENGTH | NUMBER(18,2) | Y | 排料长度 |
+| MOMDELIVEREDNUMBER | NUMBER | Y | 已下发数量 |
+| MOMISSUED | VARCHAR2(36) | Y | 是否下发(0: 未下发1:已下发)-0: 未下发,1: 已下发, |
+| MOMNOS | VARCHAR2(100) | Y | 管段号 |
+| MOMSYNCSTATUS | VARCHAR2(36) | Y | 集控数据同步状态(0: 未同步1:已同步)-0: 未同步,1: 已同步, |
+| MOMWAVENUMBER | VARCHAR2(36) | Y | 上料波次 |
+| MOMMACHINEWELDTYPE | VARCHAR2(36) | Y | 机焊类型-0: 机焊,1: 手氩, |
+| MOMWELDTYPE | VARCHAR2(36) | Y | 焊材类型-0: 正焊,1: 反焊, |
+| MOMCHANGEOVERQTY | NUMBER | Y | 换线数量 |
+| MOMISCHANGEOVER | VARCHAR2(36) | Y | 是否换线(0:未换线1:已换线)-0: 未换线,1: 已换线, |
+| MOMBATNO | VARCHAR2(37) | Y | 批次号 |
+| MOMREPAIRWELD | VARCHAR2(36) | Y | 是否补焊(0：否 1：是)-0: 否,1: 是, |
+| MOMBENDREPORTQUANTITY | NUMBER | Y | 弯管完成量 |
+| MOMISPKSL | VARCHAR2(36) | Y | 是否坡口上料(0:否 1:是)-0: 否,1: 是, |
+| MOMIMPORTTYPE | VARCHAR2(36) | Y |  |
+
+### DGMOMPTDGMOMGLSCZXBZBG  
+**说明**：报工记录表(班组报工,头尾码/焊接方向)｜**分组**：机焊执行｜**OWNER**：BFDEV0｜**行数**：1682826
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMCLASSESID | VARCHAR2(36) | Y | 班次(关联DgYjyClassesManage : 班次管理 的ID) |
+| MOMCOMPLETEDQUANTNO | VARCHAR2(36) | Y | 完工数量（实际报工） |
+| MOMDISPATCHORDER | VARCHAR2(36) | Y | 派工单主表(关联dispatchOrder : 班组派工单派工 的ID) |
+| MOMDISPATCHORDERDETAIL | VARCHAR2(36) | Y | 派工单明细(关联dispatchOrderDetail : 班组派工单派工单详情 的ID) |
+| MOMENDTIME | TIMESTAMP(6) | Y | 完工时间 |
+| MOMPARTID | VARCHAR2(36) | Y | 部件id(关联DgYjyPartType : 部件类型 的ID) |
+| MOMPARTORDER | VARCHAR2(36) | Y | 零件订单分批id(关联componentBatchOrder : 零件分批订单 的ID) |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| MOMDETAILID | VARCHAR2(360) | Y | 派工单详情表id（临时用于接收数据） |
+| MOMTOTALHOURS | NUMBER | Y | 总工时 |
+| MOMDEVICEID | VARCHAR2(36) | Y | 设备id(关联DGMOMGLSYMXTSJSBTZ : 设备台账 的ID) |
+| UUID | VARCHAR2(36) | Y | 数据标识 |
+| MOMPEPORTINGWORKER | VARCHAR2(36) | Y | 报工人（设备） |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1（固定焊，光明用） |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10（李江，自动焊） |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2（固定焊，光明用） |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3（固定焊，光明用） |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4（固定焊，光明用） |
+| MOMBY5 | VARCHAR2(3900) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6（李江，自动焊） |
+| MOMBY7 | VARCHAR2(3900) | Y | 备用字段7（李江，自动焊） |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8（李江，自动焊） |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9（李江，自动焊） |
+| MOMCREATEEDIT | VARCHAR2(36) | Y |  |
+| MOMDATASTATE | NUMBER | Y | 数据状态(0:有效，1:无效) |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| MOMBINBARCODE | VARCHAR2(36) | Y | 料箱条码 |
+| MOMSETTLEMENTSTATE | VARCHAR2(36) | Y | 结算状态（光明用）-0: 未结算,1: 已结算,2: 已驳回, |
+| MOMFAILUREREASON | CLOB | Y | 失败原因 |
+| MOMSYNCHRONIZATIONSTATUS | VARCHAR2(36) | Y | 同步状态-0: 未同步,1: 已同步, |
+| MOMPRODUCTIONLINE | VARCHAR2(36) | Y | 产线id(关联DgYjylineManagement : 产线管理 的ID) |
+| MOMREPORTINGEQUIPMENT | NUMBER | Y | 设备报工 |
+| MOMLINENUMBER | NUMBER | Y | 划线数量 |
+| MOMLINEATIONNUM | NUMBER | Y |  |
+| MOMTOTALWORKHOURS | VARCHAR2(36) | Y |  |
+| MOMSPELLINGID | VARCHAR2(36) | Y | 拼法id(关联DGMOMGLLXWLGLLJPFB : 零件拼法表 的ID) |
+| MOMBENDID | VARCHAR2(36) | Y | 落料单弯管id(关联DGMOMGLLXLLDWG : 落料单弯管表 的ID) |
+| MOMCOMPONENTORDERID | VARCHAR2(36) | Y | 零件订单id(关联componentOrder : 零件订单 的ID) |
+| MOMWELDINGNUMBER | VARCHAR2(36) | Y | 焊口编号（光明用） |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMEXTENSIONPLANID | VARCHAR2(255) | Y | 接长计划ID（光明用） |
+| MOMHEADERCODE | VARCHAR2(255) | Y | 头码（光明用） |
+| MOMTAILCODE | VARCHAR2(255) | Y | 未码（光明用） |
+| MOMWELDINGDIRECTION | VARCHAR2(255) | Y | 焊接方向（光明用） |
+| MOMGDHDIAMETER | VARCHAR2(36) | Y | 外径（光明用，固定焊） |
+| MOMGDHMRL | VARCHAR2(36) | Y | 材质（光明用，固定焊） |
+| MOMGDHWALLTHICK | VARCHAR2(36) | Y | 壁厚（光明用，固定焊） |
+| MOMWEIGHTCOEFFICIENT | VARCHAR2(36) | Y | 权重（101大工序报工手持） |
+| MOMWITHDRAWALBUSINESS | VARCHAR2(36) | Y | 撤回业务（101大工序报工） |
+| WEIGHTCOEFFICIENT | VARCHAR2(36) | Y |  |
+| MOMBENDINGRADIUS1 | VARCHAR2(36) | Y | 弯曲半径1（102弯管工序报工业务，郭老板用） |
+| MOMBENDINGRADIUS2 | VARCHAR2(36) | Y | 弯曲半径2（102弯管工序报工业务，郭老板用） |
+| MOMBENDINGRADIUS3 | VARCHAR2(36) | Y | 弯曲半径3（102弯管工序报工业务，郭老板用） |
+| MOMBENDINGRADIUSNUM1 | NUMBER(18,2) | Y | 弯曲半径1数量（102弯管工序报工业务，郭老板用） |
+| MOMBENDINGRADIUSNUM2 | NUMBER(18,2) | Y | 弯曲半径2数量（102弯管工序报工业务，郭老板用） |
+| MOMBENDINGRADIUSNUM3 | NUMBER(18,2) | Y | 弯曲半径3数量（102弯管工序报工业务，郭老板用） |
+| MOMWORKSHOPID | VARCHAR2(36) | Y | 车间ID(关联GCJMSYMGCGL : 工厂管理 的ID) |
+| MOMPEPORTINGWORKERCODE | VARCHAR2(255) | Y | 报工人编码（光明用） |
+| MOMBY11 | VARCHAR2(255) | Y | 备用字段11（光明用） |
+| MOMBY12 | VARCHAR2(255) | Y | 备用字段12（光明用） |
+| MOMBY13 | VARCHAR2(255) | Y | 备用字段13（光明用） |
+| MOMBY14 | VARCHAR2(255) | Y | 备用字段14（光明用） |
+| MOMBY15 | VARCHAR2(255) | Y | 备用字段15（光明用） |
+| MOMQFID | VARCHAR2(36) | Y | 切法id（李江用）(关联MOMGLLJWLGLPLJGQFB : 排料结果切法表 的ID) |
+| MOMWEIGHTCOEFFICIENTID | VARCHAR2(36) | Y | 权重Id（车间标准工序Id） |
+| INSPECTIONNUMBER | VARCHAR2(255) | Y | 检验编号 |
+| REPORTEDWORKHOURS | NUMBER(18,2) | Y | 已报工时（汇总明细已报工时，大工序用） |
+| MOMBGTYPE | VARCHAR2(36) | Y | 报工工序（103用）-0: 弯管报工,1: 孔组件报工,2: 切割,3: 倒角,4: 接长,5: 自动焊,6: 龙门焊,7: 气割,8: 坡口,9: 加固, |
+| MOMSCREENMETERS | VARCHAR2(36) | Y | 屏米数（李江，自动焊） |
+| MOMSPELLNUM | VARCHAR2(36) | Y | 拼次数（李江，自动焊） |
+| ATTACHMENTID | VARCHAR2(255) | Y | 附件ID（吕霞，104任务报工） |
+| REMARK | VARCHAR2(1000) | Y | 备注（吕霞，104任务报工） |
+| MOMCHECKNUMBER | VARCHAR2(255) | Y | 检验编码（吕霞，104任务报工） |
+| BLANKSIZE | VARCHAR2(36) | Y | 下料尺寸（吕霞，104任务报工） |
+| MOMBATCHNO | VARCHAR2(36) | Y |  |
+
+### DGMOMPTDGMOMFGMSCADATOMOMH  
+**说明**：SCADA→MOM报工回传｜**分组**：机焊执行｜**OWNER**：BFDEV0｜**行数**：227735
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | CHAR(1) | Y | 数据状态(0:有效，1:无效) |
+| MOMJKDIRECTION | VARCHAR2(360) | Y | 接口方向 |
+| MOMJKNAME | VARCHAR2(1000) | Y | 接口名称 |
+| MOMJKPARAM | CLOB | Y | 请求参数 |
+| MOMJKRETURN | CLOB | Y | 返回结果 |
+| MOMJKSTAUE | VARCHAR2(360) | Y | 接口状态 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPID | VARCHAR2(255) | Y | 数据所属车间 |
+
+### DGMOMPTDGMOMGLFGMXNXBK  
+**说明**：虚拟线边库(虚拟报工)｜**分组**：机焊执行｜**OWNER**：BFDEV0｜**行数**：1172
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBATCHNO | VARCHAR2(36) | Y | 批次号 |
+| MOMBATCHPRODUCTIONORDERID | VARCHAR2(100) | Y | 生产订单分批ID |
+| MOMBENDID | VARCHAR2(36) | Y | 落料单弯管id(关联DGMOMGLLXLLDWG : 落料单弯管表 的ID) |
+| MOMBENDINGRADIUS | VARCHAR2(36) | Y | 弯曲半径 |
+| MOMBENDSHEADNUMBER | NUMBER | Y | 弯管头数 |
+| MOMBY1 | VARCHAR2(2555) | Y | 备用字段1(LJ) |
+| MOMBY10 | VARCHAR2(2555) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(2555) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(2555) | Y | 备用字段3(FGM) |
+| MOMBY4 | VARCHAR2(2555) | Y | 备用字段4(FGM) |
+| MOMBY5 | VARCHAR2(2555) | Y | 备用字段5(FGM) |
+| MOMBY6 | VARCHAR2(2555) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(2555) | Y | 备用字段7(FGM 执行状态) |
+| MOMBY8 | VARCHAR2(2555) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(2555) | Y | 备用字段9(FGM) |
+| MOMCOLLABORATINGPERSONNEL | VARCHAR2(255) | Y | 协作人员 |
+| MOMCOMPONENTDRAWINGNO | VARCHAR2(1000) | Y | 部件图号 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMEXTENSIONFORM | VARCHAR2(1000) | Y | 接长形式 |
+| MOMINSPECTIONCODE | VARCHAR2(100) | Y | 检验编码 |
+| MOMJOBNUMBER | VARCHAR2(100) | Y | 工号 |
+| MOMLEFTCHAMFER | VARCHAR2(36) | Y | 左倒角 |
+| MOMLEFTINSIDEBORING | VARCHAR2(36) | Y | 左内镗 |
+| MOMLEFTPOLISH | VARCHAR2(36) | Y | 左磨光 |
+| MOMLENGTH | NUMBER(18,2) | Y | 长度/mm |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| MOMMATERIALFORM | VARCHAR2(36) | Y | 物料形式-0: 机焊后管圈,1: 弯管后管圈,2: 装配管屏,3: 热处理管屏,4: 水压管屏,5: 油包管屏,6: 备料管段,7: 共用段管圈,8: 共用弯管,9: 包装后管屏, |
+| MOMMATERIALID | VARCHAR2(100) | Y | 物料ID |
+| MOMMATERIALQUALITY | VARCHAR2(100) | Y | 材质 |
+| MOMMATERIALSORT | VARCHAR2(100) | Y | 物料类别 |
+| MOMMATERIALSTATE | VARCHAR2(36) | Y | 物料状态-0: 未使用,1: 使用中,2: 已使用, |
+| MOMMATERIALTYPE | VARCHAR2(36) | Y | 物料类型-0: 原材料,1: 在制品, |
+| MOMNUMBER | NUMBER | Y | 数量 |
+| MOMPARTDRAWINGNUMBER | VARCHAR2(1000) | Y | 零件图号 |
+| MOMPARTNAME | VARCHAR2(255) | Y | 零件名称 |
+| MOMPIPESNUMBERS | NUMBER | Y | 管子数量 |
+| MOMRELATEDPROCESSES | VARCHAR2(100) | Y | 关联工序 |
+| MOMREPORTINGWORKERS | VARCHAR2(36) | Y | 报工人(关联GspUser : 用户 的ID) |
+| MOMRESERVOIRID | VARCHAR2(36) | Y | 库区ID |
+| MOMRIGHTCHAMFER | VARCHAR2(36) | Y | 右倒角 |
+| MOMRIGHTINSIDEBORING | VARCHAR2(36) | Y | 右内镗 |
+| MOMRIGHTPOLISH | VARCHAR2(36) | Y | 右磨光 |
+| MOMRUNNINGSCREENFFORMAT | VARCHAR2(255) | Y | 跑屏形式 |
+| MOMSCREENSPLICINGFORM | VARCHAR2(255) | Y | 拼屏形式 |
+| MOMSERIALNUMBER | NUMBER | Y | 序列号 |
+| MOMSPECIFICATIONS | VARCHAR2(100) | Y | 规格 |
+| MOMTUBECOILTAILCODE | VARCHAR2(100) | Y | 管圈尾码 |
+| MOMTUBECOILTOPCODE | VARCHAR2(100) | Y | 管圈头码 |
+| MOMWAREHOUSE | VARCHAR2(255) | Y | 所属仓库 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| MOMBUNDLENO | VARCHAR2(36) | Y | 捆件号 |
+| MOMFEEDINGQTY | NUMBER | Y | 上料数量 |
+| HOLECOMPONENTID | VARCHAR2(100) | Y | 孔组件id(SYM) |
+| HOLECOMPONENTNUMBER | VARCHAR2(100) | Y | 孔组件编号(SYM) |
+| MOMCREATEID | VARCHAR2(200) | Y | 创建人id |
+| MOMCUTTINGLENGTH | VARCHAR2(200) | Y | 长度 |
+| MOMFILMREVIEWRETURNMESSAGE | CLOB | Y | 评片返回报文 |
+| MOMMODIFYID | VARCHAR2(200) | Y | 修改人id |
+| MOMNOS | VARCHAR2(1000) | Y | 管段号 |
+| MOMREPAIRFREQUENCY | NUMBER | Y | 返修次数 |
+| MOMSPELLINGID | VARCHAR2(50) | Y | 拼法ID(允许为空) |
+| MOMTOSCADAPARAM | CLOB | Y | 请求scada参数 |
+| MOMTOSCADASTATUS | VARCHAR2(36) | Y | 请求scada是否成功(0:成功,1:失败)-0: 成功,1: 失败, |
+| MOMWELDERMARK | VARCHAR2(200) | Y | 焊工钢印 |
+| MOMWORKCELL | VARCHAR2(200) | Y | 工作中心 |
+| QUALIFIED | VARCHAR2(36) | Y | 是否合格-0: 不合格,1: 合格, |
+| MOMLINEID | VARCHAR2(36) | Y | 产线id |
+| MOMWGQTY | VARCHAR2(36) | Y | 弯管下发量 |
+| MOMELBOWWORKER | VARCHAR2(1000) | Y | 弯管报工人 |
+| MOMELBOWWORKTIME | TIMESTAMP(6) | Y | 弯管报工时间 |
+| BLMSCSJ | TIMESTAMP(6) | Y | 备料码生成时间 |
+| MOMTQREPORTRESULT | VARCHAR2(100) | Y | 通球报工结果(103) |
+| MOMTQREPORTTIME | TIMESTAMP(6) | Y | 通球报工时间(103) |
+| MOMBY11 | VARCHAR2(200) | Y |  |
+| MOMBY12 | VARCHAR2(200) | Y |  |
+| MOMBY13 | VARCHAR2(200) | Y |  |
+| MOMBY14 | VARCHAR2(200) | Y |  |
+| MOMBY15 | VARCHAR2(2000) | Y |  |
+| MOMBY16 | VARCHAR2(200) | Y |  |
+| MOMBY17 | VARCHAR2(200) | Y |  |
+| MOMBY18 | VARCHAR2(200) | Y |  |
+| MOMBY19 | VARCHAR2(200) | Y |  |
+| MOMBY20 | VARCHAR2(200) | Y |  |
+| MOMEXTENSIONID | VARCHAR2(36) | Y |  |
+| BUNDLEOFF | VARCHAR2(36) | Y |  |
+| MOMISTERMINATION | VARCHAR2(36) | Y |  |
+| MOMYDISTERMINATION | VARCHAR2(36) | Y |  |
+| SXH | VARCHAR2(255) | Y | 顺序号 |
+
+### DGMOMPTDGMOMGLLJJGYDB  
+**说明**：公用段主表(可公用连续段,拼法+NOS)｜**分组**：机焊执行｜**OWNER**：BFDEV0｜**行数**：3217
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 类型(0:正焊,1:反焊) |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 否,1: 是, |
+| MOMPARTNO | VARCHAR2(1000) | Y | 段号("+"隔开) |
+| MOMSPLLINGDETAILIDS | VARCHAR2(2000) | Y | 拼法明细ids |
+| MOMSPLLINGID | VARCHAR2(36) | Y | 拼法主表id |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| MOMLEFTWELD | VARCHAR2(36) | Y | 左焊口 |
+| MOMLENGTH | VARCHAR2(200) | Y | 长度 |
+| MOMMATERIAL | VARCHAR2(200) | Y | 材质 |
+| MOMRIGHTWELD | VARCHAR2(36) | Y | 右焊口 |
+| MOMSPECIFICATION | VARCHAR2(200) | Y | 规格 |
+
+### DGMOMPTDGMOMGLLJJGYDBMX  
+**说明**：公用段明细(每拼法对应段+累计公用量)｜**分组**：机焊执行｜**OWNER**：BFDEV0｜**行数**：4418
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是)-0: 有效,1: 无效, |
+| MOMNOS | VARCHAR2(36) | Y | 连续段号 |
+| MOMQTY | VARCHAR2(36) | Y | 排产数量 |
+| MOMSPELLINGDETAIL | VARCHAR2(1000) | Y | 拼法明细 |
+| MOMSPELLINGID | VARCHAR2(36) | Y | 拼法id |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+
+### CAPP_COMPONENTS_LIST_IF_TEMP  
+**说明**：零件清单接口临时表(PLM/CAPP来源)｜**分组**：主线-接口临时｜**OWNER**：BFDEV0｜**行数**：8364669
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| GID | NVARCHAR2(120) | N | 主键 |
+| FILE_NO | NVARCHAR2(510) | Y | 文件号 |
+| VERSION | NVARCHAR2(510) | Y | 版本 |
+| REVISE_NO | NVARCHAR2(510) | Y | 修改订号 |
+| FARM | NVARCHAR2(510) | Y | 出产车间 |
+| SEQ_NO | NVARCHAR2(510) | Y | 序号 |
+| DRAWING | NVARCHAR2(510) | Y | 图号(零件图号) |
+| COMP_CODE | NVARCHAR2(510) | Y | 零件编码 |
+| COMP_NAME | NVARCHAR2(510) | Y | 零件名称 |
+| PLM_NAME | NVARCHAR2(510) | Y | PLM名称(零件类别) |
+| QTY | NVARCHAR2(510) | Y | 数量 |
+| MRL | NVARCHAR2(510) | Y | 材料 |
+| SINGLE_WEIGHT | NVARCHAR2(510) | Y | 单重 |
+| SUM_WEIGHT | NVARCHAR2(510) | Y | 总重 |
+| DIAMETER | NVARCHAR2(510) | Y | 直径 |
+| WALL_THICK | NVARCHAR2(510) | Y | 壁厚 |
+| LEN | NVARCHAR2(510) | Y | 长度 |
+| WIDTH | NVARCHAR2(510) | Y | 宽度 |
+| HEIGHT | NVARCHAR2(510) | Y | 高度 |
+| THICK | NVARCHAR2(510) | Y | 厚度 |
+| BLANK_SIZE | NVARCHAR2(510) | Y | 下料尺寸 |
+| ROUTE_LINE | NVARCHAR2(510) | Y | 工艺路线 |
+| CREATE_ID | NVARCHAR2(64) | Y | 创建人 |
+| CREATE_DATE | TIMESTAMP(6) | Y | 创建时间 |
+| MODIFY_ID | NVARCHAR2(64) | Y | 修改人 |
+| MODIFY_DATE | TIMESTAMP(6) | Y | 修改时间 |
+| IS_ACTIVE | NUMBER | Y | 同步标识(0未同步，1已同步) |
+| IS_DELETE | NUMBER | Y | 删除标识(0未删除1删除) |
+| DELETED | NVARCHAR2(64) | Y |  |
+| DATA_ROLE | NVARCHAR2(64) | Y | 工厂GID |
+| DATA_ROLE1 | NVARCHAR2(64) | Y | 工作中心 GID |
+| DATA_ROLE2 | NVARCHAR2(64) | Y | 工作中心层级权值 |
+| UDA1 | NVARCHAR2(510) | Y |  |
+| UDA2 | NVARCHAR2(510) | Y |  |
+| UDA3 | NVARCHAR2(510) | Y |  |
+| UDA4 | NVARCHAR2(510) | Y |  |
+| UDA5 | NVARCHAR2(510) | Y |  |
+| UDA6 | NVARCHAR2(510) | Y |  |
+| UDA7 | NVARCHAR2(510) | Y |  |
+| UDA8 | NVARCHAR2(510) | Y |  |
+| UDA9 | NVARCHAR2(510) | Y |  |
+| UDA10 | NVARCHAR2(510) | Y |  |
+| UDA1C | NVARCHAR2(200) | Y |  |
+| UDA1N | NVARCHAR2(200) | Y |  |
+| UDA2C | NVARCHAR2(200) | Y |  |
+| UDA2N | NVARCHAR2(200) | Y |  |
+| UDA3C | NVARCHAR2(200) | Y |  |
+| UDA3N | NVARCHAR2(200) | Y |  |
+| UDA4C | NVARCHAR2(200) | Y |  |
+| UDA4N | NVARCHAR2(200) | Y |  |
+| UDA5C | NVARCHAR2(200) | Y |  |
+| UDA5N | NVARCHAR2(200) | Y |  |
+| BJGUID | NVARCHAR2(510) | Y | 部件GUID |
+| FILEGUID | NVARCHAR2(510) | Y | CAPP工艺文件GUID |
+| FILEID | NVARCHAR2(510) | Y | CAPP工艺文件ID |
+| CODE | NVARCHAR2(510) | Y | CAPP工艺文件代号 |
+| CAPPREVISION | NVARCHAR2(510) | Y | CAPP工艺文件版本 |
+| SSLJGUID | NVARCHAR2(510) | Y | 所属零件GUID |
+| SSLJDH | NVARCHAR2(510) | Y | 所属零件代号 |
+| SSLJBB | NVARCHAR2(510) | Y | 所属零件版本 |
+| SSBJGUID | NVARCHAR2(510) | Y | 所属部件GUID |
+| SSBJDH | NVARCHAR2(510) | Y | 所属部件代号 |
+| SSBJBB | NVARCHAR2(510) | Y | 所属部件版本 |
+| GYBZ | NVARCHAR2(2000) | Y | 工艺备注 |
+| GYSL | NVARCHAR2(510) | Y | 工艺数量 |
+| CLBZ | NVARCHAR2(2000) | Y | 材料备注 |
+| SJBZ | NVARCHAR2(2000) | Y | 设计备注 |
+| DE | NVARCHAR2(510) | Y | 定额 |
+| T5LJDH | NVARCHAR2(510) | Y | 零件代号 |
+| JLXH | NVARCHAR2(510) | Y | 记录序号 |
+| PLM_GUIGE | NVARCHAR2(510) | Y | PLM零件规格 |
+| WLLB_GID | NVARCHAR2(64) | Y | 物料类别GID |
+| MES_BOM_LEVELS | NVARCHAR2(510) | Y |  |
+| PID | NVARCHAR2(510) | Y |  |
+| COUNT | VARCHAR2(255) | Y |  |
+| COMPID | NVARCHAR2(510) | Y | 所属公司 |
+| FACTORY | NVARCHAR2(510) | Y | 所属工厂 |
+| OUTSOURCINGTYPE | NVARCHAR2(510) | Y | 委外类型（外协，外委） |
+| COMPONENTSRUNTIME | NUMBER | Y | 零件运行时间（提前期） |
+| ISEXITPROCESSOUTE | NUMBER | Y | 是否存在工艺路线0:代表不存在，1代表存在 |
+| COMPTYPE | NUMBER | Y | 零件类型 |
+| WJH | VARCHAR2(255) | Y | 文件号 |
+| WJHCOUNT | NUMBER(8) | Y | 文件号个数 |
+| LJLB | VARCHAR2(255) | Y | 零件类别 |
+| WL | VARCHAR2(255) | Y | 物料 |
+| WLID | VARCHAR2(255) | Y | 物料ID（一体化平台） |
+| DESIGNPRESSURE | VARCHAR2(510) | Y | 设计压力 |
+| WORKPRESSURE | VARCHAR2(255) | Y | 工作压力 |
+| WATERPRESSURE | VARCHAR2(255) | Y | 水压压力 |
+
+### DGMOMPTDGFGMCOMPONENTTEMP  
+**说明**：零件清单临时表｜**分组**：主线-零件清单｜**OWNER**：BFDEV0｜**行数**：4753884
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(360) | N | 主键 |
+| BJGUID | VARCHAR2(255) | Y | 部件GUID |
+| BLANKSIZE | VARCHAR2(360) | Y | 下料尺寸 |
+| CLBZ | VARCHAR2(2800) | Y | 材料备注 |
+| CODE | VARCHAR2(255) | Y | CAPP工艺文件代号 |
+| COMPCODE | VARCHAR2(300) | Y | 零件编码 |
+| COMPNAME | VARCHAR2(300) | Y | 零件名称 |
+| CREATEDATE | TIMESTAMP(6) | Y | 创建时间 |
+| CREATEID | VARCHAR2(360) | Y | 创建人 |
+| DATAROLE | VARCHAR2(255) | Y | 工厂GID |
+| DATAROLE1 | VARCHAR2(255) | Y | 工作中心 GID |
+| DATAROLE2 | VARCHAR2(255) | Y | 工作中心层级权值 |
+| DE | VARCHAR2(255) | Y | 定额 |
+| DIAMETER | VARCHAR2(360) | Y | 直径 |
+| DRAWING | VARCHAR2(100) | Y | 图号(零件图) |
+| FARM | VARCHAR2(100) | Y | 出产车间 |
+| FILEGUID | VARCHAR2(255) | Y | CAPP工艺文件GUID |
+| FILEID | VARCHAR2(255) | Y | CAPP工艺文件ID |
+| FILENO | VARCHAR2(100) | Y | 文件号1 |
+| GYBZ | VARCHAR2(2800) | Y | 工艺备注 |
+| GYSL | VARCHAR2(2800) | Y | 工艺数量 |
+| HEIGHT | VARCHAR2(360) | Y | 高度 |
+| ISACTIVE | VARCHAR2(36) | Y | 同步标识(0未同步，1已同步) |
+| ISDELETE | VARCHAR2(36) | Y | 删除标识(0未删除1删除) |
+| ISZL | NUMBER | Y | 是否整理(0: 是,1否) |
+| JLXH | VARCHAR2(255) | Y | 记录序号 |
+| LEN | VARCHAR2(360) | Y | 长度 |
+| LJLB | VARCHAR2(255) | Y | 零件类别 |
+| MODIFYDATE | TIMESTAMP(6) | Y | 修改时间 |
+| MODIFYID | VARCHAR2(360) | Y | 修改人 |
+| MOMCOUNT | VARCHAR2(255) | Y | MomCount |
+| MOMVERSION | VARCHAR2(360) | Y | 版本号 |
+| MRL | VARCHAR2(100) | Y | 材料 |
+| PID | VARCHAR2(255) | Y | Pid |
+| PLMGUIGE | VARCHAR2(255) | Y | PLM零件规格 |
+| PLMNAME | VARCHAR2(100) | Y | PLM名称(零件类别) |
+| QTY | VARCHAR2(360) | Y | 数量 |
+| REVISENO | VARCHAR2(100) | Y | 修改订号 |
+| ROUTELINE | VARCHAR2(360) | Y | 工艺路线 |
+| SEQNO | VARCHAR2(100) | Y | 序号 |
+| SINGLEWEIGHT | VARCHAR2(360) | Y | 单重 |
+| SJBZ | VARCHAR2(2800) | Y | 设计备注 |
+| SSBJBB | VARCHAR2(255) | Y | 所属部件版本 |
+| SSBJDH | VARCHAR2(255) | Y | 所属部件代号 |
+| SSBJGUID | VARCHAR2(255) | Y | 所属部件GUID |
+| SSLIGUID | VARCHAR2(255) | Y | 所属零件GUID |
+| SSLJBB | VARCHAR2(255) | Y | 所属零件版本 |
+| SSLJDH | VARCHAR2(255) | Y | 所属零件代号 |
+| SUMWEIGHT | VARCHAR2(360) | Y | 总重 |
+| T5LJDH | VARCHAR2(255) | Y | 零件代号 |
+| THICK | VARCHAR2(360) | Y | 厚度 |
+| UDA1 | VARCHAR2(255) | Y | Uda1 |
+| UDA10 | VARCHAR2(255) | Y | Uda10 |
+| UDA1C | VARCHAR2(255) | Y | Uda1C |
+| UDA1N | VARCHAR2(255) | Y | Uda1N |
+| UDA2 | VARCHAR2(255) | Y | Uda2 |
+| UDA2C | VARCHAR2(255) | Y | Uda2C |
+| UDA2N | VARCHAR2(255) | Y | Uda2N |
+| UDA3 | VARCHAR2(255) | Y | Uda3 |
+| UDA3C | VARCHAR2(255) | Y | Uda3C |
+| UDA3N | VARCHAR2(255) | Y | Uda3N |
+| UDA4 | VARCHAR2(255) | Y | Uda4 |
+| UDA4C | VARCHAR2(255) | Y | Uda4C |
+| UDA4N | VARCHAR2(255) | Y | Uda4N |
+| UDA5 | VARCHAR2(255) | Y | Uda5 |
+| UDA5C | VARCHAR2(255) | Y | Uda5C |
+| UDA5N | VARCHAR2(255) | Y | Uda5N |
+| UDA6 | VARCHAR2(255) | Y | Uda6 |
+| UDA7 | VARCHAR2(255) | Y | Uda7 |
+| UDA8 | VARCHAR2(255) | Y | Uda8 |
+| UDA9 | VARCHAR2(255) | Y | Uda9 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WALLTHICK | VARCHAR2(360) | Y | 壁厚 |
+| WIDTH | VARCHAR2(360) | Y | 宽度 |
+| WL | VARCHAR2(255) | Y | 物料 |
+| WLLBGID | VARCHAR2(255) | Y | 物料类别GID |
+| WLID | VARCHAR2(255) | Y | 物料ID（一体化平台） |
+| DESIGNPRESSURE | VARCHAR2(510) | Y | 设计压力 |
+| WORKPRESSURE | VARCHAR2(255) | Y | 工作压力 |
+| WATERPRESSURE | VARCHAR2(255) | Y | 水压压力 |
+
+### DGMOMPTDGFGMCOMPONENT  
+**说明**：零件清单正式表｜**分组**：主线-零件清单｜**OWNER**：BFDEV0｜**行数**：4805812
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(360) | N | 主键 |
+| BJGUID | VARCHAR2(255) | Y | 部件GUID |
+| BLANKSIZE | VARCHAR2(255) | Y | 下料尺寸 |
+| CLBZ | VARCHAR2(1000) | Y | 材料备注 |
+| CODE | VARCHAR2(255) | Y | CAPP工艺文件代号 |
+| COMPCODE | VARCHAR2(255) | Y | 零件编码 |
+| COMPNAME | VARCHAR2(255) | Y | 零件名称 |
+| CREATEDATE | TIMESTAMP(6) | Y | 创建时间 |
+| CREATEID | VARCHAR2(255) | Y | 创建人 |
+| DATAROLE | VARCHAR2(255) | Y | 工厂GID |
+| DATAROLE1 | VARCHAR2(255) | Y | 工作中心 GID |
+| DATAROLE2 | VARCHAR2(255) | Y | 工作中心层级权值 |
+| DE | VARCHAR2(255) | Y | 定额 |
+| DIAMETER | VARCHAR2(255) | Y | 直径 |
+| DRAWING | VARCHAR2(255) | Y | 图号(零件图) |
+| FARM | VARCHAR2(255) | Y | 出产车间 |
+| FILEGUID | VARCHAR2(255) | Y | CAPP工艺文件GUID |
+| FILELD | VARCHAR2(255) | Y | CAPP工艺文件ID |
+| FILENO | VARCHAR2(255) | Y | 文件号1 |
+| GYBZ | VARCHAR2(1000) | Y | 工艺备注 |
+| GYSL | VARCHAR2(255) | Y | 工艺数量 |
+| HEIGHT | VARCHAR2(255) | Y | 高度 |
+| ISACTIVE | VARCHAR2(255) | Y | 同步标识(0未同步，1已同步) |
+| ISDELETE | VARCHAR2(255) | Y | 删除标识(0未删除1删除) |
+| JLXH | VARCHAR2(255) | Y | 记录序号 |
+| LEN | VARCHAR2(255) | Y | 长度 |
+| LJLB | VARCHAR2(255) | Y | 零件类别 |
+| MODIFYDATE | TIMESTAMP(6) | Y | 修改时间 |
+| MODIFYID | VARCHAR2(255) | Y | 修改人 |
+| MOMCOUNT | VARCHAR2(36) | Y | MomCount |
+| MOMVERSION | VARCHAR2(255) | Y | 版本号 |
+| MRL | VARCHAR2(255) | Y | 材料 |
+| PID | VARCHAR2(255) | Y | Pid |
+| PLMGUIGE | VARCHAR2(255) | Y | PLM零件规格 |
+| PLMNAME | VARCHAR2(255) | Y | PLM名称(零件类别) |
+| QTY | VARCHAR2(255) | Y | 数量 |
+| REVISENO | VARCHAR2(255) | Y | 修改订号 |
+| ROUTELINE | VARCHAR2(255) | Y | 工艺路线 |
+| SEQNO | VARCHAR2(255) | Y | 序号 |
+| SINGLEWEIGHT | VARCHAR2(255) | Y | 单重 |
+| SJBZ | VARCHAR2(1000) | Y | 设计备注 |
+| SSBJBB | VARCHAR2(255) | Y | 所属部件版本 |
+| SSBJDH | VARCHAR2(255) | Y | 所属部件代号 |
+| SSBJGUID | VARCHAR2(255) | Y | 所属部件GUID |
+| SSLIGUID | VARCHAR2(255) | Y | 所属零件GUID |
+| SSLJBB | VARCHAR2(255) | Y | 所属零件版本 |
+| SSLJDH | VARCHAR2(255) | Y | 所属零件代号 |
+| SUMWEIGHT | VARCHAR2(255) | Y | 总重 |
+| T5LJDH | VARCHAR2(255) | Y | 零件代号 |
+| THICK | VARCHAR2(255) | Y | 厚度 |
+| UDA1 | VARCHAR2(255) | Y | Uda1 |
+| UDA10 | VARCHAR2(255) | Y | Uda10（状态） |
+| UDA1C | VARCHAR2(255) | Y | Uda1C（状态） |
+| UDA1N | VARCHAR2(255) | Y | Uda1N |
+| UDA2 | VARCHAR2(255) | Y | Uda2 |
+| UDA2C | VARCHAR2(255) | Y | Uda2C |
+| UDA2N | VARCHAR2(255) | Y | Uda2N |
+| UDA3 | VARCHAR2(255) | Y | Uda3 |
+| UDA3C | VARCHAR2(255) | Y | Uda3C |
+| UDA3N | VARCHAR2(255) | Y | Uda3N |
+| UDA4 | VARCHAR2(255) | Y | Uda4 |
+| UDA4C | VARCHAR2(255) | Y | Uda4C |
+| UDA4N | VARCHAR2(255) | Y | Uda4N |
+| UDA5 | VARCHAR2(255) | Y | Uda5 |
+| UDA5C | VARCHAR2(255) | Y | Uda5C |
+| UDA5N | VARCHAR2(255) | Y | Uda5N |
+| UDA6 | VARCHAR2(255) | Y | Uda6 |
+| UDA7 | VARCHAR2(255) | Y | Uda7 |
+| UDA8 | VARCHAR2(255) | Y | Uda8 |
+| UDA9 | VARCHAR2(255) | Y | Uda9    （状态） |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WALLTHICK | VARCHAR2(255) | Y | 壁厚 |
+| WIDTH | VARCHAR2(255) | Y | 宽度 |
+| WL | VARCHAR2(255) | Y | 物料 |
+| WLLBGID | VARCHAR2(255) | Y | 物料类别GID |
+| ZJLXH | NUMBER | Y | 记录序号整 |
+| UNWELDABLEAREA | VARCHAR2(2000) | Y | 不可焊区域 |
+| LJFL | VARCHAR2(360) | Y | 零件分类 |
+| MOMVIRTUALPARTSTATUS | VARCHAR2(360) | Y | 是否为虚拟件  0：是，1否 |
+| BENDREGION | VARCHAR2(2800) | Y | 弯管回传信息1 |
+| WLID | VARCHAR2(255) | Y | 物料ID（一体化平台） |
+| DESIGNPRESSURE | VARCHAR2(510) | Y | 设计压力 |
+| WORKPRESSURE | VARCHAR2(255) | Y | 工作压力 |
+| WATERPRESSURE | VARCHAR2(255) | Y | 水压压力 |
+| REBENDREGION | VARCHAR2(2800) | Y | 弯管回传信息2 |
+
+### DGMOMPTDGFGMBZCOMPONENT  
+**说明**：标准物料｜**分组**：主线-零件清单｜**OWNER**：BFDEV0｜**行数**：1011450
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(360) | N | 主键 |
+| MOMBY1 | VARCHAR2(1000) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(1000) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(1000) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(1000) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(1000) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(1000) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(1000) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(1000) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(1000) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(1000) | Y | 备用字段9 |
+| MOMCOMPONENTCODE | VARCHAR2(500) | Y | 零件编码 |
+| MOMCOMPONENTDRAWING | VARCHAR2(1000) | Y | 零件图号 |
+| MOMCOMPONENTHEIGHT | VARCHAR2(1000) | Y | 高度 |
+| MOMCOMPONENTLENGTH | VARCHAR2(1000) | Y | 长度 |
+| MOMCOMPONENTNAME | VARCHAR2(1000) | Y | 零件名称 |
+| MOMCOMPONENTWIDTH | VARCHAR2(1000) | Y | 宽度 |
+| MOMCREATEEDIT | VARCHAR2(36) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMDIAMETER | VARCHAR2(1000) | Y | 直径 |
+| MOMINTEGRATEDPLATFORMLD | VARCHAR2(1000) | Y | 一体化平台物料ID |
+| MOMMATERIAL | VARCHAR2(1000) | Y | 材质 |
+| MOMMATERIALCLASSES | VARCHAR2(1000) | Y | 零件类别 |
+| MOMSINGLEWEIGHT | VARCHAR2(1000) | Y | 单重 |
+| MOMSPECIFICATION | VARCHAR2(1000) | Y | 规格 |
+| MOMSSBJBB | VARCHAR2(36) | Y | 所属部件版本 |
+| MOMSSLJBB | VARCHAR2(36) | Y | 所属零件版本 |
+| MOMTHICK | VARCHAR2(1000) | Y | 厚度 |
+| MOMVERSIONNUMBER | VARCHAR2(1000) | Y | 版本号 |
+| MOMWALLTHICKNESS | VARCHAR2(1000) | Y | 壁厚 |
+| MOMWORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+
+### DGMOMPTDGFGMBOM  
+**说明**：BOM表｜**分组**：主线-BOM｜**OWNER**：BFDEV0｜**行数**：4711923
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMADVANCETIME | VARCHAR2(360) | Y | 零件提前期 |
+| MOMBATCHQUANTITY | VARCHAR2(360) | Y | 分批数量 |
+| MOMBJGUID | VARCHAR2(360) | Y | 所属部件ID(系统生成) |
+| MOMBOMID | VARCHAR2(360) | Y | Bomld |
+| MOMBY1 | VARCHAR2(1000) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(1000) | Y | 备用字段10(是否转工艺路线主表) |
+| MOMBY2 | VARCHAR2(36) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(1000) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(1000) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(1000) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(1000) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(1000) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(1000) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(1000) | Y | 备用字段9（是否定义零件类型） |
+| MOMCOMPONENTGID | VARCHAR2(360) | Y | 零件清单ID(关联DgFgmComponent : 零件清单实体 的ID) |
+| MOMCOMPONENTID | VARCHAR2(360) | Y | 零件ID((物料表)(关联DgFgmBzComponent : 物料管理实体 的ID) |
+| MOMCOMPONENTPID | VARCHAR2(360) | Y | 零件清单ID(父) |
+| MOMCONVERSIONQUANTITY | NUMBER | Y | 物料换算用量 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(360) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMLEVELCODE | VARCHAR2(1000) | Y | 层级码 |
+| MOMLOTQUANTITY | VARCHAR2(360) | Y | 合批数量 |
+| MOMPBOMID | VARCHAR2(360) | Y | Pbomld |
+| MOMPROCESSROUTEDETAILID | VARCHAR2(255) | Y | 上级工艺路线明细ID |
+| MOMPROCESSROUTEID | VARCHAR2(255) | Y | 上级工艺路线ID |
+| MOMSSBJGUID | VARCHAR2(360) | Y | 所属部件ID(零件清单) |
+| MOMVERSIONNUMBER | VARCHAR2(360) | Y | Bom版本 |
+| MOMWORKSHOPID | VARCHAR2(255) | Y | 数据所属车间 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WLID | VARCHAR2(255) | Y | 物料ID（一体化平台） |
+| GYLJQDID | VARCHAR2(255) | Y | 工艺零件清单ID（一体化平台） |
+
+### DGMOMPTDGFGMPROCESSROUTE  
+**说明**：工艺路线主表｜**分组**：主线-工艺路线｜**OWNER**：BFDEV0｜**行数**：4654643
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10(bomid) |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCOMPONENTGID | VARCHAR2(360) | Y | 零件清单ID(关联DgFgmComponent : 零件清单实体 的ID) |
+| MOMCOMPONENTID | VARCHAR2(255) | Y | 零件ID((物料表) |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效)-0: 有效,1: 无效, |
+| MOMFILENUMBERS | VARCHAR2(2800) | Y | 文件号 |
+| MOMPROCESSROUTENAME | VARCHAR2(255) | Y | 工艺路线名称 |
+| MOMVERSIONNUMBER | VARCHAR2(255) | Y | 工艺路线版本(版本号) |
+| MOMWORKSHOP | VARCHAR2(255) | Y | 生产车间 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| CARDNAMEHZ | VARCHAR2(100) | Y | 文件号 |
+
+### DGMOMPTDGFGMPROCESSROUTEMX  
+**说明**：工艺路线明细｜**分组**：主线-工艺路线｜**OWNER**：BFDEV0｜**行数**：7326610
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMAPTITUDE | VARCHAR2(360) | Y | 资质要求 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCARRYTIME | NUMBER(18,2) | Y | 工序搬运时间 |
+| MOMCOMPONENTGID | VARCHAR2(360) | Y | 零件清单ID |
+| MOMCOMPONENTID | VARCHAR2(360) | Y | 零件ID((物料表) |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效) |
+| MOMEQUIPMENTTYPE | VARCHAR2(360) | Y | 设备类型 |
+| MOMFILENUMBERS | VARCHAR2(360) | Y | 文件号 |
+| MOMHJMANHOUR | VARCHAR2(255) | Y | 合计工时 |
+| MOMPREPARATIONTIME | NUMBER(18,2) | Y | 工序准备时间 |
+| MOMPROCEDURECODE | VARCHAR2(2500) | Y | 工序编码 |
+| MOMPROCEDURECONTENT | VARCHAR2(3600) | Y | 工序内容 |
+| MOMPROCEDURELD | VARCHAR2(255) | Y | 工序ID |
+| MOMPROCEDURENAME | VARCHAR2(3600) | Y | 工序名称 |
+| MOMPROCEDURENUMBER | NUMBER | Y | 工序序号 |
+| MOMPROCEDWORKSHOP | VARCHAR2(360) | Y | 工艺生产车间 |
+| MOMQUALITYPOINT | VARCHAR2(360) | Y | 质检点 |
+| MOMRUNTIME | NUMBER(18,2) | Y | 工序运行时间 |
+| MOMSETUPTIME | NUMBER(18,2) | Y | 工序设置时间 |
+| MOMSUPPORTINGFILEHEAT | VARCHAR2(360) | Y | 支撑文件(热处理) |
+| MOMSUPPORTINGFILEWL | VARCHAR2(360) | Y | 支撑文件(焊接) |
+| MOMTIMEUNIT | VARCHAR2(36) | Y | 时间单位ID |
+| MOMVERSIONNUMBER | VARCHAR2(255) | Y | 工艺路线明细版本(版本号) |
+| MOMWAITTIME | NUMBER(18,2) | Y | 工序等待时间 |
+| MOMWORKSHOPLD | VARCHAR2(360) | Y | 数据所属车间 |
+| MOMZJMANHOUR | VARCHAR2(255) | Y | 准结工时 |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+| CLGG | VARCHAR2(360) | Y | 材料规格 |
+| CLPH | VARCHAR2(360) | Y | 材料牌号 |
+| CPGZH | VARCHAR2(360) | Y | 产品工作号 |
+| CPMC | VARCHAR2(360) | Y | 产品名称 |
+| JH | VARCHAR2(360) | Y | 件号 |
+| MOMDJMANHOUR | VARCHAR2(360) | Y | 单件工时 |
+| MOMGZ | VARCHAR2(360) | Y | 工种 |
+| MOMGZTH | VARCHAR2(360) | Y | 工装图号 |
+| MOMSB | VARCHAR2(360) | Y | 设备 |
+| MOMZCWJANDHC | VARCHAR2(3600) | Y | 支撑文件及焊材 |
+| XDH | VARCHAR2(360) | Y | 修订号 |
+| XLCC | VARCHAR2(360) | Y | 下料尺寸 |
+| SDDJ | VARCHAR2(360) | Y |  |
+| SDHJ | VARCHAR2(360) | Y |  |
+| SDZJ | VARCHAR2(360) | Y |  |
+
+### DGMOMPTDGFGMPROCESSFLOWCARD  
+**说明**：工艺流转卡(视图/表)｜**分组**：主线-工艺流转卡｜**OWNER**：BFDEV0｜**行数**：5394870
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BB | VARCHAR2(500) | Y | 版本号 |
+| BJGUID | VARCHAR2(500) | Y | 部件guid |
+| BJMC | VARCHAR2(500) | Y | 部件名称 |
+| CAPPREVISION | VARCHAR2(500) | Y | capp工艺文件版本 |
+| CJ | VARCHAR2(500) | Y | 车间 |
+| CLGG | VARCHAR2(500) | Y | 材料规格 |
+| CLPH | VARCHAR2(500) | Y | 材料牌号 |
+| CPGZH | VARCHAR2(500) | Y | 产品工作号 |
+| CPMC | VARCHAR2(500) | Y | 产品名称 |
+| CREATEDATE | TIMESTAMP(6) | Y | 创建时间 |
+| CREATEID | VARCHAR2(32) | Y | 创建人 |
+| DATAROLE | VARCHAR2(320) | Y | 工厂gid |
+| DATAROLE1 | VARCHAR2(320) | Y | 工作中心 gid |
+| DATAROLE2 | VARCHAR2(320) | Y | 工作中心层级权值 |
+| DELETED | VARCHAR2(320) | Y | Deleted |
+| DJGS | VARCHAR2(500) | Y | 单件工时 |
+| FILEGUID | VARCHAR2(500) | Y | capp工艺文件guid |
+| FILEID | VARCHAR2(500) | Y | capp工艺文件id |
+| GXBM | VARCHAR2(500) | Y | 工序编码 |
+| GXMC | VARCHAR2(3800) | Y | 工序名称 |
+| GXNR | VARCHAR2(3800) | Y | 工序内容 |
+| GZ | VARCHAR2(500) | Y | 工种 |
+| GZTH | VARCHAR2(500) | Y | 工装图号 |
+| HJGS | VARCHAR2(500) | Y | 合计工时 |
+| ISACTIVE | NUMBER | Y | 激活标识(0激活1冻结) |
+| ISDELETE | NUMBER | Y | 删除标识(0未删除1删除) |
+| ISZL | NUMBER | Y | 是否整理(0: 是,1否) |
+| JH | VARCHAR2(500) | Y | 件号 |
+| JLXH | VARCHAR2(500) | Y | 记录序号 |
+| KZD1 | VARCHAR2(500) | Y | 控制点1 |
+| KZD2 | VARCHAR2(500) | Y | 控制点2 |
+| KZD3 | VARCHAR2(500) | Y | 控制点3 |
+| LJBM | VARCHAR2(500) | Y | 零件编码 |
+| LJMC | VARCHAR2(500) | Y | 零件名称 |
+| LJTH | VARCHAR2(500) | Y | 零件图号 |
+| MODIFYDATE | TIMESTAMP(6) | Y | 修改时间 |
+| MODIFYID | VARCHAR2(32) | Y | 修改人 |
+| MOMCODE | VARCHAR2(500) | Y | capp工艺文件代号 |
+| SB | VARCHAR2(500) | Y | 设备 |
+| SL | VARCHAR2(500) | Y | 数量 |
+| SSBJBB | VARCHAR2(500) | Y | 所属部件版本 |
+| SSBJDH | VARCHAR2(500) | Y | 所属部件代号 |
+| SSBJGUID | VARCHAR2(500) | Y | 所属部件guid |
+| SSLJBB | VARCHAR2(500) | Y | 所属零件版本 |
+| SSLJDH | VARCHAR2(500) | Y | 所属零件代号 |
+| SSLJGUID | VARCHAR2(500) | Y | 所属零件guid |
+| UDA1 | VARCHAR2(500) | Y | 预留字段1 |
+| UDA10 | VARCHAR2(500) | Y | 备用字段10 |
+| UDA1C | VARCHAR2(100) | Y | 备用字段1编码 |
+| UDA1N | VARCHAR2(100) | Y | 备用字段1名称 |
+| UDA2 | VARCHAR2(500) | Y | 预留字段2 |
+| UDA2C | VARCHAR2(100) | Y | 备用字段2编码 |
+| UDA2N | VARCHAR2(100) | Y | 备用字段2名称 |
+| UDA3 | VARCHAR2(500) | Y | 预留字段3 |
+| UDA3C | VARCHAR2(100) | Y | 备用字段3编码 |
+| UDA3N | VARCHAR2(100) | Y | 备用字段3名称 |
+| UDA4 | VARCHAR2(500) | Y | 预留字段4 |
+| UDA4C | VARCHAR2(100) | Y | 备用字段4编码 |
+| UDA4N | VARCHAR2(100) | Y | 备用字段4名称 |
+| UDA5 | VARCHAR2(500) | Y | 预留字段5 |
+| UDA5C | VARCHAR2(100) | Y | 备用字段5编码 |
+| UDA5N | VARCHAR2(100) | Y | 备用字段5名称 |
+| UDA6 | VARCHAR2(500) | Y | 备用字段6 |
+| UDA7 | VARCHAR2(500) | Y | 备用字段7 |
+| UDA8 | VARCHAR2(500) | Y | 备用字段8 |
+| UDA9 | VARCHAR2(500) | Y | 备用字段9 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WJMC | VARCHAR2(500) | Y | 文件名称 |
+| XDH | VARCHAR2(500) | Y | 修订号 |
+| XH | VARCHAR2(500) | Y | 序号 |
+| XLCC | VARCHAR2(500) | Y | 下料尺寸 |
+| ZCMJ | VARCHAR2(3000) | Y | 支撑文件及焊材 |
+| ZJGS | VARCHAR2(500) | Y | 准结工时 |
+| LSDJGS | VARCHAR2(500) | Y | 历史单件工时 |
+| LSZJGS | VARCHAR2(500) | Y | 历史准结工时 |
+| LSHJGS | VARCHAR2(500) | Y | 历史合计工时 |
+| SDDJ | VARCHAR2(360) | Y |  |
+| SDHJ | VARCHAR2(360) | Y |  |
+| SDZJ | VARCHAR2(360) | Y |  |
+
+### DGMOMPTDGFGMPROCEFLOWCARDLS  
+**说明**：工艺流转卡临时表｜**分组**：主线-工艺流转卡｜**OWNER**：BFDEV0｜**行数**：9323913
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BB | VARCHAR2(500) | Y | 版本号 |
+| BJGUID | VARCHAR2(500) | Y | 部件guid |
+| BJMC | VARCHAR2(500) | Y | 部件名称 |
+| CAPPREVISION | VARCHAR2(500) | Y | capp工艺文件版本 |
+| CJ | VARCHAR2(500) | Y | 车间 |
+| CLGG | VARCHAR2(500) | Y | 材料规格 |
+| CLPH | VARCHAR2(500) | Y | 材料牌号 |
+| CPGZH | VARCHAR2(500) | Y | 产品工作号 |
+| CPMC | VARCHAR2(500) | Y | 产品名称 |
+| CREATEDATE | TIMESTAMP(6) | Y | 创建时间 |
+| CREATEID | VARCHAR2(32) | Y | 创建人 |
+| DATAROLE | VARCHAR2(320) | Y | 工厂gid |
+| DATAROLE1 | VARCHAR2(320) | Y | 工作中心 gid |
+| DATAROLE2 | VARCHAR2(320) | Y | 工作中心层级权值 |
+| DELETED | VARCHAR2(320) | Y | Deleted |
+| DJGS | VARCHAR2(500) | Y | 单件工时 |
+| FILEGUID | VARCHAR2(500) | Y | capp工艺文件guid |
+| FILEID | VARCHAR2(500) | Y | capp工艺文件id |
+| GXBM | VARCHAR2(500) | Y | 工序编码 |
+| GXMC | VARCHAR2(500) | Y | 工序名称 |
+| GXNR | VARCHAR2(3000) | Y | 工序内容 |
+| GZ | VARCHAR2(500) | Y | 工种 |
+| GZTH | VARCHAR2(500) | Y | 工装图号 |
+| HJGS | VARCHAR2(500) | Y | 合计工时 |
+| ISACTIVE | NUMBER | Y | 激活标识(0激活1冻结) |
+| ISDELETE | NUMBER | Y | 删除标识(0未删除1删除) |
+| ISZL | NUMBER | Y | 是否整理(0: 是,1否) |
+| JH | VARCHAR2(500) | Y | 件号 |
+| JLXH | VARCHAR2(500) | Y | 记录序号 |
+| KZD1 | VARCHAR2(500) | Y | 控制点1 |
+| KZD2 | VARCHAR2(500) | Y | 控制点2 |
+| KZD3 | VARCHAR2(500) | Y | 控制点3 |
+| LJBM | VARCHAR2(500) | Y | 零件编码 |
+| LJMC | VARCHAR2(500) | Y | 零件名称 |
+| LJTH | VARCHAR2(500) | Y | 零件图号 |
+| MODIFYDATE | TIMESTAMP(6) | Y | 修改时间 |
+| MODIFYID | VARCHAR2(32) | Y | 修改人 |
+| MOMCODE | VARCHAR2(500) | Y | capp工艺文件代号 |
+| SB | VARCHAR2(500) | Y | 设备 |
+| SL | VARCHAR2(500) | Y | 数量 |
+| SSBJBB | VARCHAR2(500) | Y | 所属部件版本 |
+| SSBJDH | VARCHAR2(500) | Y | 所属部件代号 |
+| SSBJGUID | VARCHAR2(500) | Y | 所属部件guid |
+| SSLJBB | VARCHAR2(500) | Y | 所属零件版本 |
+| SSLJDH | VARCHAR2(500) | Y | 所属零件代号 |
+| SSLJGUID | VARCHAR2(500) | Y | 所属零件guid |
+| UDA1 | VARCHAR2(500) | Y | 预留字段1 |
+| UDA10 | VARCHAR2(500) | Y | 备用字段10 |
+| UDA1C | VARCHAR2(100) | Y | 备用字段1编码 |
+| UDA1N | VARCHAR2(100) | Y | 备用字段1名称 |
+| UDA2 | VARCHAR2(500) | Y | 预留字段2 |
+| UDA2C | VARCHAR2(100) | Y | 备用字段2编码 |
+| UDA2N | VARCHAR2(100) | Y | 备用字段2名称 |
+| UDA3 | VARCHAR2(500) | Y | 预留字段3 |
+| UDA3C | VARCHAR2(100) | Y | 备用字段3编码 |
+| UDA3N | VARCHAR2(100) | Y | 备用字段3名称 |
+| UDA4 | VARCHAR2(500) | Y | 预留字段4 |
+| UDA4C | VARCHAR2(100) | Y | 备用字段4编码 |
+| UDA4N | VARCHAR2(100) | Y | 备用字段4名称 |
+| UDA5 | VARCHAR2(500) | Y | 预留字段5 |
+| UDA5C | VARCHAR2(100) | Y | 备用字段5编码 |
+| UDA5N | VARCHAR2(100) | Y | 备用字段5名称 |
+| UDA6 | VARCHAR2(500) | Y | 备用字段6 |
+| UDA7 | VARCHAR2(500) | Y | 备用字段7 |
+| UDA8 | VARCHAR2(500) | Y | 备用字段8 |
+| UDA9 | VARCHAR2(500) | Y | 备用字段9 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WJMC | VARCHAR2(500) | Y | 文件名称 |
+| XDH | VARCHAR2(500) | Y | 修订号 |
+| XH | VARCHAR2(500) | Y | 序号 |
+| XLCC | VARCHAR2(500) | Y | 下料尺寸 |
+| ZCMJ | VARCHAR2(3000) | Y | 支撑文件及焊材 |
+| ZJGS | VARCHAR2(500) | Y | 准结工时 |
+| SDDJ | VARCHAR2(360) | Y | 实动单件 |
+| SDHJ | VARCHAR2(360) | Y | 实动合计 |
+| SDZJ | VARCHAR2(360) | Y | 实动准结 |
+
+### DGMOMPTDGFGMFILESUMMARY  
+**说明**：文件汇总｜**分组**：主线-文件｜**OWNER**：BFDEV0｜**行数**：791898
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BJGUID | VARCHAR2(500) | Y | Bjguid |
+| CAPPREVISION | VARCHAR2(500) | Y | Capprevision |
+| CODE | VARCHAR2(500) | Y | Code |
+| CREATEDATE | TIMESTAMP(6) | Y | CreateDate |
+| CREATEID | VARCHAR2(32) | Y | CreateId |
+| FARM | VARCHAR2(500) | Y | 车间 |
+| FILEGUID | VARCHAR2(500) | Y | Fileguid |
+| FILEID | VARCHAR2(500) | Y | Fileid |
+| FILENAME | VARCHAR2(500) | Y | 文件名称 |
+| FILEREVISE | VARCHAR2(500) | Y | 文件修订号 |
+| FILETYPE | VARCHAR2(500) | Y | 文件类型 |
+| FILEVERSIONNUMBER | VARCHAR2(500) | Y | 文件版本号 |
+| ISACTIVE | VARCHAR2(36) | Y | 同步标识(0未同步，1已同步) |
+| ISDELETE | VARCHAR2(36) | Y | 删除标识(0末删除1删除) |
+| MODIFYDATE | TIMESTAMP(6) | Y | ModifyDate |
+| MODIFYID | VARCHAR2(32) | Y | ModifyId |
+| MOMVERSION | VARCHAR2(500) | Y | 版本号 |
+| PAGENUMBER | VARCHAR2(500) | Y | 页数 |
+| PARTDRAWINGNUMBER | VARCHAR2(500) | Y | 部件图号 |
+| PIECENUMBER | VARCHAR2(500) | Y | 件号 |
+| REVISENUMBER | VARCHAR2(500) | Y | 修订号 |
+| SERIALNUMBER | VARCHAR2(500) | Y | 序号 |
+| SPAREDRAWINGNUMBER | VARCHAR2(500) | Y | 零件图号 |
+| SSBJBB | VARCHAR2(500) | Y | Ssbjbb |
+| SSBJDH | VARCHAR2(500) | Y | Ssbjdh |
+| SSBJGUID | VARCHAR2(500) | Y | Ssbjguid |
+| SSLJBB | VARCHAR2(500) | Y | Ssljbb |
+| SSLJDH | VARCHAR2(500) | Y | Ssljdh |
+| SSLJGUID | VARCHAR2(500) | Y | Ssljguid |
+| SUMMARYFILENAME | VARCHAR2(500) | Y | 汇总文件名称 |
+| UDA1 | VARCHAR2(360) | Y | Uda1 |
+| UDA10 | VARCHAR2(360) | Y | Uda10 |
+| UDA1C | VARCHAR2(360) | Y | Uda1C |
+| UDA1N | VARCHAR2(360) | Y | Uda1N |
+| UDA2 | VARCHAR2(360) | Y | Uda2 |
+| UDA2C | VARCHAR2(360) | Y | Uda2C |
+| UDA2N | VARCHAR2(360) | Y | Uda2N |
+| UDA3 | VARCHAR2(360) | Y | Uda3 |
+| UDA3C | VARCHAR2(360) | Y | Uda3C |
+| UDA3N | VARCHAR2(360) | Y | Uda3N |
+| UDA4 | VARCHAR2(360) | Y | Uda4 |
+| UDA4C | VARCHAR2(360) | Y | Uda4C |
+| UDA4N | VARCHAR2(360) | Y | Uda4N |
+| UDA5 | VARCHAR2(360) | Y | Uda5 |
+| UDA5C | VARCHAR2(360) | Y | Uda5C |
+| UDA5N | VARCHAR2(360) | Y | Uda5N |
+| UDA6 | VARCHAR2(360) | Y | Uda6 |
+| UDA7 | VARCHAR2(360) | Y | Uda7 |
+| UDA8 | VARCHAR2(360) | Y | Uda8 |
+| UDA9 | VARCHAR2(360) | Y | Uda9 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+
+### DGMOMPTDGFGMFILESUMMARYTEMP  
+**说明**：文件汇总临时表｜**分组**：主线-文件｜**OWNER**：BFDEV0｜**行数**：791897
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BJGUID | VARCHAR2(500) | Y | Bjguid |
+| CAPPREVISION | VARCHAR2(500) | Y | Capprevision |
+| CODE | VARCHAR2(500) | Y | Code |
+| CREATEDATE | TIMESTAMP(6) | Y | CreateDate |
+| CREATEID | VARCHAR2(320) | Y | CreateId |
+| FARM | VARCHAR2(500) | Y | 车间 |
+| FILEGUID | VARCHAR2(500) | Y | Fileguid |
+| FILEID | VARCHAR2(500) | Y | Fileid |
+| FILENAME | VARCHAR2(500) | Y | 文件名称 |
+| FILEREVISE | VARCHAR2(500) | Y | 文件修订号 |
+| FILETYPE | VARCHAR2(500) | Y | 文件类型 |
+| FILEVERSIONNUMBER | VARCHAR2(500) | Y | 文件版本号 |
+| ISACTIVE | VARCHAR2(36) | Y | 同步标识(0未同步，1已同步) |
+| ISDELETE | VARCHAR2(36) | Y | 删除标识(0末删除1删除) |
+| ISZL | NUMBER | Y | 是否整理 0：是 ，1：否 |
+| MODIFYDATE | TIMESTAMP(6) | Y | ModifyDate |
+| MODIFYID | VARCHAR2(320) | Y | ModifyId |
+| MOMVERSION | VARCHAR2(500) | Y | 版本号 |
+| PAGENUMBER | VARCHAR2(500) | Y | 页数 |
+| PARTDRAWINGNUMBER | VARCHAR2(500) | Y | 部件图号 |
+| PIECENUMBER | VARCHAR2(500) | Y | 件号 |
+| REVISENUMBER | VARCHAR2(500) | Y | 修订号 |
+| SERIALNUMBER | VARCHAR2(500) | Y | 序号 |
+| SPAREDRAWINGNUMBER | VARCHAR2(500) | Y | 零件图号 |
+| SSBJBB | VARCHAR2(500) | Y | Ssbjbb |
+| SSBJDH | VARCHAR2(500) | Y | Ssbjdh |
+| SSBJGUID | VARCHAR2(500) | Y | Ssbjguid |
+| SSLJBB | VARCHAR2(500) | Y | Ssljbb |
+| SSLJDH | VARCHAR2(500) | Y | Ssljdh |
+| SSLJGUID | VARCHAR2(500) | Y | Ssljguid |
+| SUMMARYFILENAME | VARCHAR2(500) | Y | 汇总文件名称 |
+| UDA1 | VARCHAR2(360) | Y | Uda1 |
+| UDA10 | VARCHAR2(360) | Y | Uda10 |
+| UDA1C | VARCHAR2(360) | Y | Uda1C |
+| UDA1N | VARCHAR2(360) | Y | Uda1N |
+| UDA2 | VARCHAR2(360) | Y | Uda2 |
+| UDA2C | VARCHAR2(360) | Y | Uda2C |
+| UDA2N | VARCHAR2(360) | Y | Uda2N |
+| UDA3 | VARCHAR2(360) | Y | Uda3 |
+| UDA3C | VARCHAR2(360) | Y | Uda3C |
+| UDA3N | VARCHAR2(360) | Y | Uda3N |
+| UDA4 | VARCHAR2(360) | Y | Uda4 |
+| UDA4C | VARCHAR2(360) | Y | Uda4C |
+| UDA4N | VARCHAR2(360) | Y | Uda4N |
+| UDA5 | VARCHAR2(360) | Y | Uda5 |
+| UDA5C | VARCHAR2(360) | Y | Uda5C |
+| UDA5N | VARCHAR2(360) | Y | Uda5N |
+| UDA6 | VARCHAR2(360) | Y | Uda6 |
+| UDA7 | VARCHAR2(360) | Y | Uda7 |
+| UDA8 | VARCHAR2(360) | Y | Uda8 |
+| UDA9 | VARCHAR2(360) | Y | Uda9 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+
+### DGMOMPTDGMOMGLFGMJCSJWLXH  
+**说明**：工序物料消耗(辅助工艺)｜**分组**：主线-辅助工艺｜**OWNER**：BFDEV0｜**行数**：14779
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCODE | VARCHAR2(100) | Y | 编码 |
+| MOMCOMPONENTDRAWINGNO | VARCHAR2(100) | Y | 零件图号 |
+| MOMCOMPONENTID | VARCHAR2(360) | Y | 零件清单ID |
+| MOMCREATEEDIT | VARCHAR2(36) | Y |  |
+| MOMDATASTATE | CHAR(1) | Y | 数据状态(0:有效，1:无效) |
+| MOMJOBNUMBER | VARCHAR2(100) | Y | 工号 |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| MOMPARTSDRAWINGNUMBER | VARCHAR2(100) | Y | 部件号 |
+| MOMPROCESSROUTEDETAILID | VARCHAR2(360) | Y | 工艺路线明细ID |
+| MOMSINGLENUMBER | VARCHAR2(360) | Y | 单件消耗数量 |
+| MOMTOTALNUMBER | VARCHAR2(360) | Y | 总消耗数量 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WORKSHOPID | VARCHAR2(255) | Y | 数据所属车间 |
+
+### DGMOMPTDGMOMFGMHFHCXH  
+**说明**：焊材/焊媒信息(辅助工艺)｜**分组**：主线-辅助工艺｜**OWNER**：BFDEV0｜**行数**：1013
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(360) | N | 主键 |
+| BB | VARCHAR2(36) | Y | 版本111111 |
+| BH | VARCHAR2(360) | Y | 编号 |
+| BJGUID | VARCHAR2(255) | Y | 部件guid |
+| CAPPREVISION | VARCHAR2(255) | Y | capp工艺文件版本 |
+| CJ | VARCHAR2(360) | Y | 车间 |
+| CODE | VARCHAR2(255) | Y | capp工艺文件代号 |
+| CREATEDATE | DATE | Y | 创建时间 |
+| CREATEUSER | VARCHAR2(360) | Y | 创建人 |
+| FILEGUID | VARCHAR2(255) | Y | capp工艺文件guid |
+| FILEID | VARCHAR2(255) | Y | capp工艺文件id |
+| HCDE | VARCHAR2(360) | Y | 焊材定额 |
+| HCGG | VARCHAR2(360) | Y | 焊材规格 |
+| HCMC | VARCHAR2(360) | Y | 焊材名称 |
+| HCPH | VARCHAR2(360) | Y | 焊材牌号 |
+| HFBM | VARCHAR2(360) | Y | 焊缝编码 |
+| HFLX | VARCHAR2(360) | Y | 焊缝类型 |
+| HJFF | VARCHAR2(360) | Y | 焊接方法 |
+| LJQDMC | VARCHAR2(500) | Y | 零件清单名称 |
+| LJQDTH | VARCHAR2(500) | Y | 零件清单图号 |
+| LJTH1 | VARCHAR2(360) | Y | 零件图号1 |
+| LJTH2 | VARCHAR2(360) | Y | 零件图号2 |
+| MODIFYDATE | DATE | Y | 修改时间 |
+| MODIFYUSER | VARCHAR2(360) | Y | 修改人 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1（解析状态） |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMDATASTATE | CHAR(1) | Y | 数据状态(0:有效，1:无效) |
+| SSBJBB | VARCHAR2(255) | Y | 所属部件版本 |
+| SSBJDH | VARCHAR2(255) | Y | 所属部件代号 |
+| SSBJGUID | VARCHAR2(255) | Y | 所属部件guid |
+| SSLJBB | VARCHAR2(255) | Y | 所属零件版本 |
+| SSLJDH | VARCHAR2(255) | Y | 所属零件代号 |
+| SSLJGUID | VARCHAR2(255) | Y | 所属零件guid |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WJMC | VARCHAR2(360) | Y | 文件名称 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| XDH | VARCHAR2(36) | Y | 修订号 |
+| XH | VARCHAR2(360) | Y | 序号 |
+
+### DGMOMPTDGMOMPIPEPROCESSTEMP  
+**说明**：管子工艺临时｜**分组**：主线-辅助工艺｜**OWNER**：BFDEV0｜**行数**：2104267
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BB | VARCHAR2(360) | Y |  |
+| BJGUID | VARCHAR2(360) | Y |  |
+| CAPPREVISION | VARCHAR2(360) | Y |  |
+| CD | VARCHAR2(360) | Y |  |
+| CJ | VARCHAR2(360) | Y |  |
+| CLGG | VARCHAR2(360) | Y |  |
+| CLPH | VARCHAR2(360) | Y |  |
+| CODE | VARCHAR2(360) | Y |  |
+| CPGZH | VARCHAR2(360) | Y |  |
+| CPMC | VARCHAR2(360) | Y |  |
+| CREATEDATE | DATE | Y |  |
+| CREATEID | VARCHAR2(360) | Y |  |
+| DATAROLE | VARCHAR2(360) | Y |  |
+| DATAROLE1 | VARCHAR2(360) | Y |  |
+| DATAROLE2 | VARCHAR2(360) | Y |  |
+| DELETED | VARCHAR2(360) | Y |  |
+| DJGS | VARCHAR2(360) | Y |  |
+| DW | VARCHAR2(360) | Y |  |
+| FILEGUID | VARCHAR2(360) | Y |  |
+| FILEID | VARCHAR2(360) | Y |  |
+| GXBM | VARCHAR2(600) | Y |  |
+| GXMC | VARCHAR2(3000) | Y |  |
+| GZ | VARCHAR2(360) | Y |  |
+| GZL | VARCHAR2(360) | Y |  |
+| GZTH | VARCHAR2(360) | Y |  |
+| HJGS | VARCHAR2(360) | Y |  |
+| HK | VARCHAR2(360) | Y |  |
+| ISACTIVE | NUMBER | Y |  |
+| ISDELETE | NUMBER | Y |  |
+| JH | VARCHAR2(360) | Y |  |
+| JLXH | VARCHAR2(360) | Y |  |
+| KZD | VARCHAR2(360) | Y |  |
+| LJMC | VARCHAR2(360) | Y |  |
+| LJQDTH | VARCHAR2(360) | Y |  |
+| MODIFYDATE | DATE | Y |  |
+| MODIFYID | VARCHAR2(360) | Y |  |
+| R1 | VARCHAR2(360) | Y |  |
+| R2 | VARCHAR2(360) | Y |  |
+| R3 | VARCHAR2(360) | Y |  |
+| SB | VARCHAR2(360) | Y |  |
+| SL | VARCHAR2(360) | Y |  |
+| SSBJBB | VARCHAR2(360) | Y |  |
+| SSBJDH | VARCHAR2(360) | Y |  |
+| SSBJGUID | VARCHAR2(360) | Y |  |
+| SSLJBB | VARCHAR2(360) | Y |  |
+| SSLJDH | VARCHAR2(360) | Y |  |
+| SSLJGUID | VARCHAR2(360) | Y |  |
+| UDA1 | VARCHAR2(360) | Y |  |
+| UDA10 | VARCHAR2(360) | Y |  |
+| UDA1C | VARCHAR2(360) | Y |  |
+| UDA1N | VARCHAR2(360) | Y |  |
+| UDA2 | VARCHAR2(360) | Y |  |
+| UDA2C | VARCHAR2(360) | Y |  |
+| UDA2N | VARCHAR2(360) | Y |  |
+| UDA3 | VARCHAR2(360) | Y |  |
+| UDA3C | VARCHAR2(360) | Y |  |
+| UDA3N | VARCHAR2(360) | Y |  |
+| UDA4 | VARCHAR2(360) | Y |  |
+| UDA4C | VARCHAR2(360) | Y |  |
+| UDA4N | VARCHAR2(360) | Y |  |
+| UDA5 | VARCHAR2(360) | Y |  |
+| UDA5C | VARCHAR2(360) | Y |  |
+| UDA5N | VARCHAR2(360) | Y |  |
+| UDA6 | VARCHAR2(360) | Y |  |
+| UDA7 | VARCHAR2(360) | Y |  |
+| UDA8 | VARCHAR2(360) | Y |  |
+| UDA9 | VARCHAR2(360) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+| WJMC | VARCHAR2(360) | Y |  |
+| XDH | VARCHAR2(360) | Y |  |
+| XH | VARCHAR2(360) | Y |  |
+| Y1 | VARCHAR2(360) | Y |  |
+| Y2 | VARCHAR2(360) | Y |  |
+| Y3 | VARCHAR2(360) | Y |  |
+| ZCWJHJHC | VARCHAR2(360) | Y |  |
+| ZJGS | VARCHAR2(360) | Y |  |
+| CREATEUSER | VARCHAR2(255) | Y |  |
+| CREATETIME | TIMESTAMP(6) | Y |  |
+| MODIFYUSER | VARCHAR2(255) | Y |  |
+| STATUS | NUMBER | Y |  |
+
+### DGMOMPTDGFGMPROCESSCARD  
+**说明**：工艺卡(工时来源)｜**分组**：主线-工时｜**OWNER**：BFDEV0｜**行数**：6625849
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | Y |  |
+| CJ | VARCHAR2(500) | Y |  |
+| DJGS | VARCHAR2(500) | Y |  |
+| ZJGS | VARCHAR2(500) | Y |  |
+| GXBM | VARCHAR2(600) | Y |  |
+| GXMC | VARCHAR2(3800) | Y |  |
+| GXNR | VARCHAR2(3800) | Y |  |
+| ISDELETE | NUMBER | Y |  |
+| GZ | VARCHAR2(500) | Y |  |
+| HJGS | VARCHAR2(500) | Y |  |
+| JLXH | VARCHAR2(500) | Y |  |
+| LJBM | VARCHAR2(500) | Y |  |
+| LJMC | VARCHAR2(500) | Y |  |
+| LJTH | VARCHAR2(500) | Y |  |
+| KZD | VARCHAR2(500) | Y |  |
+| SSBJBB | VARCHAR2(500) | Y |  |
+| SSBJDH | VARCHAR2(500) | Y |  |
+| SSBJGUID | VARCHAR2(500) | Y |  |
+| WJMC | VARCHAR2(500) | Y |  |
+| XH | VARCHAR2(500) | Y |  |
+| LSDJGS | VARCHAR2(500) | Y |  |
+| LSZJGS | VARCHAR2(500) | Y |  |
+| LSHJGS | VARCHAR2(500) | Y |  |
+| SL | VARCHAR2(500) | Y |  |
+| GZTH | VARCHAR2(500) | Y |  |
+| SB | VARCHAR2(500) | Y |  |
+| ZCMJ | VARCHAR2(3000) | Y |  |
+| CLGG | VARCHAR2(500) | Y |  |
+| CLPH | VARCHAR2(500) | Y |  |
+| CPGZH | VARCHAR2(500) | Y |  |
+| CPMC | VARCHAR2(500) | Y |  |
+| JH | VARCHAR2(500) | Y |  |
+| XLCC | VARCHAR2(500) | Y |  |
+| XDH | VARCHAR2(500) | Y |  |
+
+### CAPP_TNY_REQUIRE_IF  
+**说明**：CAPP需求接口｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：791897
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| GID | VARCHAR2(50) | N |  |
+| SUMMARY_FILE_NAME | VARCHAR2(500) | Y | 汇总文件名称 |
+| FILE_NAME | VARCHAR2(500) | Y | 文件名称 |
+| FILE_TYPE | VARCHAR2(500) | Y | 文件类型 |
+| PART_DRAWING_NUMBER | VARCHAR2(500) | Y | 部件图号 |
+| VERSION | VARCHAR2(500) | Y | 版本 |
+| REVISE_NUMBER | VARCHAR2(500) | Y | 修订号 |
+| SERIAL_NUMBER | VARCHAR2(500) | Y | 序号 |
+| PAGE_NUMBER | VARCHAR2(500) | Y | 页数 |
+| SPARE_DRAWING_NUMBER | VARCHAR2(500) | Y | 零件图号 |
+| FARM | VARCHAR2(500) | Y | 车间 |
+| PIECE_NUMBER | VARCHAR2(500) | Y | 件号 |
+| FILE_VERSION_NUMBER | VARCHAR2(500) | Y | 文件版本号 |
+| FILE_REVISE | VARCHAR2(500) | Y | 文件修订号 |
+| CREATE_ID | VARCHAR2(32) | Y |  |
+| CREATE_DATE | DATE | Y |  |
+| MODIFY_ID | VARCHAR2(32) | Y |  |
+| MODIFY_DATE | DATE | Y |  |
+| BJGUID | VARCHAR2(500) | Y |  |
+| FILEGUID | VARCHAR2(500) | Y |  |
+| FILEID | VARCHAR2(500) | Y |  |
+| CODE | VARCHAR2(500) | Y |  |
+| CAPPREVISION | VARCHAR2(500) | Y |  |
+| SSLJGUID | VARCHAR2(500) | Y |  |
+| SSLJDH | VARCHAR2(500) | Y |  |
+| SSLJBB | VARCHAR2(500) | Y |  |
+| SSBJGUID | VARCHAR2(500) | Y |  |
+| SSBJDH | VARCHAR2(500) | Y |  |
+| SSBJBB | VARCHAR2(500) | Y |  |
+| IS_ACTIVE | NUMBER | Y |  |
+| IS_DELETE | NUMBER | Y |  |
+
+### MOM_ROUTE_FLOW_IF_JK  
+**说明**：工艺流程接口｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：9332321
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| GID | NVARCHAR2(200) | N | 主键 |
+| BJGUID | NVARCHAR2(1000) | Y | 部件guid |
+| FILEGUID | NVARCHAR2(1000) | Y | capp工艺文件guid |
+| FILEID | NVARCHAR2(4000) | Y | capp工艺文件id |
+| CODE | NVARCHAR2(1000) | Y | capp工艺文件代号 |
+| CAPPREVISION | NVARCHAR2(1000) | Y | capp工艺文件版本 |
+| SSLJGUID | NVARCHAR2(1000) | Y | 所属零件guid |
+| SSLJDH | NVARCHAR2(1000) | Y | 所属零件代号 |
+| SSLJBB | NVARCHAR2(1000) | Y | 所属零件版本 |
+| SSBJGUID | NVARCHAR2(1000) | Y | 所属部件guid |
+| SSBJDH | NVARCHAR2(1000) | Y | 所属部件代号 |
+| SSBJBB | NVARCHAR2(1000) | Y | 所属部件版本 |
+| WJMC | NVARCHAR2(1000) | Y | 文件名称 |
+| LJTH | NVARCHAR2(1000) | Y | 零件图号 |
+| LJBM | NVARCHAR2(1000) | Y | 零件编码  |
+| LJMC | NVARCHAR2(1000) | Y | 零件名称 |
+| BB | NVARCHAR2(1000) | Y | 版本 |
+| XDH | NVARCHAR2(1000) | Y | 修订号 |
+| JH | NVARCHAR2(1000) | Y | 件号 |
+| XH | NVARCHAR2(1000) | Y | 序号 |
+| GXBM | NVARCHAR2(1000) | Y | 工序编码 |
+| GXMC | NVARCHAR2(1000) | Y | 工序名称 |
+| GXNR | NVARCHAR2(4000) | Y | 工序内容 |
+| SB | NVARCHAR2(1000) | Y | 设备 |
+| GZ | NVARCHAR2(1000) | Y | 工种 |
+| GZTH | NVARCHAR2(1000) | Y | 工装图号 |
+| KZD1 | NVARCHAR2(1000) | Y | 控制点1 |
+| KZD2 | NVARCHAR2(1000) | Y | 控制点2 |
+| KZD3 | NVARCHAR2(1000) | Y | 控制点3 |
+| DJGS | NVARCHAR2(1000) | Y | 单件工时 |
+| HJGS | NVARCHAR2(1000) | Y | 合计工时 |
+| ZJGS | NVARCHAR2(1000) | Y | 准结工时 |
+| XLCC | NVARCHAR2(1000) | Y | 下料尺寸 |
+| CREATE_ID | NVARCHAR2(64) | Y | 创建人 |
+| CREATE_DATE | DATE | Y | 创建时间 |
+| MODIFY_ID | NVARCHAR2(64) | Y | 修改人 |
+| MODIFY_DATE | DATE | Y | 修改时间 |
+| IS_ACTIVE | NUMBER | Y | 激活标识(0激活1冻结) |
+| IS_DELETE | NUMBER | Y | 删除标识(0未删除1删除) |
+| DELETED | NVARCHAR2(64) | Y |  |
+| DATA_ROLE | NVARCHAR2(64) | Y | 工厂gid |
+| DATA_ROLE1 | NVARCHAR2(64) | Y | 工作中心 gid |
+| DATA_ROLE2 | NVARCHAR2(64) | Y | 工作中心层级权值 |
+| UDA1 | NVARCHAR2(200) | Y | 预留字段1 |
+| UDA2 | NVARCHAR2(100) | Y | 预留字段2 |
+| UDA3 | NVARCHAR2(100) | Y | 预留字段3 |
+| UDA4 | NVARCHAR2(100) | Y | 预留字段4 |
+| UDA5 | NVARCHAR2(100) | Y | 预留字段5 |
+| UDA6 | NVARCHAR2(100) | Y | 备用字段6 |
+| UDA7 | NVARCHAR2(100) | Y | 备用字段7 |
+| UDA8 | NVARCHAR2(100) | Y | 备用字段8 |
+| UDA9 | NVARCHAR2(100) | Y | 备用字段9 |
+| UDA10 | NVARCHAR2(100) | Y | 备用字段10 |
+| UDA1C | NVARCHAR2(200) | Y | 备用字段1编码 |
+| UDA1N | NVARCHAR2(200) | Y | 备用字段1名称 |
+| UDA2C | NVARCHAR2(200) | Y | 备用字段2编码 |
+| UDA2N | NVARCHAR2(200) | Y | 备用字段2名称 |
+| UDA3C | NVARCHAR2(200) | Y | 备用字段3编码 |
+| UDA3N | NVARCHAR2(200) | Y | 备用字段3名称 |
+| UDA4C | NVARCHAR2(200) | Y | 备用字段4编码 |
+| UDA4N | NVARCHAR2(200) | Y | 备用字段4名称 |
+| UDA5C | NVARCHAR2(200) | Y | 备用字段5编码 |
+| UDA5N | NVARCHAR2(200) | Y | 备用字段5名称 |
+| JLXH | NVARCHAR2(1000) | Y | 记录序号 |
+| CJ | NVARCHAR2(1000) | Y | 车间 |
+| CPGZH | NVARCHAR2(1000) | Y | 产品工作号 |
+| CPMC | NVARCHAR2(1000) | Y | 产品名称 |
+| SL | NVARCHAR2(1000) | Y | 数量 |
+| CLPH | NVARCHAR2(1000) | Y | 材料牌号 |
+| CLGG | NVARCHAR2(1000) | Y | 材料规格 |
+| BJMC | NVARCHAR2(1000) | Y | 部件名称 |
+| ZCMJ | NVARCHAR2(4000) | Y | 支撑文件及焊材 |
+| ISZL | NUMBER | Y | 是否整理（0：是，1否） |
+| SDDJ | VARCHAR2(360) | Y | 实动单件 |
+| SDHJ | VARCHAR2(360) | Y | 实动合计 |
+| SDZJ | VARCHAR2(360) | Y | 实动准结 |
+
+### DGMOMPTMOMDGFGMPLMGYK  
+**说明**：PLM工艺卡｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：123378
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| BEPART | VARCHAR2(360) | Y | 所属部件 |
+| BJTH | VARCHAR2(360) | Y | 部件图号 |
+| CARDFILEID | VARCHAR2(360) | Y | 工艺流转卡ID |
+| CARDFILEVERSION | VARCHAR2(360) | Y | 工艺流转卡版本 |
+| CLPH | VARCHAR2(360) | Y | 材料牌号 |
+| CPMC | VARCHAR2(360) | Y | 产品名称 |
+| FILENAME | VARCHAR2(360) | Y | 文件名 |
+| GSBZID | VARCHAR2(360) | Y | 工时标准ID |
+| JOBNUMBER | VARCHAR2(360) | Y | 产品工作令 |
+| LJDH | VARCHAR2(360) | Y | 零件代号 |
+| LJMC | VARCHAR2(360) | Y | 零件名称 |
+| LJQDTH | VARCHAR2(360) | Y | 零件清单图号 |
+| LJTH | VARCHAR2(360) | Y | 零件图号 |
+| MATERIELSIZE | VARCHAR2(360) | Y | 材料规格 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效) |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| NUM | VARCHAR2(360) | Y | 数量 |
+| OBJECTTYPE | VARCHAR2(360) | Y | 对象类型 |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+| PARTNAME | VARCHAR2(360) | Y | 部件名称 |
+| PIECENUMBER | VARCHAR2(360) | Y | 件号 |
+| PROCESSDOCUMENTID | VARCHAR2(360) | Y | 工艺规程文档ID |
+| PROCESSMARGIN | VARCHAR2(360) | Y | 工艺余量 |
+| PROCESSROUTE | VARCHAR2(360) | Y | 工艺路线 |
+| PROCESSROUTEID | VARCHAR2(360) | Y | 工艺路线ID |
+| PROCESSROUTEVERSION | VARCHAR2(360) | Y | 工艺路线版本 |
+| SSBJBB | VARCHAR2(360) | Y | 所属部件版本 |
+| SSBJGUID | VARCHAR2(360) | Y | 所属部件ID |
+| USEMATERIALSIZE | VARCHAR2(360) | Y | 下料尺寸 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| SSGYBB | VARCHAR2(255) | Y | 所属工艺版本 |
+| SSGYSBSJ | VARCHAR2(255) | Y | 所属工艺升版时间 |
+| SFCSH | VARCHAR2(255) | Y | 是否参数化 |
+| CARDNAMEHZ | VARCHAR2(255) | Y | 一体化的文件号 |
+
+### DGMOMPTMOMDGFGMPLMGYKMX  
+**说明**：PLM工艺卡明细｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：2174010
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| CARDFILEID | VARCHAR2(360) | Y | 工艺流转卡ID |
+| CARDFILEVERSION | VARCHAR2(360) | Y | 工艺流转卡版本 |
+| CONTROLPOINT | VARCHAR2(360) | Y | 控制点 |
+| DJGS | VARCHAR2(360) | Y | 单件工时 |
+| EQUIPMENT | VARCHAR2(360) | Y | 设备 |
+| FILENO | VARCHAR2(2900) | Y | 支撑文件号及焊材 |
+| HJGS | VARCHAR2(360) | Y | 合计工时 |
+| MCFW | VARCHAR2(360) | Y | 母材范围 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效) |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| MUSTCARRYOUT | VARCHAR2(360) | Y | 是否必须执行 |
+| PARENTID | VARCHAR2(36) | Y | 上级对象主键 |
+| POSTPOSITIONPROCESS | VARCHAR2(360) | Y | 后置工序 |
+| PROCESSCONTENT | VARCHAR2(2500) | Y | 工序内容 |
+| PROCESSID | VARCHAR2(360) | Y | 工序ID |
+| PROCESSNAME | VARCHAR2(360) | Y | 工序名称 |
+| PROCESSNUMBER | VARCHAR2(360) | Y | 工序号 |
+| PROCESSTYPE | VARCHAR2(360) | Y | 工序类型 |
+| PROCESSVERSION | VARCHAR2(360) | Y | 工序版本 |
+| SDDJ | VARCHAR2(360) | Y | 实动单件 |
+| SDHJ | VARCHAR2(360) | Y | 实动合计 |
+| SDZJ | VARCHAR2(360) | Y | 实动准结 |
+| SERIALNUMBER | VARCHAR2(360) | Y | 排序号 |
+| TOOLCADCODE | VARCHAR2(360) | Y | 工装图号 |
+| UNIT | VARCHAR2(360) | Y | 单位 |
+| WORKLOAD | VARCHAR2(360) | Y | 工作量 |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| WORKSPACE | VARCHAR2(360) | Y | 车间 |
+| WORKTYPE | VARCHAR2(360) | Y | 工种 |
+| ZJGS | VARCHAR2(360) | Y | 准结工时 |
+| LSWORKLOAD | VARCHAR2(360) | Y | 历史工作量 |
+| CARDNAME | VARCHAR2(255) | Y | 一体化文件号 |
+| YTHGXXH | VARCHAR2(255) | Y | 一体化工序序号 |
+| CONTROLQAQC | VARCHAR2(255) | Y | QAQC控制点 |
+
+### DGMOMPTMOMDGFGMPLMLJQD  
+**说明**：PLM零件清单｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：1442756
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(360) | N | 主键 |
+| BEPART | VARCHAR2(360) | Y | 所属部件 |
+| BJID | VARCHAR2(360) | Y | 部件物料ID |
+| BJVERSION | VARCHAR2(360) | Y | 部件版本 |
+| BOMEXPENDQUOTAONE | VARCHAR2(360) | Y | BOM行消耗定额1 |
+| BOMEXPENDQUOTATWO | VARCHAR2(360) | Y | BOM行消耗定额2 |
+| BOMPARTTYPE | VARCHAR2(360) | Y | 零件类型 |
+| CADCODE | VARCHAR2(360) | Y | 图号 |
+| COLLECTWEIGHT | VARCHAR2(360) | Y | 总净重 |
+| DESIGNNUMBER | VARCHAR2(360) | Y | 设计序号对应BOM层级结构 |
+| DESIGNREMARK | VARCHAR2(360) | Y | 设计备注 |
+| DESIGNSIZE | VARCHAR2(360) | Y | 设计规格 |
+| EXPENDQUOTAONE | VARCHAR2(360) | Y | 消耗定额1 |
+| EXPENDQUOTATWO | VARCHAR2(360) | Y | 消耗定额2 |
+| HOTDEAL | VARCHAR2(360) | Y | 零件清单的热处理标识 |
+| IFVIRTUAL | VARCHAR2(360) | Y | 虚拟件 |
+| MATERIALREMARK | VARCHAR2(360) | Y | 材料备注 |
+| MATERIELCODE | VARCHAR2(360) | Y | 物料编码 |
+| MATERIELMARK | VARCHAR2(360) | Y | 材料 |
+| MATERIELNAME | VARCHAR2(360) | Y | 材料名称 |
+| MATERIELSIZE | VARCHAR2(360) | Y | 材料规格 |
+| MEASUREUNITONE | VARCHAR2(360) | Y | 计量单位1 |
+| MEASUREUNITTWO | VARCHAR2(360) | Y | 计量单位2 |
+| NAME | VARCHAR2(360) | Y | 名称 |
+| NUM | VARCHAR2(360) | Y | 数量_对应当前QTY字段 |
+| OUTWORKSHOP | VARCHAR2(360) | Y | 出产车间 |
+| PARTCODE | VARCHAR2(360) | Y | 零件清单的编号 |
+| PROCESSMARGIN | VARCHAR2(360) | Y | 工艺余量 |
+| PROCESSNUMBER | VARCHAR2(360) | Y | 工艺序号对应BOM层级结构 |
+| PROCESSPARTDETAILOID | VARCHAR2(360) | Y | 工艺清单ID |
+| PROCESSREMARK | VARCHAR2(360) | Y | 工艺备注 |
+| PROCESSROUTE | VARCHAR2(360) | Y | 工艺路线 |
+| SOURCE | VARCHAR2(360) | Y | 来源 |
+| TOTALWEIGHT | VARCHAR2(360) | Y | 总重 |
+| USEMATERIALDIAMETER | VARCHAR2(360) | Y | 下料直径 |
+| USEMATERIALLENGTH | VARCHAR2(360) | Y | 下料长度 |
+| USEMATERIALMERGE | VARCHAR2(360) | Y | 合并数量 |
+| USEMATERIALNUM | VARCHAR2(360) | Y | 下料数量 |
+| USEMATERIALSIZE | VARCHAR2(360) | Y | 下料尺寸 |
+| USEMATERIALTHICKNESS | VARCHAR2(360) | Y | 下料厚度 |
+| USEMATERIALWIDTH | VARCHAR2(360) | Y | 下料宽度 |
+| USERATE | VARCHAR2(360) | Y | 利用率 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WEIGHT | VARCHAR2(360) | Y | 单重 |
+| WORKSHOP | VARCHAR2(360) | Y | 车间 |
+| BJTH | VARCHAR2(360) | Y | 所属部件图号 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(360) | Y | 数据状态(0:有效，1:无效) |
+| MOMLSABANDON | VARCHAR2(360) | Y | 是否弃用(0:否，1: 是) |
+| SSBJBB | VARCHAR2(360) | Y | 所属部件版本 |
+| SSBJGUID | VARCHAR2(360) | Y | 所属部件ID |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| ZJLXH | NUMBER | Y | 记录序号 |
+| PROCESSPARTOID | VARCHAR2(255) | Y | 零件清单行ID |
+| DESIGNPRESSURE | VARCHAR2(510) | Y | 设计压力 |
+| WORKPRESSURE | VARCHAR2(255) | Y | 工作压力 |
+| WATERPRESSURE | VARCHAR2(255) | Y | 水压压力 |
+
+### DGMOMPTMOMDGFGMPLMLJQDXGZS  
+**说明**：PLM零件清单修改｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：0
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(360) | N | 主键 |
+| BEPART | VARCHAR2(360) | Y | 所属部件 |
+| BJID | VARCHAR2(360) | Y | 部件物料ID |
+| BJVERSION | VARCHAR2(360) | Y | 部件版本 |
+| BOMEXPENDQUOTAONE | VARCHAR2(360) | Y | BOM行消耗定额1 |
+| BOMEXPENDQUOTATWO | VARCHAR2(360) | Y | BOM行消耗定额2 |
+| BOMPARTTYPE | VARCHAR2(360) | Y | 零件类型 |
+| CADCODE | VARCHAR2(360) | Y | 图号 |
+| COLLECTWEIGHT | VARCHAR2(360) | Y | 总净重 |
+| DESIGNNUMBER | VARCHAR2(360) | Y | 设计序号对应BOM层级结构 |
+| DESIGNREMARK | VARCHAR2(360) | Y | 设计备注 |
+| DESIGNSIZE | VARCHAR2(360) | Y | 设计规格 |
+| EXPENDQUOTAONE | VARCHAR2(360) | Y | 消耗定额1 |
+| EXPENDQUOTATWO | VARCHAR2(360) | Y | 消耗定额2 |
+| HOTDEAL | VARCHAR2(360) | Y | 零件清单的热处理标识 |
+| IFVIRTUAL | VARCHAR2(360) | Y | 虚拟件 |
+| MATERIALREMARK | VARCHAR2(360) | Y | 材料备注 |
+| MATERIELCODE | VARCHAR2(360) | Y | 物料编码 |
+| MATERIELMARK | VARCHAR2(360) | Y | 材料 |
+| MATERIELNAME | VARCHAR2(360) | Y | 材料名称 |
+| MATERIELSIZE | VARCHAR2(360) | Y | 材料规格 |
+| MEASUREUNITONE | VARCHAR2(360) | Y | 计量单位1 |
+| MEASUREUNITTWO | VARCHAR2(360) | Y | 计量单位2 |
+| NAME | VARCHAR2(360) | Y | 名称 |
+| NUM | VARCHAR2(360) | Y | 数量_对应当前QTY字段 |
+| OUTWORKSHOP | VARCHAR2(360) | Y | 出产车间 |
+| PARTCODE | VARCHAR2(360) | Y | 零件清单的编号 |
+| PROCESSMARGIN | VARCHAR2(360) | Y | 工艺余量 |
+| PROCESSNUMBER | VARCHAR2(360) | Y | 工艺序号对应BOM层级结构 |
+| PROCESSPARTDETAILOID | VARCHAR2(360) | Y | 工艺清单ID |
+| PROCESSREMARK | VARCHAR2(360) | Y | 工艺备注 |
+| PROCESSROUTE | VARCHAR2(360) | Y | 工艺路线 |
+| SOURCE | VARCHAR2(360) | Y | 来源 |
+| TOTALWEIGHT | VARCHAR2(360) | Y | 总重 |
+| USEMATERIALDIAMETER | VARCHAR2(360) | Y | 下料直径 |
+| USEMATERIALLENGTH | VARCHAR2(360) | Y | 下料长度 |
+| USEMATERIALMERGE | VARCHAR2(360) | Y | 合并数量 |
+| USEMATERIALNUM | VARCHAR2(360) | Y | 下料数量 |
+| USEMATERIALSIZE | VARCHAR2(360) | Y | 下料尺寸 |
+| USEMATERIALTHICKNESS | VARCHAR2(360) | Y | 下料厚度 |
+| USEMATERIALWIDTH | VARCHAR2(360) | Y | 下料宽度 |
+| USERATE | VARCHAR2(360) | Y | 利用率 |
+| VERSION | TIMESTAMP(6) | Y | 版本 |
+| WEIGHT | VARCHAR2(360) | Y | 单重 |
+| WORKSHOP | VARCHAR2(360) | Y | 车间 |
+| BJTH | VARCHAR2(360) | Y | 所属部件图号 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(360) | Y | 数据状态(0:有效，1:无效) |
+| MOMLSABANDON | VARCHAR2(360) | Y | 是否弃用(0:否，1: 是) |
+| SSBJBB | VARCHAR2(360) | Y | 所属部件版本 |
+| SSBJGUID | VARCHAR2(360) | Y | 所属部件ID |
+| WORKSHOPLD | VARCHAR2(255) | Y | 数据所属车间 |
+| ZJLXH | NUMBER | Y | 记录序号 |
+| PROCESSPARTOID | VARCHAR2(255) | Y | 零件清单行ID |
+| DESIGNPRESSURE | VARCHAR2(510) | Y | 设计压力 |
+| WORKPRESSURE | VARCHAR2(255) | Y | 工作压力 |
+| WATERPRESSURE | VARCHAR2(255) | Y | 水压压力 |
+| LINKWORKORDER | VARCHAR2(255) | Y | 关联工作令 |
+| OLEPARTNUMBER | VARCHAR2(255) | Y | 原部件号 |
+| OLEPARTVERSION | VARCHAR2(255) | Y | 原部件版本 |
+| MISLGCODE | VARCHAR2(255) | Y | MIS临改单号 |
+| ISBUQUAN | VARCHAR2(255) | Y | 是否补全(0:没有 , 1:补全) |
+
+### DGMOMPTMOMDGFGMPLMSW  
+**说明**：PLM水压/一体化｜**分组**：支线-PLM｜**OWNER**：BFDEV0｜**行数**：678
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N | 主键 |
+| MOMBY1 | VARCHAR2(255) | Y | 备用字段1 |
+| MOMBY10 | VARCHAR2(255) | Y | 备用字段10 |
+| MOMBY2 | VARCHAR2(255) | Y | 备用字段2 |
+| MOMBY3 | VARCHAR2(255) | Y | 备用字段3 |
+| MOMBY4 | VARCHAR2(255) | Y | 备用字段4 |
+| MOMBY5 | VARCHAR2(255) | Y | 备用字段5 |
+| MOMBY6 | VARCHAR2(255) | Y | 备用字段6 |
+| MOMBY7 | VARCHAR2(255) | Y | 备用字段7 |
+| MOMBY8 | VARCHAR2(255) | Y | 备用字段8 |
+| MOMBY9 | VARCHAR2(255) | Y | 备用字段9 |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y | 数据状态(0:有效，1:无效) |
+| MOMLSABANDON | VARCHAR2(36) | Y | 是否弃用(0:否，1: 是) |
+| DATASTR | BLOB | Y | DATASTR |
+| MASTEREDOID | VARCHAR2(255) | Y | MASTEREDOID |
+| BRANCHID | VARCHAR2(255) | Y | BRANCHID |
+| VERSION | VARCHAR2(255) | Y | VERSION |
+| PARTCODE | VARCHAR2(255) | Y | 零件清单编码 |
+| SSBJGUID | VARCHAR2(255) | Y | 所属部件ID |
+| SSBJBB | VARCHAR2(255) | Y | 所属部件版本 |
+| BJTH | VARCHAR2(255) | Y | 所属部件图号 |
+| OID | VARCHAR2(255) | Y | OID |
+
+### DGMOMPTDGMOMGLSYMNPLMGZGY  
+**说明**：sym管子工艺主(PLM)｜**分组**：支线-PLM-sym｜**OWNER**：BFDEV0｜**行数**：5237
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BEPART | VARCHAR2(36) | Y |  |
+| BJTH | VARCHAR2(36) | Y |  |
+| BJTYPE | VARCHAR2(36) | Y |  |
+| CRAFTCARDREVISIONNUMBER | VARCHAR2(36) | Y |  |
+| CRAFTCARDVERSION | VARCHAR2(36) | Y |  |
+| FILENAME | VARCHAR2(36) | Y |  |
+| IDOFTHEPRIMARYTABLE | VARCHAR2(36) | Y |  |
+| LJQDTH | VARCHAR2(36) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | CHAR(1) | Y |  |
+| MOMSYNC | VARCHAR2(36) | Y |  |
+| MOMVERSION | VARCHAR2(36) | Y |  |
+| PARTNAME | VARCHAR2(36) | Y |  |
+| SSBJBB | VARCHAR2(36) | Y |  |
+| SSBJGUID | VARCHAR2(40) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+| WORKSHOP | VARCHAR2(36) | Y |  |
+
+### DGMOMPTDGMOMGLSYMNPLMGZGYMX  
+**说明**：sym管子工艺明细(PLM)｜**分组**：支线-PLM-sym｜**OWNER**：BFDEV0｜**行数**：124360
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| CADCODE | VARCHAR2(36) | Y |  |
+| CLPH | VARCHAR2(36) | Y |  |
+| HK | VARCHAR2(36) | Y |  |
+| IDOFTHEPRIMARYTABLE | VARCHAR2(36) | Y |  |
+| LJLB | VARCHAR2(36) | Y |  |
+| MATERIELSIZE | VARCHAR2(36) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | CHAR(1) | Y |  |
+| MOMSYNC | VARCHAR2(36) | Y |  |
+| NAME | VARCHAR2(36) | Y |  |
+| NUM | VARCHAR2(36) | Y |  |
+| PARENTID | VARCHAR2(36) | Y |  |
+| SEQNO | VARCHAR2(36) | Y |  |
+| SERIALNUMBER | VARCHAR2(36) | Y |  |
+| THEIDOFTHESUBTABLE | VARCHAR2(36) | Y |  |
+
+### DGMOMPTDGMOMGLLJPLMGXHFTEMP  
+**说明**：lj工序焊缝临时(PLM)｜**分组**：支线-PLM-lj｜**OWNER**：BFDEV0｜**行数**：398929
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BASEMETAL1GRADE | VARCHAR2(100) | Y |  |
+| BASEMETAL1NAME | VARCHAR2(100) | Y |  |
+| BASEMETAL1NUMBER | VARCHAR2(100) | Y |  |
+| BASEMETAL1SERIALNUMBER | VARCHAR2(36) | Y |  |
+| BASEMETAL1SPECIFICATION | VARCHAR2(100) | Y |  |
+| BASEMETAL2GRADES | VARCHAR2(100) | Y |  |
+| BASEMETAL2NAME | VARCHAR2(100) | Y |  |
+| BASEMETAL2NUMBER | VARCHAR2(100) | Y |  |
+| BASEMETAL2SERIALNUMBER | VARCHAR2(36) | Y |  |
+| BASEMETAL2SPECIFICATIONS | VARCHAR2(100) | Y |  |
+| BJTH | VARCHAR2(36) | Y |  |
+| CARDFILEID | VARCHAR2(36) | Y |  |
+| CARDFILEVERSION | VARCHAR2(36) | Y |  |
+| HFBM | VARCHAR2(36) | Y |  |
+| HFLX | VARCHAR2(36) | Y |  |
+| HJFF | VARCHAR2(1000) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMSYNC | VARCHAR2(36) | Y |  |
+| NUM | VARCHAR2(36) | Y |  |
+| PARENTDRAWING1 | VARCHAR2(100) | Y |  |
+| PARENTDRAWING2 | VARCHAR2(100) | Y |  |
+| PROCESSID | VARCHAR2(36) | Y |  |
+| PROCESSVERSION | VARCHAR2(36) | Y |  |
+| SSBJBB | VARCHAR2(36) | Y |  |
+| SSBJGUID | VARCHAR2(36) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+| WELDINGRECORDNUMBER | VARCHAR2(100) | Y |  |
+| WINUMBER | VARCHAR2(100) | Y |  |
+| WPSNUMBER | VARCHAR2(200) | Y |  |
+| HFID | VARCHAR2(255) | Y |  |
+
+### DGMOMPTDGMOMGLLJPLMGBXXTEMP  
+**说明**：lj工步信息临时(PLM)｜**分组**：支线-PLM-lj｜**OWNER**：BFDEV0｜**行数**：739759
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BJTH | VARCHAR2(100) | Y |  |
+| DJGS | VARCHAR2(36) | Y |  |
+| HJGS | VARCHAR2(36) | Y |  |
+| LABOUR | VARCHAR2(36) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMSYNC | VARCHAR2(36) | Y |  |
+| PROCESSID | VARCHAR2(36) | Y |  |
+| PROCESSSTEPCONTENT | VARCHAR2(1000) | Y |  |
+| PROCESSSTEPID | VARCHAR2(36) | Y |  |
+| PROCESSSTEPNUMBER | VARCHAR2(36) | Y |  |
+| PROCESSSTEPVERSION | VARCHAR2(36) | Y |  |
+| PROCESSVERSION | VARCHAR2(36) | Y |  |
+| SDDJ | VARCHAR2(36) | Y |  |
+| SDHJ | VARCHAR2(36) | Y |  |
+| SDZJ | VARCHAR2(36) | Y |  |
+| SSBJBB | VARCHAR2(36) | Y |  |
+| SSBJGUID | VARCHAR2(36) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+| WORKTYPE | VARCHAR2(100) | Y |  |
+| ZJGS | VARCHAR2(36) | Y |  |
+
+### DGMOMPTDGMOMGLLJPLMGXGZTEMP  
+**说明**：lj工序工装临时(PLM)｜**分组**：支线-PLM-lj｜**OWNER**：BFDEV0｜**行数**：44240
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BJCODE | VARCHAR2(100) | Y |  |
+| BJID | VARCHAR2(36) | Y |  |
+| BJTH | VARCHAR2(100) | Y |  |
+| CARDFILEID | VARCHAR2(36) | Y |  |
+| CARDFILEVERSION | VARCHAR2(36) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMSYNC | VARCHAR2(36) | Y |  |
+| PROCESSID | VARCHAR2(36) | Y |  |
+| PROCESSVERSION | VARCHAR2(36) | Y |  |
+| SSBJBB | VARCHAR2(36) | Y |  |
+| SSBJGUID | VARCHAR2(36) | Y |  |
+| TOOLINGTYPE | VARCHAR2(36) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+
+### DGMOMPTDGMOMGLLJNPLMGXGZB  
+**说明**：lj工序工装表(PLM)｜**分组**：支线-PLM-lj｜**OWNER**：BFDEV0｜**行数**：0
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BJCODE | VARCHAR2(100) | Y |  |
+| BJID | VARCHAR2(36) | Y |  |
+| BJTH | VARCHAR2(100) | Y |  |
+| CARDFILEID | VARCHAR2(36) | Y |  |
+| CARDFILEVERSION | VARCHAR2(36) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y |  |
+| PROCESSID | VARCHAR2(36) | Y |  |
+| PROCESSVERSION | VARCHAR2(36) | Y |  |
+| SSBJBB | VARCHAR2(36) | Y |  |
+| SSBJGUID | VARCHAR2(36) | Y |  |
+| TOOLINGTYPE | VARCHAR2(36) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+
+### DGMOMPTDGMOMGLLJNPLMGXHFB  
+**说明**：lj工序焊缝表(PLM)｜**分组**：支线-PLM-lj｜**OWNER**：BFDEV0｜**行数**：0
+
+| 字段 | 类型 | 可空 | 注释 |
+|---|---|---|---|
+| ID | VARCHAR2(36) | N |  |
+| BASEMETAL1GRADE | VARCHAR2(100) | Y |  |
+| BASEMETAL1NAME | VARCHAR2(100) | Y |  |
+| BASEMETAL1NUMBER | VARCHAR2(100) | Y |  |
+| BASEMETAL1SERIALNUMBER | VARCHAR2(36) | Y |  |
+| BASEMETAL1SPECIFICATION | VARCHAR2(100) | Y |  |
+| BASEMETAL2GRADES | VARCHAR2(100) | Y |  |
+| BASEMETAL2NAME | VARCHAR2(100) | Y |  |
+| BASEMETAL2NUMBER | VARCHAR2(100) | Y |  |
+| BASEMETAL2SERIALNUMBER | VARCHAR2(36) | Y |  |
+| BASEMETAL2SPECIFICATIONS | VARCHAR2(100) | Y |  |
+| BJTH | VARCHAR2(36) | Y |  |
+| CARDFILEID | VARCHAR2(36) | Y |  |
+| CARDFILEVERSION | VARCHAR2(36) | Y |  |
+| HFBM | VARCHAR2(36) | Y |  |
+| HFLX | VARCHAR2(36) | Y |  |
+| HJFF | VARCHAR2(1000) | Y |  |
+| MOMCREATEEDIT_CREATEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_CREATEDON | TIMESTAMP(6) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDBY | VARCHAR2(256) | Y |  |
+| MOMCREATEEDIT_LASTCHANGEDON | TIMESTAMP(6) | Y |  |
+| MOMDATASTATE | VARCHAR2(36) | Y |  |
+| NUM | VARCHAR2(36) | Y |  |
+| PARENTDRAWING1 | VARCHAR2(100) | Y |  |
+| PARENTDRAWING2 | VARCHAR2(100) | Y |  |
+| PROCESSID | VARCHAR2(36) | Y |  |
+| PROCESSVERSION | VARCHAR2(36) | Y |  |
+| SSBJBB | VARCHAR2(36) | Y |  |
+| SSBJGUID | VARCHAR2(36) | Y |  |
+| VERSION | TIMESTAMP(6) | Y |  |
+| WELDINGRECORDNUMBER | VARCHAR2(100) | Y |  |
+| WINUMBER | VARCHAR2(100) | Y |  |
+| WPSNUMBER | VARCHAR2(200) | Y |  |
